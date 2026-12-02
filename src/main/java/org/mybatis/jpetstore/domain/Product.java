@@ -33,6 +33,9 @@ public class Product implements Serializable {
   private String name;
   /** The description. */
   private String description;
+  private String sizeType;
+  private String activityLevel;
+  private String careLevel;
 
   /**
    * Gets the product id.
@@ -108,6 +111,30 @@ public class Product implements Serializable {
    */
   public void setDescription(String description) {
     this.description = description;
+  }
+
+  public String getSizeType() {
+    return sizeType;
+  }
+
+  public void setSizeType(String sizeType) {
+    this.sizeType = sizeType;
+  }
+
+  public String getActivityLevel() {
+    return activityLevel;
+  }
+
+  public void setActivityLevel(String activityLevel) {
+    this.activityLevel = activityLevel;
+  }
+
+  public String getCareLevel() {
+    return careLevel;
+  }
+
+  public void setCareLevel(String careLevel) {
+    this.careLevel = careLevel;
   }
 
   @Override

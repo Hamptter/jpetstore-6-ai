@@ -15,15 +15,20 @@
  */
 package org.mybatis.jpetstore.service;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 import java.util.ArrayList;
 import java.util.List;
 
 import org.mybatis.jpetstore.domain.Category;
 import org.mybatis.jpetstore.domain.Item;
 import org.mybatis.jpetstore.domain.Product;
+import org.mybatis.jpetstore.domain.SearchConditions;
 import org.mybatis.jpetstore.mapper.CategoryMapper;
 import org.mybatis.jpetstore.mapper.ItemMapper;
 import org.mybatis.jpetstore.mapper.ProductMapper;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 /**
@@ -110,12 +115,8 @@ public class CatalogService {
    */
   public List<Product> searchProductList(String keywords) {
     List<Product> products = new ArrayList<>();
-    for (String keyword : keywords.split("\\s+")) {  // 하나 이상의 연속된 공백 문자를 기준으로 문자열을 분리하는 메서드
+    for (String keyword : keywords.split("\\s+")) {
       products.addAll(productMapper.searchProductList("%" + keyword.toLowerCase() + "%"));
-      // 공백 기준으로 단어 분리 -> 그 단어 포함한 모든 Product를 리스트 형태로 반환
-      // % + word + % -> "word"를 포함한 문자열
-      // list1.addAll(list2) == list1에 list2 추가. 그게 list1 됨!
-      // productMapper.searchProductList("%" + keyword.toLowerCase() + "%")
     }
     return products;
   }
@@ -132,6 +133,49 @@ public class CatalogService {
     return itemMapper.getItemListByProduct(productId);
   }
 
+  // 자연어 검색
+  @Autowired
+  private AiService aiService;
+  private final ObjectMapper objectMapper = new ObjectMapper();
+
+  /**
+   * Search item list by AI.
+   *
+   * @param naturalLanguage
+   *          the naturalLanguage
+   *
+   * @return the list
+   */
+  public List<Item> searchItemListByAi(String naturalLanguage) {
+    System.out.println("[AI Search] User input:");
+    System.out.println(naturalLanguage);
+
+    // 1. AI에게 검색 조건 추출 요청
+    String json = aiService.extractSearchConditions(naturalLanguage);
+
+    try {
+      System.out.println("[AI Search] JSON response:");
+      System.out.println(objectMapper.writerWithDefaultPrettyPrinter() // 출력 형식 정리
+          .writeValueAsString(objectMapper.readTree(json)));
+
+      // 2. JSON을 Java 객체로 변환
+      SearchConditions conditions = objectMapper.readValue(json, SearchConditions.class);
+
+      // 3. DB 검색
+      List<Item> itemList = itemMapper.searchItemListByAi(conditions);
+
+      // 검색 결과 개수 확인
+      System.out.println("[AI Search] Result count: " + itemList.size());
+      System.out.println("----------------------------------------");
+
+      // 4. 검색 결과 반환
+      return itemList;
+
+    } catch (JsonProcessingException e) {
+      throw new IllegalStateException("Failed to parse AI search conditions.", e);
+    }
+  }
+
   /**
    * Get item.
    *
@@ -140,22 +184,6 @@ public class CatalogService {
    *
    * @return the item
    */
-
-  // 자연어 검색
-  /**
-   * Search product list by AI.
-   *
-   * @param naturalLanguage
-   *          the naturalLanguage
-   *
-   * @return the list
-   */
-  public List<Item> searchProductListByAi(String naturalLanguage) {
-    List<Item> items = new ArrayList<>(); // Item 객체 담을 ArrayList 생성
-    // naturalLanguage 넘겨서 ai 계산하고 items 반환하는 process 필요!
-    return items;
-  }
-
   public Item getItem(String itemId) {
     return itemMapper.getItem(itemId);
   }

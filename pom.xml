@@ -59,8 +59,8 @@
 
   <properties>
     <!-- Java Usage -->
-    <java.version>8</java.version>
-    <java.release.version>8</java.release.version>
+    <java.version>17</java.version>
+    <java.release.version>17</java.release.version>
 
     <!-- Configuration -->
     <clirr.comparisonVersion>6.3.0</clirr.comparisonVersion>
@@ -248,6 +248,13 @@
       <artifactId>spring-test</artifactId>
       <version>${spring.version}</version>
       <scope>test</scope>
+    </dependency>
+
+    <!-- OpenAI Java SDK -->
+    <dependency>
+      <groupId>com.openai</groupId>
+      <artifactId>openai-java</artifactId>
+      <version>4.113.0</version>
     </dependency>
   </dependencies>
 

@@ -50,6 +50,8 @@ public class Item implements Serializable {
   private Product product;
   /** The quantity. */
   private int quantity;
+  private String imagePath;
+  private String estimatedAgeStage;
 
   /**
    * Gets the item id.
@@ -277,6 +279,22 @@ public class Item implements Serializable {
    */
   public void setAttribute5(String attribute5) {
     this.attribute5 = attribute5;
+  }
+
+  public String getImagePath() {
+    return imagePath;
+  }
+
+  public void setImagePath(String imagePath) {
+    this.imagePath = imagePath;
+  }
+
+  public String getEstimatedAgeStage() {
+    return estimatedAgeStage;
+  }
+
+  public void setEstimatedAgeStage(String estimatedAgeStage) {
+    this.estimatedAgeStage = estimatedAgeStage;
   }
 
   @Override

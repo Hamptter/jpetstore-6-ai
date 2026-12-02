@@ -19,6 +19,7 @@ import java.util.List;
 import java.util.Map;
 
 import org.mybatis.jpetstore.domain.Item;
+import org.mybatis.jpetstore.domain.SearchConditions;
 
 /**
  * The Interface ItemMapper.
@@ -62,5 +63,16 @@ public interface ItemMapper {
    * @return the item
    */
   Item getItem(String itemId);
+
+  // 자연어 검색
+  /**
+   * Search item list by AI-generated conditions.
+   *
+   * @param conditions
+   *          the search conditions
+   *
+   * @return the list
+   */
+  List<Item> searchItemListByAi(SearchConditions conditions);
 
 }
