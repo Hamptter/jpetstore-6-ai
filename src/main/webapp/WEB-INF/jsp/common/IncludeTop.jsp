@@ -65,10 +65,19 @@
         <div id="Search">
             <div id="SearchContent">
                 <form method="get" action="${pageContext.request.contextPath}/catalog/searchProducts">
-                    <input type="text" name="keyword" size="14" />
+                    <input type="text" name="keyword" placeholder="keyword" size="14" />
                     <input type="submit" name="searchProducts" value="Search" />
                 </form>
             </div>
+
+            <!-- 자연어 검색 -->
+            <div id="SearchContentByAi">
+                 <form method="get" action="${pageContext.request.contextPath}/catalog/searchItemsByAi">
+                       <input type="text" name="naturalLanguage" placeholder="naturalLanguage" size="14" />
+                       <input type="submit" name="searchItemsByAi" value="AI Search" />
+                 </form>
+            </div>
+            <!-- 자연어 검색 -->
         </div>
 
         <div id="QuickLinks">

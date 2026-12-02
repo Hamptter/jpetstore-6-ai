@@ -134,4 +134,27 @@ public class CatalogController {
     return "catalog/SearchProducts";
   }
 
+  // 자연어검색
+  /**
+   * Search items by AI.
+   *
+   * @param naturalLanguage
+   *          the naturalLanguage
+   * @param model
+   *          the model
+   *
+   * @return the string
+   */
+  @GetMapping("/searchItemsByAi")
+  public String searchItemsByAi(@RequestParam(value = "naturalLanguage", required = false) String naturalLanguage, Model model) {
+    if (naturalLanguage == null || naturalLanguage.isEmpty()) { // 검색어 비어있으면
+      model.addAttribute("message", "Please enter a search query and press the search button."); // 에러메세지 추가
+      return ERROR_VIEW; // 에러메세지 출력
+    }
+    // 검색어 입력했으면
+    List<Item> itemList = catalogService.searchItemsByAi(naturalLanguage.toLowerCase()); //Ai로 리스트 검색해오고
+    model.addAttribute("itemList", itemList); // ㅋ주의해라 형태는 동일한데 item 반환해야된다.
+    return "catalog/searchItems"; // searchItems로!
+  }
+
 }

@@ -54,4 +54,15 @@ public interface ProductMapper {
    */
   List<Product> searchProductList(String keywords);
 
+  // 자연어검색
+  /**
+   * Search product list by Ai.
+   *
+   * @param naturalLanguage
+   *          the naturalLanguage
+   *
+   * @return the list
+   */
+  List<Product> searchProductListByAi(String keywords);
+
 }

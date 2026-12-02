@@ -110,8 +110,12 @@ public class CatalogService {
    */
   public List<Product> searchProductList(String keywords) {
     List<Product> products = new ArrayList<>();
-    for (String keyword : keywords.split("\\s+")) {
+    for (String keyword : keywords.split("\\s+")) {  // 하나 이상의 연속된 공백 문자를 기준으로 문자열을 분리하는 메서드
       products.addAll(productMapper.searchProductList("%" + keyword.toLowerCase() + "%"));
+      // 공백 기준으로 단어 분리 -> 그 단어 포함한 모든 Product를 리스트 형태로 반환
+      // % + word + % -> "word"를 포함한 문자열
+      // list1.addAll(list2) == list1에 list2 추가. 그게 list1 됨!
+      // productMapper.searchProductList("%" + keyword.toLowerCase() + "%")
     }
     return products;
   }
@@ -136,6 +140,22 @@ public class CatalogService {
    *
    * @return the item
    */
+
+  // 자연어 검색
+  /**
+   * Search product list by AI.
+   *
+   * @param naturalLanguage
+   *          the naturalLanguage
+   *
+   * @return the list
+   */
+  public List<Item> searchProductListByAi(String naturalLanguage) {
+    List<Item> items = new ArrayList<>(); // Item 객체 담을 ArrayList 생성
+    // naturalLanguage 넘겨서 ai 계산하고 items 반환하는 process 필요!
+    return items;
+  }
+
   public Item getItem(String itemId) {
     return itemMapper.getItem(itemId);
   }
