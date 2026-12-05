@@ -15,3 +15,16 @@
 .env.*
 !.env.example
 *.log
+
+# Python
+.venv/
+.venv-broken/
+__pycache__/
+*.pyc
+
+# Maven temporary files
+effective-pom
+effective-pom.xml
+
+# Temporary dependency backup
+requirements-backup.txt

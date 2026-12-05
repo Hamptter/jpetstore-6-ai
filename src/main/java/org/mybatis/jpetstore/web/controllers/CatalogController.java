@@ -15,18 +15,23 @@
  */
 package org.mybatis.jpetstore.web.controllers;
 
+import java.io.IOException;
 import java.util.List;
 
 import org.mybatis.jpetstore.domain.Category;
 import org.mybatis.jpetstore.domain.Item;
 import org.mybatis.jpetstore.domain.Product;
 import org.mybatis.jpetstore.service.CatalogService;
+import org.mybatis.jpetstore.service.ImageSearchService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.client.RestClientException;
+import org.springframework.web.multipart.MultipartFile;
 
 /**
  * The Class CatalogController.
@@ -41,6 +46,9 @@ public class CatalogController {
   /** The catalog service. */
   @Autowired
   private CatalogService catalogService;
+
+  @Autowired
+  private ImageSearchService imageSearchService;
 
   /**
    * View main.
@@ -152,6 +160,44 @@ public class CatalogController {
     }
     return "redirect:/catalog/search?q="
         + java.net.URLEncoder.encode(naturalLanguage, java.nio.charset.StandardCharsets.UTF_8);
+  }
+
+  // 이미지 검색
+  @PostMapping("/searchItemsByImage")
+  public String searchItemsByImage(@RequestParam(value = "file", required = false) MultipartFile file, Model model) {
+
+    if (file == null || file.isEmpty()) {
+      model.addAttribute("message", "Please upload an image.");
+      return ERROR_VIEW;
+    }
+
+    try {
+      List<Item> items = imageSearchService.searchItemsByImage(file);
+
+      System.out.println("Search result count: " + items.size());
+
+      for (Item item : items) {
+        System.out.printf("ITEMID: %s / Similarity: %.6f%n", item.getItemId(), item.getImageSimilarity());
+      }
+
+      model.addAttribute("itemList", items);
+      model.addAttribute("searchQuery", file.getOriginalFilename());
+      model.addAttribute("searchType", "IMAGE");
+      model.addAttribute("showSearchDiagnostics", false);
+
+      String imageBase64 = java.util.Base64.getEncoder()
+              .encodeToString(file.getBytes());
+
+      model.addAttribute("searchImage", imageBase64);
+      model.addAttribute("searchImageType", file.getContentType());
+
+      return "catalog/SearchItems";
+
+    } catch (IOException | RestClientException | IllegalStateException e) {
+      e.printStackTrace();
+      model.addAttribute("message", "Image search failed.");
+      return ERROR_VIEW;
+    }
   }
 
 }

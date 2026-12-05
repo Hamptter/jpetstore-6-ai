@@ -95,6 +95,9 @@ public class Item implements Serializable {
   private String imagePath;
   private String estimatedAgeStage;
 
+  private String itemImageEmbedding;
+  private double imageSimilarity;
+
   /**
    * Gets the item id.
    *
@@ -337,6 +340,22 @@ public class Item implements Serializable {
 
   public void setEstimatedAgeStage(String estimatedAgeStage) {
     this.estimatedAgeStage = estimatedAgeStage;
+  }
+
+  public String getItemImageEmbedding() {
+    return itemImageEmbedding;
+  }
+
+  public void setItemImageEmbedding(String itemImageEmbedding) {
+    this.itemImageEmbedding = itemImageEmbedding;
+  }
+
+  public double getImageSimilarity() {
+    return imageSimilarity;
+  }
+
+  public void setImageSimilarity(double imageSimilarity) {
+    this.imageSimilarity = imageSimilarity;
   }
 
   @Override

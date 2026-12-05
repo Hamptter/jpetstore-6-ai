@@ -296,6 +296,28 @@
     </pluginManagement>
 
     <plugins>
+      <!-- Exclude Python server from automatic license formatting -->
+      <plugin>
+          <groupId>com.mycila</groupId>
+          <artifactId>license-maven-plugin</artifactId>
+          <configuration>
+              <licenseSets combine.self="override">
+                  <licenseSet>
+                      <header>${project.basedir}/LICENSE_HEADER</header>
+                      <excludes>
+                          <exclude>**/*.ctrl</exclude>
+                          <exclude>**/*.dat</exclude>
+                          <exclude>ICLA</exclude>
+                          <exclude>KEYS</exclude>
+                          <exclude>NOTICE</exclude>
+                          <exclude>**/ibderby/**</exclude>
+                          <exclude>python-server/**</exclude>
+                          <exclude>**/.venv/**</exclude>
+                      </excludes>
+                  </licenseSet>
+              </licenseSets>
+          </configuration>
+      </plugin>
       <plugin>
         <groupId>org.codehaus.cargo</groupId>
         <artifactId>cargo-maven3-plugin</artifactId>

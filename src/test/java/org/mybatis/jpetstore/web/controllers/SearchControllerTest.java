@@ -15,8 +15,8 @@
  */
 package org.mybatis.jpetstore.web.controllers;
 
-import static org.assertj.core.api.Assertions.*;
-import static org.mockito.Mockito.*;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.Mockito.mock;
 
 import org.junit.jupiter.api.Test;
 import org.mybatis.jpetstore.service.SearchDiagnostics;

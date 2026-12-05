@@ -140,6 +140,10 @@ public class CatalogService {
     return result.getItems();
   }
 
+  public List<Item> getItemsWithImageEmbedding() {
+    return itemMapper.getItemsWithImageEmbedding();
+  }
+
   /**
    * Get item.
    *

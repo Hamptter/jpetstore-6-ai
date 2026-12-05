@@ -64,11 +64,38 @@
       <p><a href="${pageContext.request.contextPath}/catalog/searchDiagnostics#${searchTraceId}">Inspect this search (local)</a></p>
     </c:if>
 
-    <p>Search: <c:out value="${searchQuery}"/></p>
+    <c:choose>
+        <c:when test="${searchType eq 'IMAGE'}">
+            <p>Search:</p>
+            <img src="data:<c:out value='${searchImageType}'/>;base64,<c:out value='${searchImage}'/>"
+                 alt="Search image"
+                 style="max-width: 180px;
+                    max-height: 180px;
+                    object-fit: contain;" />
+        </c:when>
+
+        <c:otherwise>
+            <p>Search: <c:out value="${searchQuery}"/></p>
+        </c:otherwise>
+    </c:choose>
     <c:choose>
       <c:when test="${not empty searchError}"><p role="alert"><c:out value="${searchError}"/></p></c:when>
-      <c:when test="${empty itemList}"><p>No supported matches were found. Some requested details may not be recorded in our catalog.</p></c:when>
-      <c:otherwise><p>${fn:length(itemList)} items found. Breed tendencies do not guarantee individual traits.</p></c:otherwise>
+        <c:when test="${empty itemList}">
+            <c:choose>
+                <c:when test="${searchType eq 'IMAGE'}">
+                    <p>No matching items were found.</p>
+                </c:when>
+                <c:otherwise>
+                    <p>No supported matches were found. Some requested details may not be recorded in our catalog.</p>
+                </c:otherwise>
+            </c:choose>
+        </c:when>
+        <c:otherwise>
+            <p>${fn:length(itemList)} items found.</p>
+            <c:if test="${searchType ne 'IMAGE'}">
+                <p>Breed tendencies do not guarantee individual traits.</p>
+            </c:if>
+        </c:otherwise>
     </c:choose>
 
     <table>

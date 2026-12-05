@@ -105,18 +105,12 @@
     INNER JOIN PRODUCT P ON I.PRODUCTID = P.PRODUCTID
 
     <where>
-
-      <!-- ======================== -->
-      <!-- INCLUDE: 포함 조건       -->
-      <!-- ======================== -->
-
       <foreach collection="include" item="condition">
 
         <if test="condition.values != null and condition.values.size() > 0">
 
           <choose>
 
-            <!-- 카테고리 -->
             <when test="condition.field == 'CATEGORY'">
               AND P.CATEGORY IN
               <foreach collection="condition.values" item="v"
@@ -125,7 +119,6 @@
               </foreach>
             </when>
 
-            <!-- 품종명 / 종명 -->
             <when test="condition.field == 'BREED_OR_SPECIES_NAME'">
               AND UPPER(P.NAME) IN
               <foreach collection="condition.values" item="v"
@@ -134,7 +127,6 @@
               </foreach>
             </when>
 
-            <!-- 색상 -->
             <when test="condition.field == 'COLOR'">
               AND EXISTS (
               SELECT 1
@@ -148,7 +140,6 @@
               )
             </when>
 
-            <!-- 무늬 -->
             <when test="condition.field == 'PATTERN'">
               AND I.PATTERN IN
               <foreach collection="condition.values" item="v"
@@ -157,7 +148,6 @@
               </foreach>
             </when>
 
-            <!-- 크기 -->
             <when test="condition.field == 'SIZE_TYPE'">
               AND P.SIZE_TYPE IN
               <foreach collection="condition.values" item="v"
@@ -166,7 +156,6 @@
               </foreach>
             </when>
 
-            <!-- 성장 단계 -->
             <when test="condition.field == 'ESTIMATED_AGE_STAGE'">
               AND I.ESTIMATED_AGE_STAGE IN
               <foreach collection="condition.values" item="v"
@@ -175,7 +164,6 @@
               </foreach>
             </when>
 
-            <!-- 활동량 -->
             <when test="condition.field == 'ACTIVITY_LEVEL'">
               AND P.ACTIVITY_LEVEL IN
               <foreach collection="condition.values" item="v"
@@ -184,7 +172,6 @@
               </foreach>
             </when>
 
-            <!-- 관리 난이도 -->
             <when test="condition.field == 'CARE_LEVEL'">
               AND P.CARE_LEVEL IN
               <foreach collection="condition.values" item="v"
@@ -199,18 +186,12 @@
 
       </foreach>
 
-
-      <!-- ======================== -->
-      <!-- EXCLUDE: 제외 조건       -->
-      <!-- ======================== -->
-
       <foreach collection="exclude" item="condition">
 
         <if test="condition.values != null and condition.values.size() > 0">
 
           <choose>
 
-            <!-- 카테고리 -->
             <when test="condition.field == 'CATEGORY'">
               AND P.CATEGORY NOT IN
               <foreach collection="condition.values" item="v"
@@ -219,7 +200,6 @@
               </foreach>
             </when>
 
-            <!-- 품종명 / 종명 -->
             <when test="condition.field == 'BREED_OR_SPECIES_NAME'">
               AND UPPER(P.NAME) NOT IN
               <foreach collection="condition.values" item="v"
@@ -228,7 +208,6 @@
               </foreach>
             </when>
 
-            <!-- 색상 -->
             <when test="condition.field == 'COLOR'">
               AND NOT EXISTS (
               SELECT 1
@@ -242,7 +221,6 @@
               )
             </when>
 
-            <!-- 무늬 -->
             <when test="condition.field == 'PATTERN'">
               AND I.PATTERN NOT IN
               <foreach collection="condition.values" item="v"
@@ -251,7 +229,6 @@
               </foreach>
             </when>
 
-            <!-- 크기 -->
             <when test="condition.field == 'SIZE_TYPE'">
               AND P.SIZE_TYPE NOT IN
               <foreach collection="condition.values" item="v"
@@ -260,7 +237,6 @@
               </foreach>
             </when>
 
-            <!-- 성장 단계 -->
             <when test="condition.field == 'ESTIMATED_AGE_STAGE'">
               AND I.ESTIMATED_AGE_STAGE NOT IN
               <foreach collection="condition.values" item="v"
@@ -269,7 +245,6 @@
               </foreach>
             </when>
 
-            <!-- 활동량 -->
             <when test="condition.field == 'ACTIVITY_LEVEL'">
               AND P.ACTIVITY_LEVEL NOT IN
               <foreach collection="condition.values" item="v"
@@ -278,7 +253,6 @@
               </foreach>
             </when>
 
-            <!-- 관리 난이도 -->
             <when test="condition.field == 'CARE_LEVEL'">
               AND P.CARE_LEVEL NOT IN
               <foreach collection="condition.values" item="v"
@@ -293,36 +267,26 @@
 
       </foreach>
 
-
-      <!-- ======================== -->
-      <!-- PRICE: 가격 조건         -->
-      <!-- ======================== -->
-
       <foreach collection="price" item="condition">
 
         <choose>
 
-          <!-- 초과 -->
           <when test="condition.operator == 'GT'">
             AND I.LISTPRICE &gt; #{condition.value}
           </when>
 
-          <!-- 이상 -->
           <when test="condition.operator == 'GTE'">
             AND I.LISTPRICE &gt;= #{condition.value}
           </when>
 
-          <!-- 미만 -->
           <when test="condition.operator == 'LT'">
             AND I.LISTPRICE &lt; #{condition.value}
           </when>
 
-          <!-- 이하 -->
           <when test="condition.operator == 'LTE'">
             AND I.LISTPRICE &lt;= #{condition.value}
           </when>
 
-          <!-- 동일 -->
           <when test="condition.operator == 'EQ'">
             AND I.LISTPRICE = #{condition.value}
           </when>
@@ -336,5 +300,40 @@
     ORDER BY I.ITEMID
 
   </select>
+
+  <select id="getItemsWithImageEmbedding"
+          resultType="Item"
+          useCache="false">
+
+    SELECT
+      I.ITEMID,
+      I.IMAGE_PATH AS imagePath,
+      I.ITEM_IMAGE_EMBEDDING AS itemImageEmbedding,
+      I.LISTPRICE,
+      I.UNITCOST,
+      I.SUPPLIER AS supplierId,
+      I.PRODUCTID AS "product.productId",
+      P.NAME AS "product.name",
+      P.DESCN AS "product.description",
+      P.CATEGORY AS "product.categoryId",
+      P.SIZE_TYPE AS "product.sizeType",
+      P.ACTIVITY_LEVEL AS "product.activityLevel",
+      P.CARE_LEVEL AS "product.careLevel",
+      I.ESTIMATED_AGE_STAGE AS estimatedAgeStage,
+      I.STATUS,
+      I.ATTR1 AS attribute1,
+      I.ATTR2 AS attribute2,
+      I.ATTR3 AS attribute3,
+      I.ATTR4 AS attribute4,
+      I.ATTR5 AS attribute5
+
+    FROM ITEM I
+           INNER JOIN PRODUCT P
+                      ON I.PRODUCTID = P.PRODUCTID
+
+    WHERE I.ITEM_IMAGE_EMBEDDING IS NOT NULL
+
+  </select>
+
 
 </mapper>

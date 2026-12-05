@@ -68,8 +68,30 @@
                 <form method="get" action="${pageContext.request.contextPath}/catalog/search">
                     <input type="text" name="q" aria-label="Search pets"
                            placeholder="Describe the pet you want" size="24" maxlength="1000"
-                           value="<c:out value='${searchQuery}'/>" />
+                           value="<c:out value='${searchType eq "IMAGE" ? "" : searchQuery}'/>" />
                     <input type="submit" value="Search" />
+                </form>
+
+                <form method="post"
+                      action="${pageContext.request.contextPath}/catalog/searchItemsByImage"
+                      enctype="multipart/form-data">
+
+                    <div class="image-file-input">
+                        <label for="imageFile">Choose File</label>
+
+                        <span id="imageFileName">No file chosen</span>
+
+                        <input type="file"
+                               id="imageFile"
+                               name="file"
+                               accept="image/*"
+                               required
+                               onchange="document.getElementById('imageFileName').textContent =
+                   this.files.length ? this.files[0].name : 'No file chosen';" />
+                    </div>
+
+                    <input type="submit" value="Image Search" />
+
                 </form>
             </div>
         </div>
