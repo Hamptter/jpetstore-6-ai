@@ -185,8 +185,7 @@ public class CatalogController {
       model.addAttribute("searchType", "IMAGE");
       model.addAttribute("showSearchDiagnostics", false);
 
-      String imageBase64 = java.util.Base64.getEncoder()
-              .encodeToString(file.getBytes());
+      String imageBase64 = java.util.Base64.getEncoder().encodeToString(file.getBytes());
 
       model.addAttribute("searchImage", imageBase64);
       model.addAttribute("searchImageType", file.getContentType());

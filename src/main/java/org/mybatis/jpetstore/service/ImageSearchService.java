@@ -69,8 +69,8 @@ public class ImageSearchService {
     // 4. 유사도 내림차순 정렬
     items.sort(Comparator.comparingDouble(Item::getImageSimilarity).reversed());
 
-    // 5. 상위 10개 상품 반환
-    return items.stream().limit(10).toList();
+    // 5. 유사도 0.5 이상인 상품을 최대 3개 반환
+    return items.stream().filter(item -> item.getImageSimilarity() >= 0.5).limit(3).toList();
   }
 
   // 정규화된 벡터의 코사인 유사도 계산 (내적)
