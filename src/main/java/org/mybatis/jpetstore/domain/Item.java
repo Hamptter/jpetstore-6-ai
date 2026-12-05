@@ -26,6 +26,48 @@ public class Item implements Serializable {
   /** The serial version uid. */
   private static final long serialVersionUID = -2159121673445254631L;
 
+  private String searchReason;
+  private java.util.List<SearchEvidence> searchEvidence = java.util.List.of();
+
+  public String getSearchReason() {
+    return searchReason;
+  }
+
+  public void setSearchReason(String value) {
+    searchReason = value;
+  }
+
+  public java.util.List<SearchEvidence> getSearchEvidence() {
+    return searchEvidence;
+  }
+
+  public void setSearchEvidence(java.util.List<SearchEvidence> value) {
+    searchEvidence = value;
+  }
+
+  public static class SearchEvidence implements Serializable {
+    private static final long serialVersionUID = 1L;
+    private final String sourceTitle, sourceUrl, quote;
+
+    public SearchEvidence(String sourceTitle, String sourceUrl, String quote) {
+      this.sourceTitle = sourceTitle;
+      this.sourceUrl = sourceUrl;
+      this.quote = quote;
+    }
+
+    public String getSourceTitle() {
+      return sourceTitle;
+    }
+
+    public String getSourceUrl() {
+      return sourceUrl;
+    }
+
+    public String getQuote() {
+      return quote;
+    }
+  }
+
   /** The item id. */
   private String itemId;
   /** The list price. */

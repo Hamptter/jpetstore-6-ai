@@ -10,3 +10,8 @@
 *.properties
 .env
 .github/keys/
+
+# Local credentials and runtime output
+.env.*
+!.env.example
+*.log

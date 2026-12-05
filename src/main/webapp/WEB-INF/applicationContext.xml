@@ -31,6 +31,10 @@
     <jdbc:embedded-database id="dataSource">
         <jdbc:script location="classpath:database/jpetstore-hsqldb-schema.sql"/>
         <jdbc:script location="classpath:database/jpetstore-hsqldb-dataload.sql"/>
+        <jdbc:script location="classpath:database/jpetstore-traits-schema.sql"/>
+        <jdbc:script location="classpath:database/jpetstore-traits-dataload.sql"/>
+        <jdbc:script location="classpath:database/jpetstore-knowledge-schema.sql"/>
+        <jdbc:script location="classpath:database/jpetstore-knowledge-dataload.sql"/>
     </jdbc:embedded-database>
 
     <!-- transaction manager, use DataSourceTransactionManager" for JDBC local tx -->

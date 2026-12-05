@@ -1,0 +1,587 @@
+[
+  {
+    "productId": "DOG-01",
+    "name": "Golden Retriever",
+    "category": "DOGS",
+    "catalogDescription": "General characteristics: Golden coat and floppy ears. Requires regular exercise and brushing.\nBehavior and activity: Often sociable and responsive to reward-based training. Enjoys retrieving games and regular walks.\nCare and environment: Needs daily exercise, companionship and brushing of its dense double coat; suits households able to provide time for both.\nNote: These are general breed or species tendencies; individual appearance, behavior and needs may vary.",
+    "sourceBreed": "Golden Retriever",
+    "ratingCount": 31,
+    "externalRatingsAvailable": true
+  },
+  {
+    "productId": "DOG-02",
+    "name": "Labrador Retriever",
+    "category": "DOGS",
+    "catalogDescription": "General characteristics: Short dense coat and athletic build. Needs exercise and weight management.\nBehavior and activity: Often outgoing and food-motivated, with an athletic retrieving background. Enjoys swimming where safe, games and walks.\nCare and environment: Needs regular exercise, portion control and coat maintenance; benefits from structured training and family interaction.\nNote: These are general breed or species tendencies; individual appearance, behavior and needs may vary.",
+    "sourceBreed": "Labrador Retriever",
+    "ratingCount": 31,
+    "externalRatingsAvailable": true
+  },
+  {
+    "productId": "DOG-03",
+    "name": "Poodle",
+    "category": "DOGS",
+    "catalogDescription": "General characteristics: Curly coat and intelligent, active temperament. Requires frequent grooming.\nBehavior and activity: Typically alert, trainable and playful. Toy, miniature and standard varieties differ substantially in size.\nCare and environment: Needs mental challenges, exercise appropriate to size, and regular clipping and brushing of the curly coat.\nNote: These are general breed or species tendencies; individual appearance, behavior and needs may vary.",
+    "sourceBreed": "Poodle",
+    "ratingCount": 31,
+    "externalRatingsAvailable": true
+  },
+  {
+    "productId": "DOG-04",
+    "name": "Maltese",
+    "category": "DOGS",
+    "catalogDescription": "General characteristics: Long white coat. Requires brushing and gentle handling.\nBehavior and activity: Often affectionate and attentive to companions. Its small frame suits indoor living with regular play and short walks.\nCare and environment: Long coats require frequent brushing or trimming; gentle handling and dental care are important.\nNote: These are general breed or species tendencies; individual appearance, behavior and needs may vary.",
+    "sourceBreed": "Maltese",
+    "ratingCount": 31,
+    "externalRatingsAvailable": true
+  },
+  {
+    "productId": "DOG-05",
+    "name": "Pomeranian",
+    "category": "DOGS",
+    "catalogDescription": "General characteristics: Fluffy double coat and compact build. Regular brushing is important.\nBehavior and activity: Often lively, alert and vocal despite its small size. Enjoys short walks and interactive play.\nCare and environment: Needs double-coat brushing, consistent training and protection from rough handling; compact housing can work with adequate activity.\nNote: These are general breed or species tendencies; individual appearance, behavior and needs may vary.",
+    "sourceBreed": "Pomeranian",
+    "ratingCount": 31,
+    "externalRatingsAvailable": true
+  },
+  {
+    "productId": "DOG-06",
+    "name": "Chihuahua",
+    "category": "DOGS",
+    "catalogDescription": "General characteristics: Very small dog with prominent ears. Needs gentle handling and warmth.\nBehavior and activity: Often alert and closely attached to familiar people; confidence and sociability vary.\nCare and environment: Needs gentle handling, dental care, protection from cold and regular short exercise; avoid assuming small size means no training is needed.\nNote: These are general breed or species tendencies; individual appearance, behavior and needs may vary.",
+    "sourceBreed": "Chihuahua",
+    "ratingCount": 31,
+    "externalRatingsAvailable": true
+  },
+  {
+    "productId": "DOG-07",
+    "name": "Shiba Inu",
+    "category": "DOGS",
+    "catalogDescription": "General characteristics: Spitz-type dog with upright ears and curled tail. Needs consistent training.\nBehavior and activity: Often independent, alert and curious. A secure lead and enclosure are useful because pursuit behavior can be strong.\nCare and environment: Needs daily exercise, early socialization, patient training and seasonal coat brushing.\nNote: These are general breed or species tendencies; individual appearance, behavior and needs may vary.",
+    "sourceBreed": "Shiba Inu",
+    "ratingCount": 31,
+    "externalRatingsAvailable": true
+  },
+  {
+    "productId": "DOG-08",
+    "name": "Pembroke Welsh Corgi",
+    "category": "DOGS",
+    "catalogDescription": "General characteristics: Short legs and long body. Requires exercise and weight management.\nBehavior and activity: Often attentive and energetic, reflecting its herding background. Enjoys training and interactive games.\nCare and environment: Needs regular exercise and weight control; avoid excessive impact on its long, low-set body.\nNote: These are general breed or species tendencies; individual appearance, behavior and needs may vary.",
+    "sourceBreed": "Pembroke Welsh Corgi",
+    "ratingCount": 31,
+    "externalRatingsAvailable": true
+  },
+  {
+    "productId": "DOG-09",
+    "name": "Beagle",
+    "category": "DOGS",
+    "catalogDescription": "General characteristics: Scent hound with floppy ears. Needs enrichment and secure outdoor space.\nBehavior and activity: Often sociable and curious, with a strong interest in scents. May be vocal and follow scent trails.\nCare and environment: Needs walks, scent-based enrichment, secure containment and portion control.\nNote: These are general breed or species tendencies; individual appearance, behavior and needs may vary.",
+    "sourceBreed": "Beagle",
+    "ratingCount": 31,
+    "externalRatingsAvailable": true
+  },
+  {
+    "productId": "DOG-10",
+    "name": "Siberian Husky",
+    "category": "DOGS",
+    "catalogDescription": "General characteristics: Thick double coat and athletic build. Needs substantial exercise and secure containment.\nBehavior and activity: Often energetic and social, with an endurance-oriented working background. May roam if containment is inadequate.\nCare and environment: Needs substantial daily activity, secure outdoor access, coat care and precautions against overheating.\nNote: These are general breed or species tendencies; individual appearance, behavior and needs may vary.",
+    "sourceBreed": "Siberian Husky",
+    "ratingCount": 31,
+    "externalRatingsAvailable": true
+  },
+  {
+    "productId": "DOG-11",
+    "name": "Border Collie",
+    "category": "DOGS",
+    "catalogDescription": "General characteristics: Athletic herding dog. Requires extensive mental and physical stimulation.\nBehavior and activity: Often highly responsive to training and movement, with strong herding tendencies.\nCare and environment: Needs sustained mental and physical enrichment, structured activities and an owner able to meet demanding exercise needs.\nNote: These are general breed or species tendencies; individual appearance, behavior and needs may vary.",
+    "sourceBreed": "Border Collie",
+    "ratingCount": 31,
+    "externalRatingsAvailable": true
+  },
+  {
+    "productId": "DOG-12",
+    "name": "French Bulldog",
+    "category": "DOGS",
+    "catalogDescription": "General characteristics: Compact flat-faced dog. Requires heat and breathing precautions.\nBehavior and activity: Often companion-oriented and playful, but exercise tolerance varies. Short-muzzled anatomy can restrict breathing and heat tolerance.\nCare and environment: Needs gentle activity, cool conditions and veterinary attention to breathing concerns; compact living does not eliminate these needs.\nNote: These are general breed or species tendencies; individual appearance, behavior and needs may vary.",
+    "sourceBreed": "French Bulldog",
+    "ratingCount": 31,
+    "externalRatingsAvailable": true
+  },
+  {
+    "productId": "DOG-13",
+    "name": "Dachshund",
+    "category": "DOGS",
+    "catalogDescription": "General characteristics: Long body and short legs. Requires precautions against spinal strain.\nBehavior and activity: Often curious and bold, with a scent-hunting background. Enjoys exploration and moderate exercise.\nCare and environment: Needs weight control and precautions against repeated high-impact jumping; coat maintenance varies by coat type.\nNote: These are general breed or species tendencies; individual appearance, behavior and needs may vary.",
+    "sourceBreed": "Dachshund",
+    "ratingCount": 31,
+    "externalRatingsAvailable": true
+  },
+  {
+    "productId": "DOG-14",
+    "name": "Shih Tzu",
+    "category": "DOGS",
+    "catalogDescription": "General characteristics: Long coat and short muzzle. Requires grooming and heat precautions.\nBehavior and activity: Often companion-oriented and comfortable with indoor routines and gentle play.\nCare and environment: Needs regular coat and facial care, moderate exercise and protection from overheating associated with a short muzzle.\nNote: These are general breed or species tendencies; individual appearance, behavior and needs may vary.",
+    "sourceBreed": "Shih Tzu",
+    "ratingCount": 31,
+    "externalRatingsAvailable": true
+  },
+  {
+    "productId": "DOG-15",
+    "name": "Jindo",
+    "category": "DOGS",
+    "catalogDescription": "General characteristics: Korean spitz-type dog with upright ears. Needs socialization and exercise.\nBehavior and activity: Often alert and independent, with a strong attachment to familiar handlers. Social behavior varies.\nCare and environment: Needs consistent socialization, reward-based training, secure exercise and coat maintenance.\nNote: These are general breed or species tendencies; individual appearance, behavior and needs may vary.",
+    "sourceBreed": null,
+    "ratingCount": 0,
+    "externalRatingsAvailable": false,
+    "externalSummary": {
+      "text": "The Korean Jindo is described as loyal, alert and intelligent. This is a breed tendency rather than a temperament assessment of the listed animal.",
+      "source": "AKC: Korean Jindo Dog",
+      "url": "https://www.akc.org/dog-breeds/korean-jindo-dog/",
+      "retrievedOn": "2026-12-04"
+    }
+  },
+  {
+    "productId": "CAT-01",
+    "name": "Korean Domestic Shorthair",
+    "category": "CATS",
+    "catalogDescription": "General characteristics: Domestic shorthaired cat with variable coat colors and patterns. Individual temperament varies.\nBehavior and activity: A broad domestic shorthair population rather than a uniform pedigree breed. Body size, coat pattern and social behavior vary widely.\nCare and environment: Needs balanced nutrition, scratching surfaces, hiding places, daily play and routine veterinary care; no fixed temperament should be assumed.\nNote: These are general breed or species tendencies; individual appearance, behavior and needs may vary.",
+    "sourceBreed": null,
+    "ratingCount": 0,
+    "externalRatingsAvailable": false,
+    "externalSummary": {
+      "text": "General domestic-cat guidance, not a Korean Domestic Shorthair breed rating: play and exploration support activity and mental stimulation. Individual cats differ; a generic domestic-cat label does not establish a fixed temperament.",
+      "source": "RSPCA: cat care",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/cats",
+      "retrievedOn": "2026-12-04"
+    }
+  },
+  {
+    "productId": "CAT-02",
+    "name": "British Shorthair",
+    "category": "CATS",
+    "catalogDescription": "General characteristics: Dense coat and rounded face. Needs play and weight management.\nBehavior and activity: Often relatively calm and independent, with a sturdy build and dense short coat.\nCare and environment: Needs interactive play, portion control, scratching areas and regular brushing; may suit quieter indoor households.\nNote: These are general breed or species tendencies; individual appearance, behavior and needs may vary.",
+    "sourceBreed": "British Shorthair",
+    "ratingCount": 8,
+    "externalRatingsAvailable": true
+  },
+  {
+    "productId": "CAT-03",
+    "name": "Russian Blue",
+    "category": "CATS",
+    "catalogDescription": "General characteristics: Blue-gray short coat and slender build. Benefits from quiet spaces and enrichment.\nBehavior and activity: Often described as observant and reserved with unfamiliar people, while engaging with familiar companions.\nCare and environment: Benefits from predictable routines, quiet retreats, daily play and occasional coat brushing.\nNote: These are general breed or species tendencies; individual appearance, behavior and needs may vary.",
+    "sourceBreed": "Russian Blue",
+    "ratingCount": 9,
+    "externalRatingsAvailable": true
+  },
+  {
+    "productId": "CAT-04",
+    "name": "Persian",
+    "category": "CATS",
+    "catalogDescription": "General characteristics: Long coat and often shortened face. Requires frequent grooming and health monitoring.\nBehavior and activity: Often described as calm and less inclined to vigorous climbing than some breeds.\nCare and environment: Long coats require frequent grooming; shortened facial anatomy in some lines warrants eye and breathing care. Needs indoor enrichment.\nNote: These are general breed or species tendencies; individual appearance, behavior and needs may vary.",
+    "sourceBreed": "Persian",
+    "ratingCount": 8,
+    "externalRatingsAvailable": true
+  },
+  {
+    "productId": "CAT-05",
+    "name": "Siamese",
+    "category": "CATS",
+    "catalogDescription": "General characteristics: Color-point coat and slender body. Often vocal and socially interactive.\nBehavior and activity: Often vocal, curious and socially interactive. Enjoys climbing, puzzle toys and attention.\nCare and environment: Needs daily play, companionship and opportunities to explore; may not suit households seeking a consistently quiet cat.\nNote: These are general breed or species tendencies; individual appearance, behavior and needs may vary.",
+    "sourceBreed": null,
+    "ratingCount": 0,
+    "externalRatingsAvailable": false,
+    "externalSummary": {
+      "text": "Siamese cats tend to be talkative, affectionate and energetic, and can be demanding of attention. This is a breed tendency, not a guarantee for an individual cat.",
+      "source": "CFA: Siamese",
+      "url": "https://cfa.org/breed/siamese/",
+      "retrievedOn": "2026-12-04"
+    }
+  },
+  {
+    "productId": "CAT-06",
+    "name": "Ragdoll",
+    "category": "CATS",
+    "catalogDescription": "General characteristics: Semi-long color-point coat. Needs brushing and indoor enrichment.\nBehavior and activity: Often described as gentle and people-oriented, though tolerance of handling is individual.\nCare and environment: Needs coat brushing, scratching and climbing opportunities, play and appropriate nutrition for its large frame.\nNote: These are general breed or species tendencies; individual appearance, behavior and needs may vary.",
+    "sourceBreed": "Ragdoll Cats",
+    "ratingCount": 9,
+    "externalRatingsAvailable": true
+  },
+  {
+    "productId": "CAT-07",
+    "name": "Maine Coon",
+    "category": "CATS",
+    "catalogDescription": "General characteristics: Large cat with long coat and tufted ears. Requires regular grooming.\nBehavior and activity: Often sociable and playful, with a substantial frame and semi-long coat.\nCare and environment: Needs sturdy climbing surfaces, spacious resting areas, regular grooming and portion control.\nNote: These are general breed or species tendencies; individual appearance, behavior and needs may vary.",
+    "sourceBreed": "Maine Coon",
+    "ratingCount": 9,
+    "externalRatingsAvailable": true
+  },
+  {
+    "productId": "CAT-08",
+    "name": "Bengal",
+    "category": "CATS",
+    "catalogDescription": "General characteristics: Spotted or marbled coat. Needs substantial play and enrichment.\nBehavior and activity: Often active, inquisitive and interested in climbing and interactive tasks.\nCare and environment: Needs substantial play, vertical space, puzzle enrichment and secure housing; may be demanding for owners seeking a low-activity companion.\nNote: These are general breed or species tendencies; individual appearance, behavior and needs may vary.",
+    "sourceBreed": "Bengal Cats",
+    "ratingCount": 9,
+    "externalRatingsAvailable": true
+  },
+  {
+    "productId": "SMP-01",
+    "name": "Syrian Hamster",
+    "category": "SMALLPETS",
+    "catalogDescription": "General characteristics: Typically solitary hamster. Needs deep bedding and suitable exercise wheel.\nBehavior and activity: Generally solitary and most active around dusk or at night. Enjoys burrowing, foraging and running.\nCare and environment: Needs a secure enclosure with deep bedding, hides and a suitably sized solid running wheel; housing adults together risks conflict.\nNote: These are general breed or species tendencies; individual appearance, behavior and needs may vary.",
+    "sourceBreed": null,
+    "ratingCount": 0,
+    "externalRatingsAvailable": false,
+    "externalSummary": {
+      "text": "Syrian hamsters are solitary and should be housed separately. Hamsters are nocturnal and can be hurt by rough handling. Small size does not mean simple care.",
+      "source": "RSPCA: hamsters",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/hamsters",
+      "retrievedOn": "2026-12-04"
+    }
+  },
+  {
+    "productId": "SMP-04",
+    "name": "Guinea Pig",
+    "category": "SMALLPETS",
+    "catalogDescription": "General characteristics: Social herbivore requiring hay, vitamin C and compatible companionship.\nBehavior and activity: Social grazing mammal that communicates through sounds and benefits from compatible companionship.\nCare and environment: Needs abundant grass hay, dietary vitamin C, a spacious floor area, hiding places and gentle handling.\nNote: These are general breed or species tendencies; individual appearance, behavior and needs may vary.",
+    "sourceBreed": null,
+    "ratingCount": 0,
+    "externalRatingsAvailable": false,
+    "externalSummary": {
+      "text": "Guinea pigs need companionship and should not live alone. Their food needs plenty of fibre and an adequate vitamin C supply.",
+      "source": "RSPCA: guinea pigs",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/guineapigs",
+      "retrievedOn": "2026-12-04"
+    }
+  },
+  {
+    "productId": "SMP-06",
+    "name": "Netherland Dwarf Rabbit",
+    "category": "SMALLPETS",
+    "catalogDescription": "General characteristics: Compact rabbit with short ears. Requires hay and space to exercise.\nBehavior and activity: Small rabbit variety that enjoys exploration, chewing and resting in sheltered areas. Handling tolerance varies.\nCare and environment: Needs hay-based nutrition, safe exercise space, enrichment, compatible companionship and rabbit-experienced veterinary care.\nNote: These are general breed or species tendencies; individual appearance, behavior and needs may vary.",
+    "sourceBreed": null,
+    "ratingCount": 0,
+    "externalRatingsAvailable": false,
+    "externalSummary": {
+      "text": "General rabbit guidance, not a dwarf-breed-specific assessment: rabbits need a compatible rabbit companion, space and long-term care. They can learn litter-tray habits, but generally prefer not to be picked up.",
+      "source": "RSPCA: rabbit care",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rabbits",
+      "retrievedOn": "2026-12-04"
+    }
+  },
+  {
+    "productId": "SMP-08",
+    "name": "African Pygmy Hedgehog",
+    "category": "SMALLPETS",
+    "catalogDescription": "General characteristics: Nocturnal spiny mammal. Needs appropriate warmth and specialized care.\nBehavior and activity: Generally nocturnal and solitary; may curl into a ball when disturbed.\nCare and environment: Needs stable suitable warmth, hiding places, a safe running wheel and a species-appropriate diet; requires access to exotic-animal veterinary care.\nNote: These are general breed or species tendencies; individual appearance, behavior and needs may vary.",
+    "sourceBreed": null,
+    "ratingCount": 0,
+    "externalRatingsAvailable": false,
+    "externalSummary": {
+      "text": "African pygmy hedgehogs are active at night, naturally solitary and need room to roam. Their complex care needs are difficult to meet; RSPCA does not recommend them as pets.",
+      "source": "RSPCA: African pygmy hedgehogs",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other/africanpygmyhedgehogs",
+      "retrievedOn": "2026-12-04"
+    }
+  },
+  {
+    "productId": "FSH-01",
+    "name": "Goldfish",
+    "category": "FISH",
+    "catalogDescription": "General characteristics: Freshwater fish with varied body and fin shapes. Requires adequate filtration and space.\nBehavior and activity: Active freshwater fish with considerable variation between common and fancy forms. Often searches the substrate for food.\nCare and environment: Needs a spacious aquarium, effective biological filtration and regular water testing; a small unfiltered bowl is unsuitable.\nNote: These are general breed or species tendencies; individual appearance, behavior and needs may vary.",
+    "sourceBreed": null,
+    "ratingCount": 0,
+    "externalRatingsAvailable": false,
+    "externalSummary": {
+      "text": "General fish guidance: provide environmental enrichment; overcrowding creates competition and stress. This does not establish species-specific compatibility.",
+      "source": "RSPCA: fish behaviour",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/behaviour",
+      "retrievedOn": "2026-12-04"
+    }
+  },
+  {
+    "productId": "FSH-02",
+    "name": "Guppy",
+    "category": "FISH",
+    "catalogDescription": "General characteristics: Small livebearing fish with colorful tails. Requires stable water conditions.\nBehavior and activity: Small active livebearer, often kept in compatible groups. Males and females may reproduce readily.\nCare and environment: Needs a cycled aquarium with stable water chemistry, suitable temperature and cover; plan for offspring and avoid fin-nipping tankmates.\nNote: These are general breed or species tendencies; individual appearance, behavior and needs may vary.",
+    "sourceBreed": null,
+    "ratingCount": 0,
+    "externalRatingsAvailable": false,
+    "externalSummary": {
+      "text": "General fish guidance: provide environmental enrichment; overcrowding creates competition and stress. This does not establish species-specific compatibility.",
+      "source": "RSPCA: fish behaviour",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/behaviour",
+      "retrievedOn": "2026-12-04"
+    }
+  },
+  {
+    "productId": "FSH-03",
+    "name": "Betta",
+    "category": "FISH",
+    "catalogDescription": "General characteristics: Colorful fish with variable fin shapes. Needs heated filtered water and careful tankmate selection.\nBehavior and activity: Surface-oriented tropical fish; males commonly show territorial behavior toward other males.\nCare and environment: Needs a heated, filtered aquarium with gentle flow, surface access and hiding places; select tankmates carefully.\nNote: These are general breed or species tendencies; individual appearance, behavior and needs may vary.",
+    "sourceBreed": null,
+    "ratingCount": 0,
+    "externalRatingsAvailable": false,
+    "externalSummary": {
+      "text": "General fish guidance: provide environmental enrichment; overcrowding creates competition and stress. This does not establish species-specific compatibility.",
+      "source": "RSPCA: fish behaviour",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/behaviour",
+      "retrievedOn": "2026-12-04"
+    }
+  },
+  {
+    "productId": "FSH-04",
+    "name": "Neon Tetra",
+    "category": "FISH",
+    "catalogDescription": "General characteristics: Small schooling fish with blue and red stripes. Needs a suitable group and stable water.\nBehavior and activity: Small shoaling fish that generally feels more secure in a compatible group.\nCare and environment: Needs stable tropical freshwater conditions, planted cover and peaceful tankmates; avoid abrupt changes in water chemistry.\nNote: These are general breed or species tendencies; individual appearance, behavior and needs may vary.",
+    "sourceBreed": null,
+    "ratingCount": 0,
+    "externalRatingsAvailable": false,
+    "externalSummary": {
+      "text": "General fish guidance: provide environmental enrichment; overcrowding creates competition and stress. This does not establish species-specific compatibility.",
+      "source": "RSPCA: fish behaviour",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/behaviour",
+      "retrievedOn": "2026-12-04"
+    }
+  },
+  {
+    "productId": "FSH-05",
+    "name": "Freshwater Angelfish",
+    "category": "FISH",
+    "catalogDescription": "General characteristics: Tall laterally compressed fish with elongated fins. Needs a suitable tall aquarium.\nBehavior and activity: Tall-bodied tropical cichlid that may become territorial during breeding and may prey on very small fish.\nCare and environment: Needs a mature aquarium with sufficient vertical space, stable warm water and carefully selected tankmates.\nNote: These are general breed or species tendencies; individual appearance, behavior and needs may vary.",
+    "sourceBreed": null,
+    "ratingCount": 0,
+    "externalRatingsAvailable": false,
+    "externalSummary": {
+      "text": "General fish guidance: provide environmental enrichment; overcrowding creates competition and stress. This does not establish species-specific compatibility.",
+      "source": "RSPCA: fish behaviour",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/behaviour",
+      "retrievedOn": "2026-12-04"
+    }
+  },
+  {
+    "productId": "FSH-06",
+    "name": "Discus",
+    "category": "FISH",
+    "catalogDescription": "General characteristics: Round-bodied tropical fish. Requires carefully controlled warm water.\nBehavior and activity: Social tropical cichlid with a laterally compressed, rounded body. Sensitive to unsuitable water conditions.\nCare and environment: Needs a mature aquarium, consistently warm clean water, appropriate food and diligent water-quality monitoring.\nNote: These are general breed or species tendencies; individual appearance, behavior and needs may vary.",
+    "sourceBreed": null,
+    "ratingCount": 0,
+    "externalRatingsAvailable": false,
+    "externalSummary": {
+      "text": "General fish guidance: provide environmental enrichment; overcrowding creates competition and stress. This does not establish species-specific compatibility.",
+      "source": "RSPCA: fish behaviour",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/behaviour",
+      "retrievedOn": "2026-12-04"
+    }
+  },
+  {
+    "productId": "FSH-07",
+    "name": "Platy",
+    "category": "FISH",
+    "catalogDescription": "General characteristics: Colorful livebearing freshwater fish. Needs stable water and suitable tankmates.\nBehavior and activity: Generally active livebearing fish that can coexist with compatible peaceful species. Reproduces readily.\nCare and environment: Needs a cycled aquarium, stable water conditions, swimming space and cover; plan for population growth.\nNote: These are general breed or species tendencies; individual appearance, behavior and needs may vary.",
+    "sourceBreed": null,
+    "ratingCount": 0,
+    "externalRatingsAvailable": false,
+    "externalSummary": {
+      "text": "General fish guidance: provide environmental enrichment; overcrowding creates competition and stress. This does not establish species-specific compatibility.",
+      "source": "RSPCA: fish behaviour",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/behaviour",
+      "retrievedOn": "2026-12-04"
+    }
+  },
+  {
+    "productId": "FSH-08",
+    "name": "Corydoras",
+    "category": "FISH",
+    "catalogDescription": "General characteristics: Bottom-dwelling catfish with barbels. Needs suitable substrate and compatible groups.\nBehavior and activity: A group of bottom-oriented catfish species that forage using sensitive barbels. Adult size and needs vary by species.\nCare and environment: Needs compatible conspecifics, smooth substrate, suitable sinking food and clean, oxygenated water; not merely an aquarium cleaner.\nNote: These are general breed or species tendencies; individual appearance, behavior and needs may vary.",
+    "sourceBreed": null,
+    "ratingCount": 0,
+    "externalRatingsAvailable": false,
+    "externalSummary": {
+      "text": "General fish guidance: provide environmental enrichment; overcrowding creates competition and stress. This does not establish species-specific compatibility.",
+      "source": "RSPCA: fish behaviour",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/behaviour",
+      "retrievedOn": "2026-12-04"
+    }
+  },
+  {
+    "productId": "BRD-01",
+    "name": "Budgerigar",
+    "category": "BIRDS",
+    "catalogDescription": "General characteristics: Small parrot with varied plumage colors. Needs social interaction and flight opportunities.\nBehavior and activity: Often social, inquisitive and vocal; enjoys flight, foraging and interaction.\nCare and environment: Needs a spacious safe enclosure, daily opportunities for movement, varied enrichment, appropriate diet and social contact.\nNote: These are general breed or species tendencies; individual appearance, behavior and needs may vary.",
+    "sourceBreed": null,
+    "ratingCount": 0,
+    "externalRatingsAvailable": false,
+    "externalSummary": {
+      "text": "General bird guidance: opportunities for flight, foraging and appropriate social activity matter. Needs vary by species.",
+      "source": "RSPCA: pet bird care",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/birds",
+      "retrievedOn": "2026-12-04"
+    }
+  },
+  {
+    "productId": "BRD-02",
+    "name": "Cockatiel",
+    "category": "BIRDS",
+    "catalogDescription": "General characteristics: Crested parrot with long tail. Needs enrichment and social contact.\nBehavior and activity: Often social and expressive, with calls and whistles; behavior varies with socialization.\nCare and environment: Needs flight and exercise opportunities, safe perches, foraging enrichment and a balanced diet; protect from household airborne hazards.\nNote: These are general breed or species tendencies; individual appearance, behavior and needs may vary.",
+    "sourceBreed": null,
+    "ratingCount": 0,
+    "externalRatingsAvailable": false,
+    "externalSummary": {
+      "text": "General bird guidance: opportunities for flight, foraging and appropriate social activity matter. Needs vary by species.",
+      "source": "RSPCA: pet bird care",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/birds",
+      "retrievedOn": "2026-12-04"
+    }
+  },
+  {
+    "productId": "BRD-03",
+    "name": "Lovebird",
+    "category": "BIRDS",
+    "catalogDescription": "General characteristics: Compact colorful parrot. Needs social enrichment and suitable housing.\nBehavior and activity: Small active parrots that may form strong social bonds and defend space. Species and individual behavior vary.\nCare and environment: Needs secure flight space, chewable enrichment, appropriate nutrition and compatible social arrangements.\nNote: These are general breed or species tendencies; individual appearance, behavior and needs may vary.",
+    "sourceBreed": null,
+    "ratingCount": 0,
+    "externalRatingsAvailable": false,
+    "externalSummary": {
+      "text": "General bird guidance: opportunities for flight, foraging and appropriate social activity matter. Needs vary by species.",
+      "source": "RSPCA: pet bird care",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/birds",
+      "retrievedOn": "2026-12-04"
+    }
+  },
+  {
+    "productId": "BRD-04",
+    "name": "Canary",
+    "category": "BIRDS",
+    "catalogDescription": "General characteristics: Small songbird with variable plumage. Needs room to fly and balanced nutrition.\nBehavior and activity: Often active and valued for song, though singing varies by sex and individual. Usually less suited to frequent handling than companion parrots.\nCare and environment: Needs horizontal flight space, safe perches, bathing opportunities and balanced nutrition.\nNote: These are general breed or species tendencies; individual appearance, behavior and needs may vary.",
+    "sourceBreed": null,
+    "ratingCount": 0,
+    "externalRatingsAvailable": false,
+    "externalSummary": {
+      "text": "General bird guidance: opportunities for flight, foraging and appropriate social activity matter. Needs vary by species.",
+      "source": "RSPCA: pet bird care",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/birds",
+      "retrievedOn": "2026-12-04"
+    }
+  },
+  {
+    "productId": "BRD-05",
+    "name": "Java Sparrow",
+    "category": "BIRDS",
+    "catalogDescription": "General characteristics: Finch with stout beak. Needs suitable social housing and flight space.\nBehavior and activity: Social finch with a sturdy bill; enjoys flying and foraging with compatible companions.\nCare and environment: Needs spacious flight housing, suitable social grouping, varied perches and species-appropriate food.\nNote: These are general breed or species tendencies; individual appearance, behavior and needs may vary.",
+    "sourceBreed": null,
+    "ratingCount": 0,
+    "externalRatingsAvailable": false,
+    "externalSummary": {
+      "text": "General bird guidance: opportunities for flight, foraging and appropriate social activity matter. Needs vary by species.",
+      "source": "RSPCA: pet bird care",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/birds",
+      "retrievedOn": "2026-12-04"
+    }
+  },
+  {
+    "productId": "BRD-06",
+    "name": "Zebra Finch",
+    "category": "BIRDS",
+    "catalogDescription": "General characteristics: Small active finch with distinctive markings. Needs compatible companionship.\nBehavior and activity: Active social finch that communicates with frequent calls and spends time flying and foraging.\nCare and environment: Needs compatible companionship, horizontal flight space, appropriate diet and opportunities for natural activity.\nNote: These are general breed or species tendencies; individual appearance, behavior and needs may vary.",
+    "sourceBreed": null,
+    "ratingCount": 0,
+    "externalRatingsAvailable": false,
+    "externalSummary": {
+      "text": "General bird guidance: opportunities for flight, foraging and appropriate social activity matter. Needs vary by species.",
+      "source": "RSPCA: pet bird care",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/birds",
+      "retrievedOn": "2026-12-04"
+    }
+  },
+  {
+    "productId": "RPT-01",
+    "name": "Leopard Gecko",
+    "category": "REPTILES",
+    "catalogDescription": "General characteristics: Spotted terrestrial gecko. Requires a temperature gradient and appropriate diet.\nBehavior and activity: Terrestrial gecko often active at dusk or night. Uses sheltered spaces and may shed its tail when stressed.\nCare and environment: Needs a thermal gradient, secure hides including a humid hide, appropriate insect prey and suitable calcium provision.\nNote: These are general breed or species tendencies; individual appearance, behavior and needs may vary.",
+    "sourceBreed": null,
+    "ratingCount": 0,
+    "externalRatingsAvailable": false,
+    "externalSummary": {
+      "text": "General reptile guidance: plan appropriate enclosure space, controlled heating and lighting, specialist diet and veterinary access. Requirements differ by species.",
+      "source": "RSPCA: exotic pet care",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other",
+      "retrievedOn": "2026-12-04"
+    }
+  },
+  {
+    "productId": "RPT-02",
+    "name": "Crested Gecko",
+    "category": "REPTILES",
+    "catalogDescription": "General characteristics: Arboreal gecko with prominent crests. Requires climbing space and suitable humidity.\nBehavior and activity: Arboreal gecko generally active at dusk or night, using branches and elevated cover.\nCare and environment: Needs vertical climbing space, appropriate humidity with ventilation, safe temperatures and a nutritionally complete species-appropriate diet.\nNote: These are general breed or species tendencies; individual appearance, behavior and needs may vary.",
+    "sourceBreed": null,
+    "ratingCount": 0,
+    "externalRatingsAvailable": false,
+    "externalSummary": {
+      "text": "General reptile guidance: plan appropriate enclosure space, controlled heating and lighting, specialist diet and veterinary access. Requirements differ by species.",
+      "source": "RSPCA: exotic pet care",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other",
+      "retrievedOn": "2026-12-04"
+    }
+  },
+  {
+    "productId": "RPT-03",
+    "name": "Bearded Dragon",
+    "category": "REPTILES",
+    "catalogDescription": "General characteristics: Spiny-bodied lizard. Requires UVB lighting, basking heat and suitable nutrition.\nBehavior and activity: Diurnal lizard that basks and explores terrestrial environments. Diet changes with growth stage.\nCare and environment: Needs adequate enclosure space, UVB exposure, basking heat, a thermal gradient and balanced age-appropriate nutrition.\nNote: These are general breed or species tendencies; individual appearance, behavior and needs may vary.",
+    "sourceBreed": null,
+    "ratingCount": 0,
+    "externalRatingsAvailable": false,
+    "externalSummary": {
+      "text": "General reptile guidance: plan appropriate enclosure space, controlled heating and lighting, specialist diet and veterinary access. Requirements differ by species.",
+      "source": "RSPCA: exotic pet care",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other",
+      "retrievedOn": "2026-12-04"
+    }
+  },
+  {
+    "productId": "RPT-04",
+    "name": "Corn Snake",
+    "category": "REPTILES",
+    "catalogDescription": "General characteristics: Slender snake with varied color morphs. Requires secure housing and thermal gradient.\nBehavior and activity: Generally secretive but exploratory snake with varied color morphs. Activity often increases around dusk.\nCare and environment: Needs escape-resistant housing, a thermal gradient, secure hides and appropriate whole-prey feeding.\nNote: These are general breed or species tendencies; individual appearance, behavior and needs may vary.",
+    "sourceBreed": null,
+    "ratingCount": 0,
+    "externalRatingsAvailable": false,
+    "externalSummary": {
+      "text": "General reptile guidance: plan appropriate enclosure space, controlled heating and lighting, specialist diet and veterinary access. Requirements differ by species.",
+      "source": "RSPCA: exotic pet care",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other",
+      "retrievedOn": "2026-12-04"
+    }
+  },
+  {
+    "productId": "RPT-05",
+    "name": "Ball Python",
+    "category": "REPTILES",
+    "catalogDescription": "General characteristics: Stocky snake with varied patterns. Needs appropriate humidity and secure hides.\nBehavior and activity: Often secretive and may curl tightly when threatened. Typically spends substantial time under cover.\nCare and environment: Needs secure hides, stable humidity, a thermal gradient and appropriate whole-prey feeding; feeding and shedding should be monitored.\nNote: These are general breed or species tendencies; individual appearance, behavior and needs may vary.",
+    "sourceBreed": null,
+    "ratingCount": 0,
+    "externalRatingsAvailable": false,
+    "externalSummary": {
+      "text": "General reptile guidance: plan appropriate enclosure space, controlled heating and lighting, specialist diet and veterinary access. Requirements differ by species.",
+      "source": "RSPCA: exotic pet care",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other",
+      "retrievedOn": "2026-12-04"
+    }
+  },
+  {
+    "productId": "RPT-06",
+    "name": "Russian Tortoise",
+    "category": "REPTILES",
+    "catalogDescription": "General characteristics: Terrestrial tortoise with rounded shell. Requires UVB, appropriate diet and space.\nBehavior and activity: Terrestrial herbivorous tortoise that explores and digs. Long-term housing commitment is important.\nCare and environment: Needs substantial floor space, appropriate UVB and basking conditions, a suitable high-fiber plant diet and secure shelter.\nNote: These are general breed or species tendencies; individual appearance, behavior and needs may vary.",
+    "sourceBreed": null,
+    "ratingCount": 0,
+    "externalRatingsAvailable": false,
+    "externalSummary": {
+      "text": "General reptile guidance: plan appropriate enclosure space, controlled heating and lighting, specialist diet and veterinary access. Requirements differ by species.",
+      "source": "RSPCA: exotic pet care",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/other",
+      "retrievedOn": "2026-12-04"
+    }
+  }
+]

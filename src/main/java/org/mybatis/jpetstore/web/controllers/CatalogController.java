@@ -129,9 +129,7 @@ public class CatalogController {
       model.addAttribute("message", "Please enter a keyword to search for, then press the search button.");
       return ERROR_VIEW;
     }
-    List<Product> productList = catalogService.searchProductList(keyword.toLowerCase());
-    model.addAttribute("productList", productList);
-    return "catalog/SearchProducts";
+    return "redirect:/catalog/search?q=" + java.net.URLEncoder.encode(keyword, java.nio.charset.StandardCharsets.UTF_8);
   }
 
   // 자연어검색
@@ -152,10 +150,8 @@ public class CatalogController {
       model.addAttribute("message", "Please enter a search query and press the search button."); // 에러메세지 추가
       return ERROR_VIEW; // 에러메세지 출력
     }
-    // 검색어 입력했으면
-    List<Item> itemList = catalogService.searchItemListByAi(naturalLanguage); // Ai로 리스트 검색해오고
-    model.addAttribute("itemList", itemList); // ㅋ주의해라 형태는 동일한데 item 반환해야된다.
-    return "catalog/SearchItems"; // searchItems로!
+    return "redirect:/catalog/search?q="
+        + java.net.URLEncoder.encode(naturalLanguage, java.nio.charset.StandardCharsets.UTF_8);
   }
 
 }

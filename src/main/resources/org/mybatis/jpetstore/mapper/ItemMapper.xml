@@ -47,6 +47,7 @@
   <select id="getItem" resultType="Item">
     select
       I.ITEMID,
+      I.IMAGE_PATH AS imagePath,
       LISTPRICE,
       UNITCOST,
       SUPPLIER AS supplierId,

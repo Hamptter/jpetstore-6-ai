@@ -23,7 +23,16 @@
 
     <table>
         <tr>
-            <td>${product.description}</td>
+            <td>
+                <c:choose>
+                    <c:when test="${not empty item.imagePath}">
+                        <c:url var="itemImageUrl" value="/${item.imagePath}" />
+                        <img src="${itemImageUrl}" alt="<c:out value='${product.name}'/>"
+                             style="max-width: 420px; max-height: 360px; object-fit: contain;" />
+                    </c:when>
+                    <c:otherwise>${product.description}</c:otherwise>
+                </c:choose>
+            </td>
         </tr>
         <tr>
             <td><b> ${item.itemId} </b></td>

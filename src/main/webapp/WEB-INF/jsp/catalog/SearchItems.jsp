@@ -60,8 +60,16 @@
 <div id="Catalog">
 
     <h2>Search Results</h2>
+    <c:if test="${showSearchDiagnostics}">
+      <p><a href="${pageContext.request.contextPath}/catalog/searchDiagnostics#${searchTraceId}">Inspect this search (local)</a></p>
+    </c:if>
 
-    <p>${fn:length(itemList)} items found.</p>
+    <p>Search: <c:out value="${searchQuery}"/></p>
+    <c:choose>
+      <c:when test="${not empty searchError}"><p role="alert"><c:out value="${searchError}"/></p></c:when>
+      <c:when test="${empty itemList}"><p>No supported matches were found. Some requested details may not be recorded in our catalog.</p></c:when>
+      <c:otherwise><p>${fn:length(itemList)} items found. Breed tendencies do not guarantee individual traits.</p></c:otherwise>
+    </c:choose>
 
     <table>
         <tr>
@@ -76,6 +84,7 @@
             <th>Activity Level</th>
             <th>Care Level</th>
             <th>List Price</th>
+            <th>Why this matches</th>
         </tr>
 
         <c:forEach var="item" items="${itemList}">
@@ -135,12 +144,29 @@
                             pattern="$#,##0.00"/>
                 </td>
 
+            <td style="min-width:230px;max-width:360px;text-align:left">
+                  <c:choose>
+                    <c:when test="${not empty item.searchReason}">
+                      <p><c:out value="${item.searchReason}"/></p>
+                      <details><summary>Retrieved evidence</summary>
+                        <c:forEach var="evidence" items="${item.searchEvidence}">
+                          <p><c:out value="${evidence.quote}"/><br/>
+                          <c:choose>
+                            <c:when test="${not empty evidence.sourceUrl}"><a href="<c:out value='${evidence.sourceUrl}'/>" target="_blank" rel="noopener noreferrer"><c:out value="${evidence.sourceTitle}"/></a></c:when>
+                            <c:otherwise><c:out value="${evidence.sourceTitle}"/></c:otherwise>
+                          </c:choose></p>
+                        </c:forEach>
+                      </details>
+                    </c:when>
+                    <c:otherwise>Matches recorded catalog filters.</c:otherwise>
+                  </c:choose>
+                </td>
             </tr>
         </c:forEach>
 
         <c:if test="${empty itemList}">
             <tr>
-                <td colspan="11">No items found.</td>
+                <td colspan="12">No items found.</td>
             </tr>
         </c:if>
 

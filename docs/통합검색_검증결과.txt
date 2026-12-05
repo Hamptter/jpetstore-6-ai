@@ -1,0 +1,37 @@
+====
+       Copyright 2010-2026 the original author or authors.
+
+       Licensed under the Apache License, Version 2.0 (the "License");
+       you may not use this file except in compliance with the License.
+       You may obtain a copy of the License at
+
+          https://www.apache.org/licenses/LICENSE-2.0
+
+       Unless required by applicable law or agreed to in writing, software
+       distributed under the License is distributed on an "AS IS" BASIS,
+       WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+       See the License for the specific language governing permissions and
+       limitations under the License.
+====
+
+﻿2026-12-05
+
+Maven: Tests run 121, Failures 0, Errors 0, Skipped 0. WAR package SUCCESS.
+DB: 실제 47개 PRODUCT, 104개 ITEM 데이터로 조건 검색 검증.
+OR 묶음의 색상-종류 연결, 가격·색상·품종 제외 동시 적용, 중복 제거, 단일 명시 카테고리 누락 보정 검증.
+호환성 설명에서 언급된 동물을 원하는 카테고리로 오해하지 않는 경우 검증.
+설명 조건을 해당 OR 묶음에만 적용하고 구조화 조건을 RAG가 중복 판단하지 않도록 입력 분리 검증.
+잘못된 필드, 근거 없는 인용문, API 장애 시 전체 결과로 대체하지 않는 동작 검증.
+진단 화면 외부/프록시 접속 403, 캐시 금지, 키 형태 문자열 가림, 최근 100개 보관 검증.
+
+Tomcat 9 로컬 임시 서버 + 가짜 OpenAI Responses API:
+상단 검색창 1개 확인.
+dogs 및 dogs without white or cream fur: API 호출 없이 결과 확인.
+white dogs or green birds 및 동일한 한글 질문: 그룹별 필터 연결 확인.
+short fur dog + white 제외: 래브라도 4개 결과와 인용 근거 표시 확인.
+검색 사진과 해당 ITEM 상세 사진 일치 확인.
+진단 페이지 HTTP 200, 유효 조건·DB 결과·RAG 처리·API 인증 오류 단계 표시 확인.
+가짜 API 인증 오류를 넣어 HTTP 500 대신 검색 오류 안내가 표시됨을 확인.
+실제 외부 API 키를 사용하지 않았고 .env 및 사용자 실행기는 읽거나 실행하지 않았다.
+따라서 실제 모델 해석 정확도는 별도 확인 대상이다. 진단 화면에서 실제 실행의 추출 결과를 확인할 수 있다.
+임시 서버는 검증 후 종료했다.

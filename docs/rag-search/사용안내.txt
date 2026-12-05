@@ -1,0 +1,133 @@
+====
+       Copyright 2010-2026 the original author or authors.
+
+       Licensed under the Apache License, Version 2.0 (the "License");
+       you may not use this file except in compliance with the License.
+       You may obtain a copy of the License at
+
+          https://www.apache.org/licenses/LICENSE-2.0
+
+       Unless required by applicable law or agreed to in writing, software
+       distributed under the License is distributed on an "AS IS" BASIS,
+       WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+       See the License for the specific language governing permissions and
+       limitations under the License.
+====
+
+﻿JPetStore 전체 카탈로그 지식 · RAG 검색 적용 안내
+작성일: 2026-12-04
+
+적용 대상: C:\dev\github\jpetstore-6-ai
+
+데이터 범위
+PRODUCT 47개, ITEM 104개는 그대로 유지한다. 기존 사진·가격·상품 ID도 변경하지 않는다.
+47개 품종·종의 기존 설명을 주제별로 분리하고 외부 근거를 보완한 검색용 문단 188개를 PRODUCT_KNOWLEDGE.BODY(CLOB)에 저장한다.
+Kaggle rating.json에서 실제 값이 존재하는 20개 품종의 486개 점수를 저장했다. 이전 10개 품종 샘플을 확장한 것이다.
+나머지 27개 품종·종에는 RSPCA·AKC·CFA의 짧은 설명 요약을 출처와 함께 추가했다.
+일부 자료는 품종 고유 특성이 아니라 해당 동물군의 일반 관리 지식이다. 해당 범위를 문단에 명시했다.
+진돗개·샴·코리안 쇼트헤어의 Kaggle 점수는 없으므로 만들어 넣지 않는다. 기존 카탈로그 설명은 외부 검증을 거친 자료로 표시하지 않는다.
+
+동작 방식
+1. 기존 JPetStore AI Search 입력을 OpenAI에 보내 CATEGORY·색상·가격 등 구조화 조건과 나머지 조건으로 분리한다.
+2. 기존 ItemMapper가 구조화 조건을 SQL로 필터링한다.
+3. 후보 ITEM들의 PRODUCT ID로 DB의 설명·특성 문단을 검색한다.
+4. 구조화 조건으로 표현하지 못한 요구가 있으면 그 문단을 AI에 제공해 충족 여부와 근거를 판단한다.
+5. 서버가 후보 ID와 인용 문장이 실제 조회 자료에 존재하는지 검증한다. 통과한 항목만 기존 SearchItems.jsp에 표시한다.
+6. 결과의 Retrieved evidence를 열면 근거 문장과 출처를 볼 수 있다. 사진 클릭은 같은 ITEM의 상세로 연결된다.
+
+이번 RAG는 소규모 카탈로그를 위한 SQL/메타데이터 검색 기반 RAG이다. 임베딩·벡터 DB를 사용하는 방식은 아니다.
+조건 검색으로 좁힌 품종의 자료를 모두 읽기 때문에 상위 몇 개 문단만 잘라 생기는 누락을 줄인다. 범주가 없는 넓은 질문은 입력 토큰이 더 많아질 수 있다.
+단순 색상·가격 검색은 조건 추출 1회, 설명 판단이 필요한 검색은 통상 API 2회 호출한다. API 키는 기존 OPENAI_API_KEY를 사용한다.
+OPENAI_MODEL을 설정하면 모델을 바꿀 수 있다. 기본 모델 이름은 기존 AiService 설정인 gpt-6-luna를 유지했다. 모델은 Responses API·Structured Outputs·현재 reasoning 설정을 지원해야 한다.
+검색 문장은 최대 1000자. 각 API 요청은 45초 제한이며 SDK 자동 재시도는 사용하지 않는다. 전체 검색에는 최대 두 요청 시간이 걸릴 수 있다.
+
+검색 예시
+dog with curly fur → 개 카테고리로 필터링 후 곱슬 털 설명 검토
+a dog that sheds little and is easy to train → 실제 털 빠짐·훈련 관련 근거 검토
+a pet that is active at night and prefers living alone → 고슴도치·햄스터 등의 설명 검토
+a cat that enjoys attention and is very vocal → 샴 등의 자료 검토
+a female dog with vaccination records → 성별·접종 근거가 없으면 지원되는 결과 없음
+예시는 검증할 시나리오이며 특정 모델 응답이나 결과 순서를 보장하지 않는다.
+
+처리 한계
+검색 자료가 없는 조건은 추측으로 채우지 않는다. 근거 없음과 API 오류는 화면에서 구분한다.
+서버는 인용 문장의 존재와 품종 연결을 검사하지만, 그 문장이 요구를 논리적으로 증명하는지까지 완전 자동 보장하지는 못한다. 실제 모델 결과를 사람이 확인해야 한다.
+품종 점수는 개별 동물의 성격·안전성·알레르기 여부를 보증하지 않는다. 점수는 확률이나 백분율이 아니다.
+외부 API 장애 시 조건에 맞지 않는 전체 상품으로 자동 대체하지 않는다. 예외 원문·API 키는 웹 화면에 표시하지 않는다.
+
+수정할 파일
+src/main/resources/database/jpetstore-knowledge-dataload.sql: 설명과 출처
+src/main/resources/database/jpetstore-traits-dataload.sql: 원자료 점수
+src/main/java/org/mybatis/jpetstore/service/AiService.java: 조건 추출/근거 판단 프롬프트
+src/main/java/org/mybatis/jpetstore/service/RagSearchService.java: 근거 조회와 응답 검증
+docs/rag-search/catalog-knowledge.json: 팀원이 읽기 쉬운 전체 설명·출처 목록
+
+실행
+실행 중인 기존 서버를 그 서버의 터미널에서 Ctrl+C로 종료한다.
+API 키를 설정했던 동일 PowerShell에서 아래를 실행한다.
+cd C:\dev\github\jpetstore-6-ai
+.\mvnw.cmd clean package -Dbnd.skip=true -Drewrite.skip=true
+.\mvnw.cmd cargo:run -P tomcat9
+웹 주소는 기존 설정을 사용한다. 일반 기본값은 http://localhost:8080/jpetstore/catalog 이다.
+bnd.skip은 Tomcat 실행에 필요 없는 OSGi 분석을 생략해 과도한 메모리 사용을 줄이기 위한 빌드 옵션이다. 테스트 생략 옵션이 아니다.
+새 WAR를 만들기 전 서버를 종료해야 한다. 브라우저 새로고침만으로 SQL·Java 수정은 적용되지 않는다.
+
+DB 주의
+현재 프로젝트는 시작할 때 SQL로 생성하는 내장 메모리 DB이다. 서버를 재시작하면 새 사용자·주문 등 실행 중 추가한 데이터가 유지되지 않는다. 이번 변경에서 영구 DB로 전환하지는 않았다.
+기존 SQL 뒤에 traits-schema → traits-dataload → knowledge-schema → knowledge-dataload 순서로 로드한다.
+이 SQL은 신규 DB 초기화용이며 이미 같은 테이블이 있는 DB에 반복 실행하는 마이그레이션 스크립트가 아니다.
+실제 파일에 저장된 SQL은 유지되고 서버가 이를 읽어 DB를 다시 구성한다.
+
+출처·재사용
+Kaggle 원자료의 재배포 라이선스는 이전 샘플과 마찬가지로 확인이 필요하다는 기록을 유지했다.
+RSPCA·AKC·CFA 문장은 원문 복제가 아니라 짧은 요약이며 원출처 권리를 별도로 기록했다.
+KNOWLEDGE_SOURCE의 SHA256은 Kaggle 원본 파일 또는 저장한 설명 요약의 해시이다. 요약 해시는 원격 웹페이지 전체 해시가 아니다.
+
+품종별 외부 자료 연결
+DOG-01 | Golden Retriever | Kaggle 점수 31개
+DOG-02 | Labrador Retriever | Kaggle 점수 31개
+DOG-03 | Poodle | Kaggle 점수 31개
+DOG-04 | Maltese | Kaggle 점수 31개
+DOG-05 | Pomeranian | Kaggle 점수 31개
+DOG-06 | Chihuahua | Kaggle 점수 31개
+DOG-07 | Shiba Inu | Kaggle 점수 31개
+DOG-08 | Pembroke Welsh Corgi | Kaggle 점수 31개
+DOG-09 | Beagle | Kaggle 점수 31개
+DOG-10 | Siberian Husky | Kaggle 점수 31개
+DOG-11 | Border Collie | Kaggle 점수 31개
+DOG-12 | French Bulldog | Kaggle 점수 31개
+DOG-13 | Dachshund | Kaggle 점수 31개
+DOG-14 | Shih Tzu | Kaggle 점수 31개
+DOG-15 | Jindo | AKC: Korean Jindo Dog
+CAT-01 | Korean Domestic Shorthair | RSPCA: cat care
+CAT-02 | British Shorthair | Kaggle 점수 8개
+CAT-03 | Russian Blue | Kaggle 점수 9개
+CAT-04 | Persian | Kaggle 점수 8개
+CAT-05 | Siamese | CFA: Siamese
+CAT-06 | Ragdoll | Kaggle 점수 9개
+CAT-07 | Maine Coon | Kaggle 점수 9개
+CAT-08 | Bengal | Kaggle 점수 9개
+SMP-01 | Syrian Hamster | RSPCA: hamsters
+SMP-04 | Guinea Pig | RSPCA: guinea pigs
+SMP-06 | Netherland Dwarf Rabbit | RSPCA: rabbit care
+SMP-08 | African Pygmy Hedgehog | RSPCA: African pygmy hedgehogs
+FSH-01 | Goldfish | RSPCA: fish behaviour
+FSH-02 | Guppy | RSPCA: fish behaviour
+FSH-03 | Betta | RSPCA: fish behaviour
+FSH-04 | Neon Tetra | RSPCA: fish behaviour
+FSH-05 | Freshwater Angelfish | RSPCA: fish behaviour
+FSH-06 | Discus | RSPCA: fish behaviour
+FSH-07 | Platy | RSPCA: fish behaviour
+FSH-08 | Corydoras | RSPCA: fish behaviour
+BRD-01 | Budgerigar | RSPCA: pet bird care
+BRD-02 | Cockatiel | RSPCA: pet bird care
+BRD-03 | Lovebird | RSPCA: pet bird care
+BRD-04 | Canary | RSPCA: pet bird care
+BRD-05 | Java Sparrow | RSPCA: pet bird care
+BRD-06 | Zebra Finch | RSPCA: pet bird care
+RPT-01 | Leopard Gecko | RSPCA: exotic pet care
+RPT-02 | Crested Gecko | RSPCA: exotic pet care
+RPT-03 | Bearded Dragon | RSPCA: exotic pet care
+RPT-04 | Corn Snake | RSPCA: exotic pet care
+RPT-05 | Ball Python | RSPCA: exotic pet care
+RPT-06 | Russian Tortoise | RSPCA: exotic pet care

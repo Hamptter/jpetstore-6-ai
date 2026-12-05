@@ -16,6 +16,7 @@
 
 --%>
 <%@ include file="../common/IncludeTop.jsp"%>
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/catalog-orbit.css?v=20261205-4" />
 
 <div id="Welcome">
     <div id="WelcomeContent">
@@ -39,21 +40,30 @@
             <a href="${pageContext.request.contextPath}/catalog/viewCategory?categoryId=REPTILES"><img src="${pageContext.request.contextPath}/images/reptiles_icon.gif" /></a> <br />
             Lizards, Turtles, Snakes <br />
             <a href="${pageContext.request.contextPath}/catalog/viewCategory?categoryId=BIRDS"><img src="${pageContext.request.contextPath}/images/birds_icon.gif" /></a> <br />
-            Exotic Varieties
+            Exotic Varieties <br />
+            <a class="smallpets-category-label" href="${pageContext.request.contextPath}/catalog/viewCategory?categoryId=SMALLPETS">Small Pets</a> <br />
+            Rabbits, Hamsters and More
         </div>
     </div>
 
     <div id="MainImage">
         <div id="MainImageContent">
-            <map name="estoremap">
-                <area alt="Birds" coords="72,2,280,250" href="${pageContext.request.contextPath}/catalog/viewCategory?categoryId=BIRDS" shape="RECT" />
-                <area alt="Fish" coords="2,180,72,250" href="${pageContext.request.contextPath}/catalog/viewCategory?categoryId=FISH" shape="RECT" />
-                <area alt="Dogs" coords="60,250,130,320" href="${pageContext.request.contextPath}/catalog/viewCategory?categoryId=DOGS" shape="RECT" />
-                <area alt="Reptiles" coords="140,270,210,340" href="${pageContext.request.contextPath}/catalog/viewCategory?categoryId=REPTILES" shape="RECT" />
-                <area alt="Cats" coords="225,240,295,310" href="${pageContext.request.contextPath}/catalog/viewCategory?categoryId=CATS" shape="RECT" />
-                <area alt="Birds" coords="280,180,350,250" href="${pageContext.request.contextPath}/catalog/viewCategory?categoryId=BIRDS" shape="RECT" />
-            </map>
-            <img height="355" src="${pageContext.request.contextPath}/images/splash.gif" align="middle" usemap="#estoremap" width="350" />
+            <div class="catalog-orbit" aria-label="Browse pet categories">
+                <svg class="catalog-orbit-lines" viewBox="0 0 390 400" aria-hidden="true" focusable="false">
+                    <g stroke="#202020" stroke-width="2" fill="none">
+                        <path d="M79 190 L42 225 M118 235 L94 302 M178 253 L156 347 M203 251 L242 352 M238 238 L315 303 M275 188 L352 225" />
+                    </g>
+                </svg>
+                <a class="catalog-animal catalog-parrot" href="${pageContext.request.contextPath}/catalog/viewCategory?categoryId=BIRDS" aria-label="Birds" title="Birds"></a>
+                <a class="catalog-animal catalog-fish" href="${pageContext.request.contextPath}/catalog/viewCategory?categoryId=FISH" aria-label="Fish" title="Fish"></a>
+                <a class="catalog-animal catalog-dog" href="${pageContext.request.contextPath}/catalog/viewCategory?categoryId=DOGS" aria-label="Dogs" title="Dogs"></a>
+                <a class="catalog-animal catalog-reptile" href="${pageContext.request.contextPath}/catalog/viewCategory?categoryId=REPTILES" aria-label="Reptiles" title="Reptiles"></a>
+                <a class="catalog-hamster" href="${pageContext.request.contextPath}/catalog/viewCategory?categoryId=SMALLPETS" aria-label="Small Pets" title="Small Pets">
+                    <span class="catalog-hamster-frame"><img src="${pageContext.request.contextPath}/images/smallpets-hamster.png" alt="Small Pets: hamster" /></span>
+                </a>
+                <a class="catalog-animal catalog-cat" href="${pageContext.request.contextPath}/catalog/viewCategory?categoryId=CATS" aria-label="Cats" title="Cats"></a>
+                <a class="catalog-animal catalog-bird" href="${pageContext.request.contextPath}/catalog/viewCategory?categoryId=BIRDS" aria-label="Birds" title="Birds"></a>
+            </div>
         </div>
     </div>
 

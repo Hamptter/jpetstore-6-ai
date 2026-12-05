@@ -28,7 +28,7 @@
     <link rel="StyleSheet" href="${pageContext.request.contextPath}/css/jpetstore.css" type="text/css" media="screen" />
     <meta name="generator" content="HTML Tidy for Linux/x86 (vers 1st November 2002), see www.w3.org" />
     <title>JPetStore Demo</title>
-    <meta content="text/html; charset=windows-1252" http-equiv="Content-Type" />
+    <meta content="text/html; charset=UTF-8" http-equiv="Content-Type" />
     <meta http-equiv="Cache-Control" content="max-age=0" />
     <meta http-equiv="Cache-Control" content="no-cache" />
     <meta http-equiv="expires" content="0" />
@@ -65,20 +65,13 @@
 
         <div id="Search">
             <div id="SearchContent">
-                <form method="get" action="${pageContext.request.contextPath}/catalog/searchProducts">
-                    <input type="text" name="keyword" placeholder="keyword" size="14" />
-                    <input type="submit" name="searchProducts" value="Search" />
+                <form method="get" action="${pageContext.request.contextPath}/catalog/search">
+                    <input type="text" name="q" aria-label="Search pets"
+                           placeholder="Describe the pet you want" size="24" maxlength="1000"
+                           value="<c:out value='${searchQuery}'/>" />
+                    <input type="submit" value="Search" />
                 </form>
             </div>
-
-            <!-- 자연어 검색 -->
-            <div id="SearchContentByAi">
-                 <form method="get" action="${pageContext.request.contextPath}/catalog/searchItemsByAi">
-                       <input type="text" name="naturalLanguage" placeholder="naturalLanguage" size="14" />
-                       <input type="submit" name="searchItemsByAi" value="AI Search" />
-                 </form>
-            </div>
-            <!-- 자연어 검색 -->
         </div>
 
         <div id="QuickLinks">

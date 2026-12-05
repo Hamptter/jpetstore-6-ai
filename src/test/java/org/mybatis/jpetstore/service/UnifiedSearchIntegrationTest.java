@@ -1,0 +1,235 @@
+package org.mybatis.jpetstore.service;
+
+import static org.assertj.core.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+import java.util.List;
+import java.util.Map;
+
+import org.junit.jupiter.api.*;
+import org.mybatis.jpetstore.domain.Item;
+import org.mybatis.jpetstore.mapper.*;
+import org.mybatis.spring.SqlSessionFactoryBean;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.datasource.embedded.*;
+
+class UnifiedSearchIntegrationTest {
+  static EmbeddedDatabase db;
+  static org.apache.ibatis.session.SqlSession session;
+  AiService ai;
+  SearchDiagnostics diagnostics;
+  UnifiedSearchService service;
+  ObjectMapper json = new ObjectMapper();
+
+  @BeforeAll
+  static void database() throws Exception {
+    db = new EmbeddedDatabaseBuilder().generateUniqueName(true).setType(EmbeddedDatabaseType.HSQL)
+        .setScriptEncoding("UTF-8").ignoreFailedDrops(true).addScript("database/jpetstore-hsqldb-schema.sql")
+        .addScript("database/jpetstore-hsqldb-dataload.sql").addScript("database/jpetstore-traits-schema.sql")
+        .addScript("database/jpetstore-traits-dataload.sql").addScript("database/jpetstore-knowledge-schema.sql")
+        .addScript("database/jpetstore-knowledge-dataload.sql").build();
+    var factory = new SqlSessionFactoryBean();
+    factory.setDataSource(db);
+    factory.setTypeAliasesPackage("org.mybatis.jpetstore.domain");
+    var sf = factory.getObject();
+    sf.getConfiguration().addMapper(ItemMapper.class);
+    sf.getConfiguration().addMapper(KnowledgeMapper.class);
+    sf.getConfiguration().addMapper(SearchCatalogMapper.class);
+    session = sf.openSession();
+  }
+
+  @AfterAll
+  static void close() {
+    session.close();
+    db.shutdown();
+  }
+
+  @BeforeEach
+  void setup() {
+    ai = mock(AiService.class);
+    diagnostics = new SearchDiagnostics();
+    service = new UnifiedSearchService(session.getMapper(ItemMapper.class),
+        session.getMapper(SearchCatalogMapper.class), ai,
+        new RagSearchService(session.getMapper(KnowledgeMapper.class), ai), diagnostics);
+  }
+
+  private Map<String, Object> attr(String field, String... values) {
+    return Map.of("FIELD", field, "VALUES", List.of(values));
+  }
+
+  private Map<String, Object> group(List<?> include, List<?> exclude, List<?> price, String remaining) {
+    var g = new java.util.LinkedHashMap<String, Object>();
+    g.put("INCLUDE", include);
+    g.put("EXCLUDE", exclude);
+    g.put("PRICE", price);
+    g.put("REMAINING_CONDITIONS", remaining);
+    return g;
+  }
+
+  private void plan(List<?> groups) throws Exception {
+    when(ai.extractSearchPlan(anyString()))
+        .thenReturn(json.writeValueAsString(Map.of("GROUPS", groups, "UNSUPPORTED_CONDITIONS", List.of())));
+  }
+
+  private List<String> colors(Item i) {
+    return new JdbcTemplate(db).queryForList("SELECT COLOR FROM ITEM_COLOR WHERE ITEMID=?", String.class,
+        i.getItemId());
+  }
+
+  @Test
+  void simpleCategoriesAndExactIdsNeverCallAi() {
+    var dogs = service.search("dogs");
+    assertThat(dogs.getError()).isNull();
+    assertThat(dogs.getItems()).isNotEmpty().allMatch(i -> "DOGS".equals(i.getProduct().getCategoryId()));
+    assertThat(service.search("고양이").getItems()).isNotEmpty()
+        .allMatch(i -> "CATS".equals(i.getProduct().getCategoryId()));
+    assertThat(service.search("Labrador Retriever").getItems())
+        .allMatch(i -> "DOG-02".equals(i.getProduct().getProductId()));
+    assertThat(service.search("DOG-02-01").getItems()).extracting(Item::getItemId).containsExactly("DOG-02-01");
+    verifyNoInteractions(ai);
+  }
+
+  @Test
+  void dogsWithoutWhiteOrCreamIsLocalAndNeverLeaksOtherCategories() {
+    var result = service.search("dogs without white or cream fur");
+    assertThat(result.getError()).isNull();
+    assertThat(result.getItems()).isNotEmpty();
+    assertThat(result.getItems()).allMatch(i -> "DOGS".equals(i.getProduct().getCategoryId())
+        && !colors(i).contains("WHITE") && !colors(i).contains("CREAM"));
+    assertThat(diagnostics.recent().get(0).getApiCalls()).isZero();
+    verifyNoInteractions(ai);
+  }
+
+  @Test
+  void whiteDogsOrGreenBirdsKeepsAttributeBindings() throws Exception {
+    plan(List.of(group(List.of(attr("CATEGORY", "DOGS"), attr("COLOR", "WHITE")), List.of(), List.of(), null),
+        group(List.of(attr("CATEGORY", "BIRDS"), attr("COLOR", "GREEN")), List.of(), List.of(), null)));
+    var result = service.search("white dogs or green birds");
+    assertThat(result.getError()).isNull();
+    assertThat(result.getItems()).isNotEmpty();
+    assertThat(result.getItems()).anyMatch(i -> "DOGS".equals(i.getProduct().getCategoryId()))
+        .anyMatch(i -> "BIRDS".equals(i.getProduct().getCategoryId()));
+    assertThat(result.getItems())
+        .allMatch(i -> ("DOGS".equals(i.getProduct().getCategoryId()) && colors(i).contains("WHITE"))
+            || ("BIRDS".equals(i.getProduct().getCategoryId()) && colors(i).contains("GREEN")));
+    verify(ai, never()).evaluateKnowledge(anyString());
+  }
+
+  @Test
+  void multipleFiltersAndBreedExclusionAreAllEnforced() throws Exception {
+    plan(List.of(group(List.of(attr("CATEGORY", "DOGS"), attr("COLOR", "BLACK", "BROWN")),
+        List.of(attr("BREED_OR_SPECIES_NAME", "Poodle")), List.of(Map.of("OPERATOR", "LT", "VALUE", 101)), null)));
+    var result = service.search("black or brown dogs under 101 dollars, but no Poodles");
+    assertThat(result.getError()).isNull();
+    assertThat(result.getItems()).isNotEmpty()
+        .allMatch(i -> "DOGS".equals(i.getProduct().getCategoryId()) && !"DOG-03".equals(i.getProduct().getProductId())
+            && i.getListPrice().intValue() < 101 && (colors(i).contains("BLACK") || colors(i).contains("BROWN")));
+  }
+
+  @Test
+  void missingDogCategoryIsRestoredBeforeDatabaseQuery() throws Exception {
+    plan(List.of(group(List.of(), List.of(attr("COLOR", "WHITE")), List.of(), null)));
+    var result = service.search("find me dogs that are not white");
+    assertThat(result.getItems()).isNotEmpty()
+        .allMatch(i -> "DOGS".equals(i.getProduct().getCategoryId()) && !colors(i).contains("WHITE"));
+    assertThat(diagnostics.recent().get(0).getDetails()).contains("CATEGORY_GUARD");
+  }
+
+  @Test
+  void residualForOneOrBranchCannotVetoAnotherBranch() throws Exception {
+    plan(List.of(group(List.of(attr("CATEGORY", "DOGS"), attr("COLOR", "WHITE")), List.of(), List.of(), null),
+        group(List.of(attr("CATEGORY", "BIRDS"), attr("COLOR", "GREEN")), List.of(), List.of(), "quiet")));
+    when(ai.evaluateKnowledge(anyString())).thenAnswer(invocation -> {
+      var input = json.readTree((String) invocation.getArgument(0));
+      assertThat(input.has("originalQuery")).isFalse();
+      assertThat(input.get("remainingConditions").asText()).isEqualTo("quiet");
+      return "{\"matches\":[]}";
+    });
+    var result = service.search("a white dog or a quiet green bird");
+    assertThat(result.getError()).isNull();
+    assertThat(result.getItems()).isNotEmpty().allMatch(i -> "DOGS".equals(i.getProduct().getCategoryId()));
+    assertThat(diagnostics.recent().get(0).getApiCalls()).isEqualTo(2);
+  }
+
+  @Test
+  void shortFurAndWhiteExclusionUseDifferentStages() throws Exception {
+    plan(List.of(group(List.of(attr("CATEGORY", "DOGS")), List.of(attr("COLOR", "WHITE")), List.of(), "short coat")));
+    when(ai.evaluateKnowledge(anyString())).thenReturn(
+        """
+            {"matches":[{"productId":"DOG-02","reason":"Short coat in catalog description.","evidence":[{"documentId":"DOG-02-CAT-1","quote":"Short dense coat and athletic build."}]}]}
+            """);
+    var result = service.search("find me a short fur dog, but i don't like one with white fur");
+    assertThat(result.getError()).isNull();
+    assertThat(result.getItems()).hasSize(4)
+        .allMatch(i -> "DOG-02".equals(i.getProduct().getProductId()) && !colors(i).contains("WHITE"));
+    assertThat(diagnostics.recent().get(0).getDetails()).contains("GROUP_1_DB", "GROUP_1_RAG_RESULT", "FINAL_ITEM_IDS");
+  }
+
+  @Test
+  void overlappingOrBranchesReturnEachItemOnce() throws Exception {
+    var g = group(List.of(attr("CATEGORY", "DOGS")), List.of(), List.of(), null);
+    plan(List.of(g, g));
+    var result = service.search("dogs or dogs");
+    assertThat(result.getItems()).isNotEmpty();
+    assertThat(result.getItems().stream().map(Item::getItemId).distinct().count()).isEqualTo(result.getItems().size());
+  }
+
+  @Test
+  void invalidFieldFailsClosedAndShowsDiagnostic() throws Exception {
+    plan(List.of(group(List.of(attr("NOT_A_FIELD", "DOGS")), List.of(), List.of(), null)));
+    var result = service.search("please find a dog");
+    assertThat(result.getItems()).isEmpty();
+    assertThat(result.getError()).isNotNull();
+    assertThat(diagnostics.recent().get(0).getStatus()).isEqualTo("ERROR");
+  }
+
+  @Test
+  void apiFailureDoesNotLeakCredentialsOrFallback() {
+    when(ai.extractSearchPlan(anyString()))
+        .thenThrow(new IllegalArgumentException("Incorrect API key sk-private-example"));
+    var result = service.search("a very quiet pet");
+    assertThat(result.getItems()).isEmpty();
+    assertThat(result.getError()).doesNotContain("sk-private");
+    assertThat(diagnostics.recent().get(0).getDetails()).doesNotContain("sk-private");
+  }
+
+  @Test
+  void unsupportedRequestsDoNotMatchEverything() throws Exception {
+    when(ai.extractSearchPlan(anyString()))
+        .thenReturn("{\"GROUPS\":[],\"UNSUPPORTED_CONDITIONS\":[\"No catalog request\"]}");
+    var result = service.search("write a poem");
+    assertThat(result.getItems()).isEmpty();
+    assertThat(result.getError()).isNotNull();
+  }
+
+  @Test
+  void negativeCategoryDoesNotBecomePositive() throws Exception {
+    plan(List.of(group(List.of(), List.of(attr("CATEGORY", "DOGS")), List.of(), null)));
+    var result = service.search("pets but no dogs");
+    assertThat(result.getItems()).isNotEmpty().noneMatch(i -> "DOGS".equals(i.getProduct().getCategoryId()));
+  }
+
+  @Test
+  void categoryMentionInCompatibilityRequestIsNotForcedAsTarget() throws Exception {
+    plan(List.of(group(List.of(attr("CATEGORY", "CATS")), List.of(), List.of(), null)));
+    var result = service.search("pets that can live with dogs");
+    assertThat(result.getError()).isNull();
+    assertThat(result.getItems()).isNotEmpty().allMatch(i -> "CATS".equals(i.getProduct().getCategoryId()));
+  }
+
+  @Test
+  void activeBreedsUseStoredScoresAndRetainBlackExclusion() {
+    when(ai.extractSearchPlan(anyString())).thenReturn(
+        """
+            {"GROUPS":[{"INCLUDE":[{"FIELD":"CATEGORY","VALUES":["DOGS"]}],
+            "EXCLUDE":[{"FIELD":"COLOR","VALUES":["BLACK"]}],"PRICE":[],"REMAINING_CONDITIONS":"very active"}],"UNSUPPORTED_CONDITIONS":[]}
+            """);
+    var result = service.search("active dogs without black fur");
+    assertThat(result.getItems()).isNotEmpty();
+    assertThat(result.getItems()).extracting(i -> i.getProduct().getProductId()).contains("DOG-01", "DOG-02");
+    assertThat(result.getItems()).allSatisfy(i -> assertThat(i.getSearchEvidence()).isNotEmpty());
+    verify(ai, never()).evaluateKnowledge(anyString());
+  }
+}

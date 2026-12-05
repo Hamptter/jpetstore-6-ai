@@ -89,13 +89,10 @@ class CatalogControllerTest {
   @Test
   void searchProductsWithValidKeyword() {
     Model model = new ExtendedModelMap();
-    List<Product> products = List.of();
-    when(catalogService.searchProductList("dog")).thenReturn(products);
 
     String view = catalogController.searchProducts("dog", model);
 
-    assertThat(view).isEqualTo("catalog/SearchProducts");
-    assertThat(model.asMap()).containsKey("productList");
+    assertThat(view).isEqualTo("redirect:/catalog/search?q=dog");
   }
 
   /**

@@ -1,0 +1,33 @@
+====
+       Copyright 2010-2026 the original author or authors.
+
+       Licensed under the Apache License, Version 2.0 (the "License");
+       you may not use this file except in compliance with the License.
+       You may obtain a copy of the License at
+
+          https://www.apache.org/licenses/LICENSE-2.0
+
+       Unless required by applicable law or agreed to in writing, software
+       distributed under the License is distributed on an "AS IS" BASIS,
+       WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+       See the License for the specific language governing permissions and
+       limitations under the License.
+====
+
+﻿2026-12-04 검증 결과
+
+Maven 테스트: 106개, 실패 0, 오류 0, 생략 0.
+WAR 패키징 성공.
+실제 HSQLDB 초기화: PRODUCT 47, ITEM 104, 지식 문단 188, 특성 점수 486.
+기존 98개 회귀 테스트는 원본 샘플 DB fixture로 분리했다.
+새 실제 카탈로그 통합 테스트가 47품종·104항목 및 사진 연결을 별도로 검사한다.
+RAG 테스트: 유효 근거/다른 품종의 근거/지어낸 인용문/미지원 요구/잘못된 JSON/API 장애/추가 API 생략 검증.
+
+실제 Tomcat 9 임시 서버:
+카탈로그 200, 검색 결과 200, 항목 상세 200, 항목 이미지 200.
+입력 dog with curly fur → 가짜 API 조건 추출 및 근거 판단 2회 → DOG-03-01~05 표시.
+검색 이미지와 상세 이미지 동일 확인.
+API는 로컬 가짜 응답이므로 실제 OpenAI 비용은 발생하지 않았다.
+이는 연결/렌더링 검증이며 실제 모델의 의미 이해 정확도 검증은 아니다.
+실제 API 키를 사용한 검색 품질·속도·요금은 측정하지 않았다.
+검증 서버와 가짜 API 서버는 종료했다.

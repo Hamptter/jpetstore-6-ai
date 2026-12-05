@@ -1,0 +1,1982 @@
+[
+  {
+    "productId": "DOG-01",
+    "breed": "Golden Retriever",
+    "sourceBreed": "Golden Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_SUMMARY_ADAPTABILITY",
+    "sourceLabel": " Adaptability",
+    "isSummary": true,
+    "score": 3
+  },
+  {
+    "productId": "DOG-01",
+    "breed": "Golden Retriever",
+    "sourceBreed": "Golden Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_SUMMARY_ALL_AROUND_FRIENDLINESS",
+    "sourceLabel": " All Around Friendliness",
+    "isSummary": true,
+    "score": 5
+  },
+  {
+    "productId": "DOG-01",
+    "breed": "Golden Retriever",
+    "sourceBreed": "Golden Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_SUMMARY_EXERCISE_NEEDS",
+    "sourceLabel": " Exercise Needs",
+    "isSummary": true,
+    "score": 4
+  },
+  {
+    "productId": "DOG-01",
+    "breed": "Golden Retriever",
+    "sourceBreed": "Golden Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_SUMMARY_HEALTH_GROOMING",
+    "sourceLabel": " Health Grooming",
+    "isSummary": true,
+    "score": 4
+  },
+  {
+    "productId": "DOG-01",
+    "breed": "Golden Retriever",
+    "sourceBreed": "Golden Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_SUMMARY_TRAINABILITY",
+    "sourceLabel": " Trainability",
+    "isSummary": true,
+    "score": 4
+  },
+  {
+    "productId": "DOG-01",
+    "breed": "Golden Retriever",
+    "sourceBreed": "Golden Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_ADAPTS_WELL_TO_APARTMENT_LIVING",
+    "sourceLabel": "Adapts Well to Apartment Living",
+    "isSummary": false,
+    "score": 2
+  },
+  {
+    "productId": "DOG-01",
+    "breed": "Golden Retriever",
+    "sourceBreed": "Golden Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_AFFECTIONATE_WITH_FAMILY",
+    "sourceLabel": "Affectionate with Family",
+    "isSummary": false,
+    "score": 5
+  },
+  {
+    "productId": "DOG-01",
+    "breed": "Golden Retriever",
+    "sourceBreed": "Golden Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_AMOUNT_OF_SHEDDING",
+    "sourceLabel": "Amount Of Shedding",
+    "isSummary": false,
+    "score": 5
+  },
+  {
+    "productId": "DOG-01",
+    "breed": "Golden Retriever",
+    "sourceBreed": "Golden Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_DOG_FRIENDLY",
+    "sourceLabel": "Dog Friendly",
+    "isSummary": false,
+    "score": 5
+  },
+  {
+    "productId": "DOG-01",
+    "breed": "Golden Retriever",
+    "sourceBreed": "Golden Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_DROOLING_POTENTIAL",
+    "sourceLabel": "Drooling Potential",
+    "isSummary": false,
+    "score": 4
+  },
+  {
+    "productId": "DOG-01",
+    "breed": "Golden Retriever",
+    "sourceBreed": "Golden Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_EASY_TO_GROOM",
+    "sourceLabel": "Easy To Groom",
+    "isSummary": false,
+    "score": 2
+  },
+  {
+    "productId": "DOG-01",
+    "breed": "Golden Retriever",
+    "sourceBreed": "Golden Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_EASY_TO_TRAIN",
+    "sourceLabel": "Easy To Train",
+    "isSummary": false,
+    "score": 5
+  },
+  {
+    "productId": "DOG-01",
+    "breed": "Golden Retriever",
+    "sourceBreed": "Golden Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_ENERGY_LEVEL",
+    "sourceLabel": "Energy Level",
+    "isSummary": false,
+    "score": 5
+  },
+  {
+    "productId": "DOG-01",
+    "breed": "Golden Retriever",
+    "sourceBreed": "Golden Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_EXERCISE_NEEDS",
+    "sourceLabel": "Exercise Needs",
+    "isSummary": false,
+    "score": 5
+  },
+  {
+    "productId": "DOG-01",
+    "breed": "Golden Retriever",
+    "sourceBreed": "Golden Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_FRIENDLY_TOWARD_STRANGERS",
+    "sourceLabel": "Friendly Toward Strangers",
+    "isSummary": false,
+    "score": 5
+  },
+  {
+    "productId": "DOG-01",
+    "breed": "Golden Retriever",
+    "sourceBreed": "Golden Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_GENERAL_HEALTH",
+    "sourceLabel": "General Health",
+    "isSummary": false,
+    "score": 2
+  },
+  {
+    "productId": "DOG-01",
+    "breed": "Golden Retriever",
+    "sourceBreed": "Golden Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_GOOD_FOR_NOVICE_OWNERS",
+    "sourceLabel": "Good For Novice Owners",
+    "isSummary": false,
+    "score": 3
+  },
+  {
+    "productId": "DOG-01",
+    "breed": "Golden Retriever",
+    "sourceBreed": "Golden Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_INCREDIBLY_KID_FRIENDLY_DOGS",
+    "sourceLabel": "Incredibly Kid Friendly Dogs",
+    "isSummary": false,
+    "score": 5
+  },
+  {
+    "productId": "DOG-01",
+    "breed": "Golden Retriever",
+    "sourceBreed": "Golden Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_INTELLIGENCE",
+    "sourceLabel": "Intelligence",
+    "isSummary": false,
+    "score": 5
+  },
+  {
+    "productId": "DOG-01",
+    "breed": "Golden Retriever",
+    "sourceBreed": "Golden Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_INTENSITY",
+    "sourceLabel": "Intensity",
+    "isSummary": false,
+    "score": 2
+  },
+  {
+    "productId": "DOG-01",
+    "breed": "Golden Retriever",
+    "sourceBreed": "Golden Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_POTENTIAL_FOR_MOUTHINESS",
+    "sourceLabel": "Potential For Mouthiness",
+    "isSummary": false,
+    "score": 5
+  },
+  {
+    "productId": "DOG-01",
+    "breed": "Golden Retriever",
+    "sourceBreed": "Golden Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_POTENTIAL_FOR_PLAYFULNESS",
+    "sourceLabel": "Potential For Playfulness",
+    "isSummary": false,
+    "score": 5
+  },
+  {
+    "productId": "DOG-01",
+    "breed": "Golden Retriever",
+    "sourceBreed": "Golden Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_POTENTIAL_FOR_WEIGHT_GAIN",
+    "sourceLabel": "Potential For Weight Gain",
+    "isSummary": false,
+    "score": 5
+  },
+  {
+    "productId": "DOG-01",
+    "breed": "Golden Retriever",
+    "sourceBreed": "Golden Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_PREY_DRIVE",
+    "sourceLabel": "Prey Drive",
+    "isSummary": false,
+    "score": 3
+  },
+  {
+    "productId": "DOG-01",
+    "breed": "Golden Retriever",
+    "sourceBreed": "Golden Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_SENSITIVITY_LEVEL",
+    "sourceLabel": "Sensitivity Level",
+    "isSummary": false,
+    "score": 5
+  },
+  {
+    "productId": "DOG-01",
+    "breed": "Golden Retriever",
+    "sourceBreed": "Golden Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_SIZE",
+    "sourceLabel": "Size",
+    "isSummary": false,
+    "score": 3
+  },
+  {
+    "productId": "DOG-01",
+    "breed": "Golden Retriever",
+    "sourceBreed": "Golden Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_TENDENCY_TO_BARK_OR_HOWL",
+    "sourceLabel": "Tendency To Bark Or Howl",
+    "isSummary": false,
+    "score": 3
+  },
+  {
+    "productId": "DOG-01",
+    "breed": "Golden Retriever",
+    "sourceBreed": "Golden Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_TOLERATES_BEING_ALONE",
+    "sourceLabel": "Tolerates Being Alone",
+    "isSummary": false,
+    "score": 1
+  },
+  {
+    "productId": "DOG-01",
+    "breed": "Golden Retriever",
+    "sourceBreed": "Golden Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_TOLERATES_COLD_WEATHER",
+    "sourceLabel": "Tolerates Cold Weather",
+    "isSummary": false,
+    "score": 3
+  },
+  {
+    "productId": "DOG-01",
+    "breed": "Golden Retriever",
+    "sourceBreed": "Golden Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_TOLERATES_HOT_WEATHER",
+    "sourceLabel": "Tolerates Hot Weather",
+    "isSummary": false,
+    "score": 3
+  },
+  {
+    "productId": "DOG-01",
+    "breed": "Golden Retriever",
+    "sourceBreed": "Golden Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_WANDERLUST_POTENTIAL",
+    "sourceLabel": "Wanderlust Potential",
+    "isSummary": false,
+    "score": 2
+  },
+  {
+    "productId": "DOG-02",
+    "breed": "Labrador Retriever",
+    "sourceBreed": "Labrador Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_SUMMARY_ADAPTABILITY",
+    "sourceLabel": " Adaptability",
+    "isSummary": true,
+    "score": 3
+  },
+  {
+    "productId": "DOG-02",
+    "breed": "Labrador Retriever",
+    "sourceBreed": "Labrador Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_SUMMARY_ALL_AROUND_FRIENDLINESS",
+    "sourceLabel": " All Around Friendliness",
+    "isSummary": true,
+    "score": 5
+  },
+  {
+    "productId": "DOG-02",
+    "breed": "Labrador Retriever",
+    "sourceBreed": "Labrador Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_SUMMARY_EXERCISE_NEEDS",
+    "sourceLabel": " Exercise Needs",
+    "isSummary": true,
+    "score": 5
+  },
+  {
+    "productId": "DOG-02",
+    "breed": "Labrador Retriever",
+    "sourceBreed": "Labrador Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_SUMMARY_HEALTH_GROOMING",
+    "sourceLabel": " Health Grooming",
+    "isSummary": true,
+    "score": 4
+  },
+  {
+    "productId": "DOG-02",
+    "breed": "Labrador Retriever",
+    "sourceBreed": "Labrador Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_SUMMARY_TRAINABILITY",
+    "sourceLabel": " Trainability",
+    "isSummary": true,
+    "score": 4
+  },
+  {
+    "productId": "DOG-02",
+    "breed": "Labrador Retriever",
+    "sourceBreed": "Labrador Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_ADAPTS_WELL_TO_APARTMENT_LIVING",
+    "sourceLabel": "Adapts Well to Apartment Living",
+    "isSummary": false,
+    "score": 1
+  },
+  {
+    "productId": "DOG-02",
+    "breed": "Labrador Retriever",
+    "sourceBreed": "Labrador Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_AFFECTIONATE_WITH_FAMILY",
+    "sourceLabel": "Affectionate with Family",
+    "isSummary": false,
+    "score": 5
+  },
+  {
+    "productId": "DOG-02",
+    "breed": "Labrador Retriever",
+    "sourceBreed": "Labrador Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_AMOUNT_OF_SHEDDING",
+    "sourceLabel": "Amount Of Shedding",
+    "isSummary": false,
+    "score": 5
+  },
+  {
+    "productId": "DOG-02",
+    "breed": "Labrador Retriever",
+    "sourceBreed": "Labrador Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_DOG_FRIENDLY",
+    "sourceLabel": "Dog Friendly",
+    "isSummary": false,
+    "score": 5
+  },
+  {
+    "productId": "DOG-02",
+    "breed": "Labrador Retriever",
+    "sourceBreed": "Labrador Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_DROOLING_POTENTIAL",
+    "sourceLabel": "Drooling Potential",
+    "isSummary": false,
+    "score": 3
+  },
+  {
+    "productId": "DOG-02",
+    "breed": "Labrador Retriever",
+    "sourceBreed": "Labrador Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_EASY_TO_GROOM",
+    "sourceLabel": "Easy To Groom",
+    "isSummary": false,
+    "score": 5
+  },
+  {
+    "productId": "DOG-02",
+    "breed": "Labrador Retriever",
+    "sourceBreed": "Labrador Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_EASY_TO_TRAIN",
+    "sourceLabel": "Easy To Train",
+    "isSummary": false,
+    "score": 5
+  },
+  {
+    "productId": "DOG-02",
+    "breed": "Labrador Retriever",
+    "sourceBreed": "Labrador Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_ENERGY_LEVEL",
+    "sourceLabel": "Energy Level",
+    "isSummary": false,
+    "score": 5
+  },
+  {
+    "productId": "DOG-02",
+    "breed": "Labrador Retriever",
+    "sourceBreed": "Labrador Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_EXERCISE_NEEDS",
+    "sourceLabel": "Exercise Needs",
+    "isSummary": false,
+    "score": 5
+  },
+  {
+    "productId": "DOG-02",
+    "breed": "Labrador Retriever",
+    "sourceBreed": "Labrador Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_FRIENDLY_TOWARD_STRANGERS",
+    "sourceLabel": "Friendly Toward Strangers",
+    "isSummary": false,
+    "score": 5
+  },
+  {
+    "productId": "DOG-02",
+    "breed": "Labrador Retriever",
+    "sourceBreed": "Labrador Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_GENERAL_HEALTH",
+    "sourceLabel": "General Health",
+    "isSummary": false,
+    "score": 3
+  },
+  {
+    "productId": "DOG-02",
+    "breed": "Labrador Retriever",
+    "sourceBreed": "Labrador Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_GOOD_FOR_NOVICE_OWNERS",
+    "sourceLabel": "Good For Novice Owners",
+    "isSummary": false,
+    "score": 3
+  },
+  {
+    "productId": "DOG-02",
+    "breed": "Labrador Retriever",
+    "sourceBreed": "Labrador Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_INCREDIBLY_KID_FRIENDLY_DOGS",
+    "sourceLabel": "Incredibly Kid Friendly Dogs",
+    "isSummary": false,
+    "score": 5
+  },
+  {
+    "productId": "DOG-02",
+    "breed": "Labrador Retriever",
+    "sourceBreed": "Labrador Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_INTELLIGENCE",
+    "sourceLabel": "Intelligence",
+    "isSummary": false,
+    "score": 5
+  },
+  {
+    "productId": "DOG-02",
+    "breed": "Labrador Retriever",
+    "sourceBreed": "Labrador Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_INTENSITY",
+    "sourceLabel": "Intensity",
+    "isSummary": false,
+    "score": 5
+  },
+  {
+    "productId": "DOG-02",
+    "breed": "Labrador Retriever",
+    "sourceBreed": "Labrador Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_POTENTIAL_FOR_MOUTHINESS",
+    "sourceLabel": "Potential For Mouthiness",
+    "isSummary": false,
+    "score": 5
+  },
+  {
+    "productId": "DOG-02",
+    "breed": "Labrador Retriever",
+    "sourceBreed": "Labrador Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_POTENTIAL_FOR_PLAYFULNESS",
+    "sourceLabel": "Potential For Playfulness",
+    "isSummary": false,
+    "score": 5
+  },
+  {
+    "productId": "DOG-02",
+    "breed": "Labrador Retriever",
+    "sourceBreed": "Labrador Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_POTENTIAL_FOR_WEIGHT_GAIN",
+    "sourceLabel": "Potential For Weight Gain",
+    "isSummary": false,
+    "score": 5
+  },
+  {
+    "productId": "DOG-02",
+    "breed": "Labrador Retriever",
+    "sourceBreed": "Labrador Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_PREY_DRIVE",
+    "sourceLabel": "Prey Drive",
+    "isSummary": false,
+    "score": 2
+  },
+  {
+    "productId": "DOG-02",
+    "breed": "Labrador Retriever",
+    "sourceBreed": "Labrador Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_SENSITIVITY_LEVEL",
+    "sourceLabel": "Sensitivity Level",
+    "isSummary": false,
+    "score": 5
+  },
+  {
+    "productId": "DOG-02",
+    "breed": "Labrador Retriever",
+    "sourceBreed": "Labrador Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_SIZE",
+    "sourceLabel": "Size",
+    "isSummary": false,
+    "score": 4
+  },
+  {
+    "productId": "DOG-02",
+    "breed": "Labrador Retriever",
+    "sourceBreed": "Labrador Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_TENDENCY_TO_BARK_OR_HOWL",
+    "sourceLabel": "Tendency To Bark Or Howl",
+    "isSummary": false,
+    "score": 4
+  },
+  {
+    "productId": "DOG-02",
+    "breed": "Labrador Retriever",
+    "sourceBreed": "Labrador Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_TOLERATES_BEING_ALONE",
+    "sourceLabel": "Tolerates Being Alone",
+    "isSummary": false,
+    "score": 2
+  },
+  {
+    "productId": "DOG-02",
+    "breed": "Labrador Retriever",
+    "sourceBreed": "Labrador Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_TOLERATES_COLD_WEATHER",
+    "sourceLabel": "Tolerates Cold Weather",
+    "isSummary": false,
+    "score": 3
+  },
+  {
+    "productId": "DOG-02",
+    "breed": "Labrador Retriever",
+    "sourceBreed": "Labrador Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_TOLERATES_HOT_WEATHER",
+    "sourceLabel": "Tolerates Hot Weather",
+    "isSummary": false,
+    "score": 3
+  },
+  {
+    "productId": "DOG-02",
+    "breed": "Labrador Retriever",
+    "sourceBreed": "Labrador Retriever",
+    "category": "DOGS",
+    "traitCode": "DOG_WANDERLUST_POTENTIAL",
+    "sourceLabel": "Wanderlust Potential",
+    "isSummary": false,
+    "score": 3
+  },
+  {
+    "productId": "DOG-03",
+    "breed": "Poodle",
+    "sourceBreed": "Poodle",
+    "category": "DOGS",
+    "traitCode": "DOG_SUMMARY_ADAPTABILITY",
+    "sourceLabel": " Adaptability",
+    "isSummary": true,
+    "score": 4
+  },
+  {
+    "productId": "DOG-03",
+    "breed": "Poodle",
+    "sourceBreed": "Poodle",
+    "category": "DOGS",
+    "traitCode": "DOG_SUMMARY_ALL_AROUND_FRIENDLINESS",
+    "sourceLabel": " All Around Friendliness",
+    "isSummary": true,
+    "score": 5
+  },
+  {
+    "productId": "DOG-03",
+    "breed": "Poodle",
+    "sourceBreed": "Poodle",
+    "category": "DOGS",
+    "traitCode": "DOG_SUMMARY_EXERCISE_NEEDS",
+    "sourceLabel": " Exercise Needs",
+    "isSummary": true,
+    "score": 4
+  },
+  {
+    "productId": "DOG-03",
+    "breed": "Poodle",
+    "sourceBreed": "Poodle",
+    "category": "DOGS",
+    "traitCode": "DOG_SUMMARY_HEALTH_GROOMING",
+    "sourceLabel": " Health Grooming",
+    "isSummary": true,
+    "score": 2
+  },
+  {
+    "productId": "DOG-03",
+    "breed": "Poodle",
+    "sourceBreed": "Poodle",
+    "category": "DOGS",
+    "traitCode": "DOG_SUMMARY_TRAINABILITY",
+    "sourceLabel": " Trainability",
+    "isSummary": true,
+    "score": 4
+  },
+  {
+    "productId": "DOG-03",
+    "breed": "Poodle",
+    "sourceBreed": "Poodle",
+    "category": "DOGS",
+    "traitCode": "DOG_ADAPTS_WELL_TO_APARTMENT_LIVING",
+    "sourceLabel": "Adapts Well to Apartment Living",
+    "isSummary": false,
+    "score": 5
+  },
+  {
+    "productId": "DOG-03",
+    "breed": "Poodle",
+    "sourceBreed": "Poodle",
+    "category": "DOGS",
+    "traitCode": "DOG_AFFECTIONATE_WITH_FAMILY",
+    "sourceLabel": "Affectionate with Family",
+    "isSummary": false,
+    "score": 5
+  },
+  {
+    "productId": "DOG-03",
+    "breed": "Poodle",
+    "sourceBreed": "Poodle",
+    "category": "DOGS",
+    "traitCode": "DOG_AMOUNT_OF_SHEDDING",
+    "sourceLabel": "Amount Of Shedding",
+    "isSummary": false,
+    "score": 1
+  },
+  {
+    "productId": "DOG-03",
+    "breed": "Poodle",
+    "sourceBreed": "Poodle",
+    "category": "DOGS",
+    "traitCode": "DOG_DOG_FRIENDLY",
+    "sourceLabel": "Dog Friendly",
+    "isSummary": false,
+    "score": 4
+  },
+  {
+    "productId": "DOG-03",
+    "breed": "Poodle",
+    "sourceBreed": "Poodle",
+    "category": "DOGS",
+    "traitCode": "DOG_DROOLING_POTENTIAL",
+    "sourceLabel": "Drooling Potential",
+    "isSummary": false,
+    "score": 1
+  },
+  {
+    "productId": "DOG-03",
+    "breed": "Poodle",
+    "sourceBreed": "Poodle",
+    "category": "DOGS",
+    "traitCode": "DOG_EASY_TO_GROOM",
+    "sourceLabel": "Easy To Groom",
+    "isSummary": false,
+    "score": 1
+  },
+  {
+    "productId": "DOG-03",
+    "breed": "Poodle",
+    "sourceBreed": "Poodle",
+    "category": "DOGS",
+    "traitCode": "DOG_EASY_TO_TRAIN",
+    "sourceLabel": "Easy To Train",
+    "isSummary": false,
+    "score": 5
+  },
+  {
+    "productId": "DOG-03",
+    "breed": "Poodle",
+    "sourceBreed": "Poodle",
+    "category": "DOGS",
+    "traitCode": "DOG_ENERGY_LEVEL",
+    "sourceLabel": "Energy Level",
+    "isSummary": false,
+    "score": 4
+  },
+  {
+    "productId": "DOG-03",
+    "breed": "Poodle",
+    "sourceBreed": "Poodle",
+    "category": "DOGS",
+    "traitCode": "DOG_EXERCISE_NEEDS",
+    "sourceLabel": "Exercise Needs",
+    "isSummary": false,
+    "score": 4
+  },
+  {
+    "productId": "DOG-03",
+    "breed": "Poodle",
+    "sourceBreed": "Poodle",
+    "category": "DOGS",
+    "traitCode": "DOG_FRIENDLY_TOWARD_STRANGERS",
+    "sourceLabel": "Friendly Toward Strangers",
+    "isSummary": false,
+    "score": 4
+  },
+  {
+    "productId": "DOG-03",
+    "breed": "Poodle",
+    "sourceBreed": "Poodle",
+    "category": "DOGS",
+    "traitCode": "DOG_GENERAL_HEALTH",
+    "sourceLabel": "General Health",
+    "isSummary": false,
+    "score": 2
+  },
+  {
+    "productId": "DOG-03",
+    "breed": "Poodle",
+    "sourceBreed": "Poodle",
+    "category": "DOGS",
+    "traitCode": "DOG_GOOD_FOR_NOVICE_OWNERS",
+    "sourceLabel": "Good For Novice Owners",
+    "isSummary": false,
+    "score": 5
+  },
+  {
+    "productId": "DOG-03",
+    "breed": "Poodle",
+    "sourceBreed": "Poodle",
+    "category": "DOGS",
+    "traitCode": "DOG_INCREDIBLY_KID_FRIENDLY_DOGS",
+    "sourceLabel": "Incredibly Kid Friendly Dogs",
+    "isSummary": false,
+    "score": 5
+  },
+  {
+    "productId": "DOG-03",
+    "breed": "Poodle",
+    "sourceBreed": "Poodle",
+    "category": "DOGS",
+    "traitCode": "DOG_INTELLIGENCE",
+    "sourceLabel": "Intelligence",
+    "isSummary": false,
+    "score": 5
+  },
+  {
+    "productId": "DOG-03",
+    "breed": "Poodle",
+    "sourceBreed": "Poodle",
+    "category": "DOGS",
+    "traitCode": "DOG_INTENSITY",
+    "sourceLabel": "Intensity",
+    "isSummary": false,
+    "score": 3
+  },
+  {
+    "productId": "DOG-03",
+    "breed": "Poodle",
+    "sourceBreed": "Poodle",
+    "category": "DOGS",
+    "traitCode": "DOG_POTENTIAL_FOR_MOUTHINESS",
+    "sourceLabel": "Potential For Mouthiness",
+    "isSummary": false,
+    "score": 4
+  },
+  {
+    "productId": "DOG-03",
+    "breed": "Poodle",
+    "sourceBreed": "Poodle",
+    "category": "DOGS",
+    "traitCode": "DOG_POTENTIAL_FOR_PLAYFULNESS",
+    "sourceLabel": "Potential For Playfulness",
+    "isSummary": false,
+    "score": 5
+  },
+  {
+    "productId": "DOG-03",
+    "breed": "Poodle",
+    "sourceBreed": "Poodle",
+    "category": "DOGS",
+    "traitCode": "DOG_POTENTIAL_FOR_WEIGHT_GAIN",
+    "sourceLabel": "Potential For Weight Gain",
+    "isSummary": false,
+    "score": 4
+  },
+  {
+    "productId": "DOG-03",
+    "breed": "Poodle",
+    "sourceBreed": "Poodle",
+    "category": "DOGS",
+    "traitCode": "DOG_PREY_DRIVE",
+    "sourceLabel": "Prey Drive",
+    "isSummary": false,
+    "score": 2
+  },
+  {
+    "productId": "DOG-03",
+    "breed": "Poodle",
+    "sourceBreed": "Poodle",
+    "category": "DOGS",
+    "traitCode": "DOG_SENSITIVITY_LEVEL",
+    "sourceLabel": "Sensitivity Level",
+    "isSummary": false,
+    "score": 4
+  },
+  {
+    "productId": "DOG-03",
+    "breed": "Poodle",
+    "sourceBreed": "Poodle",
+    "category": "DOGS",
+    "traitCode": "DOG_SIZE",
+    "sourceLabel": "Size",
+    "isSummary": false,
+    "score": 4
+  },
+  {
+    "productId": "DOG-03",
+    "breed": "Poodle",
+    "sourceBreed": "Poodle",
+    "category": "DOGS",
+    "traitCode": "DOG_TENDENCY_TO_BARK_OR_HOWL",
+    "sourceLabel": "Tendency To Bark Or Howl",
+    "isSummary": false,
+    "score": 2
+  },
+  {
+    "productId": "DOG-03",
+    "breed": "Poodle",
+    "sourceBreed": "Poodle",
+    "category": "DOGS",
+    "traitCode": "DOG_TOLERATES_BEING_ALONE",
+    "sourceLabel": "Tolerates Being Alone",
+    "isSummary": false,
+    "score": 1
+  },
+  {
+    "productId": "DOG-03",
+    "breed": "Poodle",
+    "sourceBreed": "Poodle",
+    "category": "DOGS",
+    "traitCode": "DOG_TOLERATES_COLD_WEATHER",
+    "sourceLabel": "Tolerates Cold Weather",
+    "isSummary": false,
+    "score": 3
+  },
+  {
+    "productId": "DOG-03",
+    "breed": "Poodle",
+    "sourceBreed": "Poodle",
+    "category": "DOGS",
+    "traitCode": "DOG_TOLERATES_HOT_WEATHER",
+    "sourceLabel": "Tolerates Hot Weather",
+    "isSummary": false,
+    "score": 4
+  },
+  {
+    "productId": "DOG-03",
+    "breed": "Poodle",
+    "sourceBreed": "Poodle",
+    "category": "DOGS",
+    "traitCode": "DOG_WANDERLUST_POTENTIAL",
+    "sourceLabel": "Wanderlust Potential",
+    "isSummary": false,
+    "score": 3
+  },
+  {
+    "productId": "DOG-04",
+    "breed": "Maltese",
+    "sourceBreed": "Maltese",
+    "category": "DOGS",
+    "traitCode": "DOG_SUMMARY_ADAPTABILITY",
+    "sourceLabel": " Adaptability",
+    "isSummary": true,
+    "score": 3
+  },
+  {
+    "productId": "DOG-04",
+    "breed": "Maltese",
+    "sourceBreed": "Maltese",
+    "category": "DOGS",
+    "traitCode": "DOG_SUMMARY_ALL_AROUND_FRIENDLINESS",
+    "sourceLabel": " All Around Friendliness",
+    "isSummary": true,
+    "score": 4
+  },
+  {
+    "productId": "DOG-04",
+    "breed": "Maltese",
+    "sourceBreed": "Maltese",
+    "category": "DOGS",
+    "traitCode": "DOG_SUMMARY_EXERCISE_NEEDS",
+    "sourceLabel": " Exercise Needs",
+    "isSummary": true,
+    "score": 3
+  },
+  {
+    "productId": "DOG-04",
+    "breed": "Maltese",
+    "sourceBreed": "Maltese",
+    "category": "DOGS",
+    "traitCode": "DOG_SUMMARY_HEALTH_GROOMING",
+    "sourceLabel": " Health Grooming",
+    "isSummary": true,
+    "score": 2
+  },
+  {
+    "productId": "DOG-04",
+    "breed": "Maltese",
+    "sourceBreed": "Maltese",
+    "category": "DOGS",
+    "traitCode": "DOG_SUMMARY_TRAINABILITY",
+    "sourceLabel": " Trainability",
+    "isSummary": true,
+    "score": 3
+  },
+  {
+    "productId": "DOG-04",
+    "breed": "Maltese",
+    "sourceBreed": "Maltese",
+    "category": "DOGS",
+    "traitCode": "DOG_ADAPTS_WELL_TO_APARTMENT_LIVING",
+    "sourceLabel": "Adapts Well to Apartment Living",
+    "isSummary": false,
+    "score": 5
+  },
+  {
+    "productId": "DOG-04",
+    "breed": "Maltese",
+    "sourceBreed": "Maltese",
+    "category": "DOGS",
+    "traitCode": "DOG_AFFECTIONATE_WITH_FAMILY",
+    "sourceLabel": "Affectionate with Family",
+    "isSummary": false,
+    "score": 5
+  },
+  {
+    "productId": "DOG-04",
+    "breed": "Maltese",
+    "sourceBreed": "Maltese",
+    "category": "DOGS",
+    "traitCode": "DOG_AMOUNT_OF_SHEDDING",
+    "sourceLabel": "Amount Of Shedding",
+    "isSummary": false,
+    "score": 2
+  },
+  {
+    "productId": "DOG-04",
+    "breed": "Maltese",
+    "sourceBreed": "Maltese",
+    "category": "DOGS",
+    "traitCode": "DOG_DOG_FRIENDLY",
+    "sourceLabel": "Dog Friendly",
+    "isSummary": false,
+    "score": 4
+  },
+  {
+    "productId": "DOG-04",
+    "breed": "Maltese",
+    "sourceBreed": "Maltese",
+    "category": "DOGS",
+    "traitCode": "DOG_DROOLING_POTENTIAL",
+    "sourceLabel": "Drooling Potential",
+    "isSummary": false,
+    "score": 1
+  },
+  {
+    "productId": "DOG-04",
+    "breed": "Maltese",
+    "sourceBreed": "Maltese",
+    "category": "DOGS",
+    "traitCode": "DOG_EASY_TO_GROOM",
+    "sourceLabel": "Easy To Groom",
+    "isSummary": false,
+    "score": 2
+  },
+  {
+    "productId": "DOG-04",
+    "breed": "Maltese",
+    "sourceBreed": "Maltese",
+    "category": "DOGS",
+    "traitCode": "DOG_EASY_TO_TRAIN",
+    "sourceLabel": "Easy To Train",
+    "isSummary": false,
+    "score": 4
+  },
+  {
+    "productId": "DOG-04",
+    "breed": "Maltese",
+    "sourceBreed": "Maltese",
+    "category": "DOGS",
+    "traitCode": "DOG_ENERGY_LEVEL",
+    "sourceLabel": "Energy Level",
+    "isSummary": false,
+    "score": 3
+  },
+  {
+    "productId": "DOG-04",
+    "breed": "Maltese",
+    "sourceBreed": "Maltese",
+    "category": "DOGS",
+    "traitCode": "DOG_EXERCISE_NEEDS",
+    "sourceLabel": "Exercise Needs",
+    "isSummary": false,
+    "score": 2
+  },
+  {
+    "productId": "DOG-04",
+    "breed": "Maltese",
+    "sourceBreed": "Maltese",
+    "category": "DOGS",
+    "traitCode": "DOG_FRIENDLY_TOWARD_STRANGERS",
+    "sourceLabel": "Friendly Toward Strangers",
+    "isSummary": false,
+    "score": 2
+  },
+  {
+    "productId": "DOG-04",
+    "breed": "Maltese",
+    "sourceBreed": "Maltese",
+    "category": "DOGS",
+    "traitCode": "DOG_GENERAL_HEALTH",
+    "sourceLabel": "General Health",
+    "isSummary": false,
+    "score": 3
+  },
+  {
+    "productId": "DOG-04",
+    "breed": "Maltese",
+    "sourceBreed": "Maltese",
+    "category": "DOGS",
+    "traitCode": "DOG_GOOD_FOR_NOVICE_OWNERS",
+    "sourceLabel": "Good For Novice Owners",
+    "isSummary": false,
+    "score": 5
+  },
+  {
+    "productId": "DOG-04",
+    "breed": "Maltese",
+    "sourceBreed": "Maltese",
+    "category": "DOGS",
+    "traitCode": "DOG_INCREDIBLY_KID_FRIENDLY_DOGS",
+    "sourceLabel": "Incredibly Kid Friendly Dogs",
+    "isSummary": false,
+    "score": 3
+  },
+  {
+    "productId": "DOG-04",
+    "breed": "Maltese",
+    "sourceBreed": "Maltese",
+    "category": "DOGS",
+    "traitCode": "DOG_INTELLIGENCE",
+    "sourceLabel": "Intelligence",
+    "isSummary": false,
+    "score": 4
+  },
+  {
+    "productId": "DOG-04",
+    "breed": "Maltese",
+    "sourceBreed": "Maltese",
+    "category": "DOGS",
+    "traitCode": "DOG_INTENSITY",
+    "sourceLabel": "Intensity",
+    "isSummary": false,
+    "score": 3
+  },
+  {
+    "productId": "DOG-04",
+    "breed": "Maltese",
+    "sourceBreed": "Maltese",
+    "category": "DOGS",
+    "traitCode": "DOG_POTENTIAL_FOR_MOUTHINESS",
+    "sourceLabel": "Potential For Mouthiness",
+    "isSummary": false,
+    "score": 3
+  },
+  {
+    "productId": "DOG-04",
+    "breed": "Maltese",
+    "sourceBreed": "Maltese",
+    "category": "DOGS",
+    "traitCode": "DOG_POTENTIAL_FOR_PLAYFULNESS",
+    "sourceLabel": "Potential For Playfulness",
+    "isSummary": false,
+    "score": 4
+  },
+  {
+    "productId": "DOG-04",
+    "breed": "Maltese",
+    "sourceBreed": "Maltese",
+    "category": "DOGS",
+    "traitCode": "DOG_POTENTIAL_FOR_WEIGHT_GAIN",
+    "sourceLabel": "Potential For Weight Gain",
+    "isSummary": false,
+    "score": 3
+  },
+  {
+    "productId": "DOG-04",
+    "breed": "Maltese",
+    "sourceBreed": "Maltese",
+    "category": "DOGS",
+    "traitCode": "DOG_PREY_DRIVE",
+    "sourceLabel": "Prey Drive",
+    "isSummary": false,
+    "score": 4
+  },
+  {
+    "productId": "DOG-04",
+    "breed": "Maltese",
+    "sourceBreed": "Maltese",
+    "category": "DOGS",
+    "traitCode": "DOG_SENSITIVITY_LEVEL",
+    "sourceLabel": "Sensitivity Level",
+    "isSummary": false,
+    "score": 4
+  },
+  {
+    "productId": "DOG-04",
+    "breed": "Maltese",
+    "sourceBreed": "Maltese",
+    "category": "DOGS",
+    "traitCode": "DOG_SIZE",
+    "sourceLabel": "Size",
+    "isSummary": false,
+    "score": 1
+  },
+  {
+    "productId": "DOG-04",
+    "breed": "Maltese",
+    "sourceBreed": "Maltese",
+    "category": "DOGS",
+    "traitCode": "DOG_TENDENCY_TO_BARK_OR_HOWL",
+    "sourceLabel": "Tendency To Bark Or Howl",
+    "isSummary": false,
+    "score": 2
+  },
+  {
+    "productId": "DOG-04",
+    "breed": "Maltese",
+    "sourceBreed": "Maltese",
+    "category": "DOGS",
+    "traitCode": "DOG_TOLERATES_BEING_ALONE",
+    "sourceLabel": "Tolerates Being Alone",
+    "isSummary": false,
+    "score": 1
+  },
+  {
+    "productId": "DOG-04",
+    "breed": "Maltese",
+    "sourceBreed": "Maltese",
+    "category": "DOGS",
+    "traitCode": "DOG_TOLERATES_COLD_WEATHER",
+    "sourceLabel": "Tolerates Cold Weather",
+    "isSummary": false,
+    "score": 1
+  },
+  {
+    "productId": "DOG-04",
+    "breed": "Maltese",
+    "sourceBreed": "Maltese",
+    "category": "DOGS",
+    "traitCode": "DOG_TOLERATES_HOT_WEATHER",
+    "sourceLabel": "Tolerates Hot Weather",
+    "isSummary": false,
+    "score": 3
+  },
+  {
+    "productId": "DOG-04",
+    "breed": "Maltese",
+    "sourceBreed": "Maltese",
+    "category": "DOGS",
+    "traitCode": "DOG_WANDERLUST_POTENTIAL",
+    "sourceLabel": "Wanderlust Potential",
+    "isSummary": false,
+    "score": 1
+  },
+  {
+    "productId": "DOG-05",
+    "breed": "Pomeranian",
+    "sourceBreed": "Pomeranian",
+    "category": "DOGS",
+    "traitCode": "DOG_SUMMARY_ADAPTABILITY",
+    "sourceLabel": " Adaptability",
+    "isSummary": true,
+    "score": 3
+  },
+  {
+    "productId": "DOG-05",
+    "breed": "Pomeranian",
+    "sourceBreed": "Pomeranian",
+    "category": "DOGS",
+    "traitCode": "DOG_SUMMARY_ALL_AROUND_FRIENDLINESS",
+    "sourceLabel": " All Around Friendliness",
+    "isSummary": true,
+    "score": 3
+  },
+  {
+    "productId": "DOG-05",
+    "breed": "Pomeranian",
+    "sourceBreed": "Pomeranian",
+    "category": "DOGS",
+    "traitCode": "DOG_SUMMARY_EXERCISE_NEEDS",
+    "sourceLabel": " Exercise Needs",
+    "isSummary": true,
+    "score": 3
+  },
+  {
+    "productId": "DOG-05",
+    "breed": "Pomeranian",
+    "sourceBreed": "Pomeranian",
+    "category": "DOGS",
+    "traitCode": "DOG_SUMMARY_HEALTH_GROOMING",
+    "sourceLabel": " Health Grooming",
+    "isSummary": true,
+    "score": 3
+  },
+  {
+    "productId": "DOG-05",
+    "breed": "Pomeranian",
+    "sourceBreed": "Pomeranian",
+    "category": "DOGS",
+    "traitCode": "DOG_SUMMARY_TRAINABILITY",
+    "sourceLabel": " Trainability",
+    "isSummary": true,
+    "score": 3
+  },
+  {
+    "productId": "DOG-05",
+    "breed": "Pomeranian",
+    "sourceBreed": "Pomeranian",
+    "category": "DOGS",
+    "traitCode": "DOG_ADAPTS_WELL_TO_APARTMENT_LIVING",
+    "sourceLabel": "Adapts Well to Apartment Living",
+    "isSummary": false,
+    "score": 4
+  },
+  {
+    "productId": "DOG-05",
+    "breed": "Pomeranian",
+    "sourceBreed": "Pomeranian",
+    "category": "DOGS",
+    "traitCode": "DOG_AFFECTIONATE_WITH_FAMILY",
+    "sourceLabel": "Affectionate with Family",
+    "isSummary": false,
+    "score": 5
+  },
+  {
+    "productId": "DOG-05",
+    "breed": "Pomeranian",
+    "sourceBreed": "Pomeranian",
+    "category": "DOGS",
+    "traitCode": "DOG_AMOUNT_OF_SHEDDING",
+    "sourceLabel": "Amount Of Shedding",
+    "isSummary": false,
+    "score": 4
+  },
+  {
+    "productId": "DOG-05",
+    "breed": "Pomeranian",
+    "sourceBreed": "Pomeranian",
+    "category": "DOGS",
+    "traitCode": "DOG_DOG_FRIENDLY",
+    "sourceLabel": "Dog Friendly",
+    "isSummary": false,
+    "score": 2
+  },
+  {
+    "productId": "DOG-05",
+    "breed": "Pomeranian",
+    "sourceBreed": "Pomeranian",
+    "category": "DOGS",
+    "traitCode": "DOG_DROOLING_POTENTIAL",
+    "sourceLabel": "Drooling Potential",
+    "isSummary": false,
+    "score": 1
+  },
+  {
+    "productId": "DOG-05",
+    "breed": "Pomeranian",
+    "sourceBreed": "Pomeranian",
+    "category": "DOGS",
+    "traitCode": "DOG_EASY_TO_GROOM",
+    "sourceLabel": "Easy To Groom",
+    "isSummary": false,
+    "score": 2
+  },
+  {
+    "productId": "DOG-05",
+    "breed": "Pomeranian",
+    "sourceBreed": "Pomeranian",
+    "category": "DOGS",
+    "traitCode": "DOG_EASY_TO_TRAIN",
+    "sourceLabel": "Easy To Train",
+    "isSummary": false,
+    "score": 4
+  },
+  {
+    "productId": "DOG-05",
+    "breed": "Pomeranian",
+    "sourceBreed": "Pomeranian",
+    "category": "DOGS",
+    "traitCode": "DOG_ENERGY_LEVEL",
+    "sourceLabel": "Energy Level",
+    "isSummary": false,
+    "score": 3
+  },
+  {
+    "productId": "DOG-05",
+    "breed": "Pomeranian",
+    "sourceBreed": "Pomeranian",
+    "category": "DOGS",
+    "traitCode": "DOG_EXERCISE_NEEDS",
+    "sourceLabel": "Exercise Needs",
+    "isSummary": false,
+    "score": 2
+  },
+  {
+    "productId": "DOG-05",
+    "breed": "Pomeranian",
+    "sourceBreed": "Pomeranian",
+    "category": "DOGS",
+    "traitCode": "DOG_FRIENDLY_TOWARD_STRANGERS",
+    "sourceLabel": "Friendly Toward Strangers",
+    "isSummary": false,
+    "score": 3
+  },
+  {
+    "productId": "DOG-05",
+    "breed": "Pomeranian",
+    "sourceBreed": "Pomeranian",
+    "category": "DOGS",
+    "traitCode": "DOG_GENERAL_HEALTH",
+    "sourceLabel": "General Health",
+    "isSummary": false,
+    "score": 3
+  },
+  {
+    "productId": "DOG-05",
+    "breed": "Pomeranian",
+    "sourceBreed": "Pomeranian",
+    "category": "DOGS",
+    "traitCode": "DOG_GOOD_FOR_NOVICE_OWNERS",
+    "sourceLabel": "Good For Novice Owners",
+    "isSummary": false,
+    "score": 4
+  },
+  {
+    "productId": "DOG-05",
+    "breed": "Pomeranian",
+    "sourceBreed": "Pomeranian",
+    "category": "DOGS",
+    "traitCode": "DOG_INCREDIBLY_KID_FRIENDLY_DOGS",
+    "sourceLabel": "Incredibly Kid Friendly Dogs",
+    "isSummary": false,
+    "score": 2
+  },
+  {
+    "productId": "DOG-05",
+    "breed": "Pomeranian",
+    "sourceBreed": "Pomeranian",
+    "category": "DOGS",
+    "traitCode": "DOG_INTELLIGENCE",
+    "sourceLabel": "Intelligence",
+    "isSummary": false,
+    "score": 4
+  },
+  {
+    "productId": "DOG-05",
+    "breed": "Pomeranian",
+    "sourceBreed": "Pomeranian",
+    "category": "DOGS",
+    "traitCode": "DOG_INTENSITY",
+    "sourceLabel": "Intensity",
+    "isSummary": false,
+    "score": 2
+  },
+  {
+    "productId": "DOG-05",
+    "breed": "Pomeranian",
+    "sourceBreed": "Pomeranian",
+    "category": "DOGS",
+    "traitCode": "DOG_POTENTIAL_FOR_MOUTHINESS",
+    "sourceLabel": "Potential For Mouthiness",
+    "isSummary": false,
+    "score": 2
+  },
+  {
+    "productId": "DOG-05",
+    "breed": "Pomeranian",
+    "sourceBreed": "Pomeranian",
+    "category": "DOGS",
+    "traitCode": "DOG_POTENTIAL_FOR_PLAYFULNESS",
+    "sourceLabel": "Potential For Playfulness",
+    "isSummary": false,
+    "score": 3
+  },
+  {
+    "productId": "DOG-05",
+    "breed": "Pomeranian",
+    "sourceBreed": "Pomeranian",
+    "category": "DOGS",
+    "traitCode": "DOG_POTENTIAL_FOR_WEIGHT_GAIN",
+    "sourceLabel": "Potential For Weight Gain",
+    "isSummary": false,
+    "score": 4
+  },
+  {
+    "productId": "DOG-05",
+    "breed": "Pomeranian",
+    "sourceBreed": "Pomeranian",
+    "category": "DOGS",
+    "traitCode": "DOG_PREY_DRIVE",
+    "sourceLabel": "Prey Drive",
+    "isSummary": false,
+    "score": 2
+  },
+  {
+    "productId": "DOG-05",
+    "breed": "Pomeranian",
+    "sourceBreed": "Pomeranian",
+    "category": "DOGS",
+    "traitCode": "DOG_SENSITIVITY_LEVEL",
+    "sourceLabel": "Sensitivity Level",
+    "isSummary": false,
+    "score": 4
+  },
+  {
+    "productId": "DOG-05",
+    "breed": "Pomeranian",
+    "sourceBreed": "Pomeranian",
+    "category": "DOGS",
+    "traitCode": "DOG_SIZE",
+    "sourceLabel": "Size",
+    "isSummary": false,
+    "score": 1
+  },
+  {
+    "productId": "DOG-05",
+    "breed": "Pomeranian",
+    "sourceBreed": "Pomeranian",
+    "category": "DOGS",
+    "traitCode": "DOG_TENDENCY_TO_BARK_OR_HOWL",
+    "sourceLabel": "Tendency To Bark Or Howl",
+    "isSummary": false,
+    "score": 5
+  },
+  {
+    "productId": "DOG-05",
+    "breed": "Pomeranian",
+    "sourceBreed": "Pomeranian",
+    "category": "DOGS",
+    "traitCode": "DOG_TOLERATES_BEING_ALONE",
+    "sourceLabel": "Tolerates Being Alone",
+    "isSummary": false,
+    "score": 1
+  },
+  {
+    "productId": "DOG-05",
+    "breed": "Pomeranian",
+    "sourceBreed": "Pomeranian",
+    "category": "DOGS",
+    "traitCode": "DOG_TOLERATES_COLD_WEATHER",
+    "sourceLabel": "Tolerates Cold Weather",
+    "isSummary": false,
+    "score": 4
+  },
+  {
+    "productId": "DOG-05",
+    "breed": "Pomeranian",
+    "sourceBreed": "Pomeranian",
+    "category": "DOGS",
+    "traitCode": "DOG_TOLERATES_HOT_WEATHER",
+    "sourceLabel": "Tolerates Hot Weather",
+    "isSummary": false,
+    "score": 2
+  },
+  {
+    "productId": "DOG-05",
+    "breed": "Pomeranian",
+    "sourceBreed": "Pomeranian",
+    "category": "DOGS",
+    "traitCode": "DOG_WANDERLUST_POTENTIAL",
+    "sourceLabel": "Wanderlust Potential",
+    "isSummary": false,
+    "score": 1
+  },
+  {
+    "productId": "CAT-02",
+    "breed": "British Shorthair",
+    "sourceBreed": "British Shorthair",
+    "category": "CATS",
+    "traitCode": "CAT_AFFECTIONATE_WITH_FAMILY",
+    "sourceLabel": "Affectionate with Family",
+    "isSummary": false,
+    "score": 3
+  },
+  {
+    "productId": "CAT-02",
+    "breed": "British Shorthair",
+    "sourceBreed": "British Shorthair",
+    "category": "CATS",
+    "traitCode": "CAT_AMOUNT_OF_SHEDDING",
+    "sourceLabel": "Amount of Shedding",
+    "isSummary": false,
+    "score": 3
+  },
+  {
+    "productId": "CAT-02",
+    "breed": "British Shorthair",
+    "sourceBreed": "British Shorthair",
+    "category": "CATS",
+    "traitCode": "CAT_EASY_TO_GROOM",
+    "sourceLabel": "Easy to Groom",
+    "isSummary": false,
+    "score": 4
+  },
+  {
+    "productId": "CAT-02",
+    "breed": "British Shorthair",
+    "sourceBreed": "British Shorthair",
+    "category": "CATS",
+    "traitCode": "CAT_FRIENDLY_TOWARD_STRANGERS",
+    "sourceLabel": "Friendly Toward Strangers",
+    "isSummary": false,
+    "score": 4
+  },
+  {
+    "productId": "CAT-02",
+    "breed": "British Shorthair",
+    "sourceBreed": "British Shorthair",
+    "category": "CATS",
+    "traitCode": "CAT_GENERAL_HEALTH",
+    "sourceLabel": "General Health",
+    "isSummary": false,
+    "score": 4
+  },
+  {
+    "productId": "CAT-02",
+    "breed": "British Shorthair",
+    "sourceBreed": "British Shorthair",
+    "category": "CATS",
+    "traitCode": "CAT_KID_FRIENDLY",
+    "sourceLabel": "Kid Friendly",
+    "isSummary": false,
+    "score": 4
+  },
+  {
+    "productId": "CAT-02",
+    "breed": "British Shorthair",
+    "sourceBreed": "British Shorthair",
+    "category": "CATS",
+    "traitCode": "CAT_POTENTIAL_FOR_PLAYFULNESS",
+    "sourceLabel": "Potential for Playfulness",
+    "isSummary": false,
+    "score": 2
+  },
+  {
+    "productId": "CAT-02",
+    "breed": "British Shorthair",
+    "sourceBreed": "British Shorthair",
+    "category": "CATS",
+    "traitCode": "CAT_TENDENCY_TO_VOCALIZE",
+    "sourceLabel": "Tendency to Vocalize",
+    "isSummary": false,
+    "score": 4
+  },
+  {
+    "productId": "CAT-03",
+    "breed": "Russian Blue",
+    "sourceBreed": "Russian Blue",
+    "category": "CATS",
+    "traitCode": "CAT_AFFECTIONATE_WITH_FAMILY",
+    "sourceLabel": "Affectionate with Family",
+    "isSummary": false,
+    "score": 4
+  },
+  {
+    "productId": "CAT-03",
+    "breed": "Russian Blue",
+    "sourceBreed": "Russian Blue",
+    "category": "CATS",
+    "traitCode": "CAT_AMOUNT_OF_SHEDDING",
+    "sourceLabel": "Amount of Shedding",
+    "isSummary": false,
+    "score": 4
+  },
+  {
+    "productId": "CAT-03",
+    "breed": "Russian Blue",
+    "sourceBreed": "Russian Blue",
+    "category": "CATS",
+    "traitCode": "CAT_EASY_TO_GROOM",
+    "sourceLabel": "Easy to Groom",
+    "isSummary": false,
+    "score": 2
+  },
+  {
+    "productId": "CAT-03",
+    "breed": "Russian Blue",
+    "sourceBreed": "Russian Blue",
+    "category": "CATS",
+    "traitCode": "CAT_FRIENDLY_TOWARD_STRANGERS",
+    "sourceLabel": "Friendly Toward Strangers",
+    "isSummary": false,
+    "score": 2
+  },
+  {
+    "productId": "CAT-03",
+    "breed": "Russian Blue",
+    "sourceBreed": "Russian Blue",
+    "category": "CATS",
+    "traitCode": "CAT_GENERAL_HEALTH",
+    "sourceLabel": "General Health",
+    "isSummary": false,
+    "score": 4
+  },
+  {
+    "productId": "CAT-03",
+    "breed": "Russian Blue",
+    "sourceBreed": "Russian Blue",
+    "category": "CATS",
+    "traitCode": "CAT_INTELLIGENCE",
+    "sourceLabel": "Intelligence",
+    "isSummary": false,
+    "score": 4
+  },
+  {
+    "productId": "CAT-03",
+    "breed": "Russian Blue",
+    "sourceBreed": "Russian Blue",
+    "category": "CATS",
+    "traitCode": "CAT_KID_FRIENDLY",
+    "sourceLabel": "Kid Friendly",
+    "isSummary": false,
+    "score": 3
+  },
+  {
+    "productId": "CAT-03",
+    "breed": "Russian Blue",
+    "sourceBreed": "Russian Blue",
+    "category": "CATS",
+    "traitCode": "CAT_PET_FRIENDLY",
+    "sourceLabel": "Pet Friendly",
+    "isSummary": false,
+    "score": 4
+  },
+  {
+    "productId": "CAT-03",
+    "breed": "Russian Blue",
+    "sourceBreed": "Russian Blue",
+    "category": "CATS",
+    "traitCode": "CAT_POTENTIAL_FOR_PLAYFULNESS",
+    "sourceLabel": "Potential for Playfulness",
+    "isSummary": false,
+    "score": 2
+  },
+  {
+    "productId": "CAT-04",
+    "breed": "Persian",
+    "sourceBreed": "Persian",
+    "category": "CATS",
+    "traitCode": "CAT_AFFECTIONATE_WITH_FAMILY",
+    "sourceLabel": "Affectionate with Family",
+    "isSummary": false,
+    "score": 3
+  },
+  {
+    "productId": "CAT-04",
+    "breed": "Persian",
+    "sourceBreed": "Persian",
+    "category": "CATS",
+    "traitCode": "CAT_AMOUNT_OF_SHEDDING",
+    "sourceLabel": "Amount of Shedding",
+    "isSummary": false,
+    "score": 5
+  },
+  {
+    "productId": "CAT-04",
+    "breed": "Persian",
+    "sourceBreed": "Persian",
+    "category": "CATS",
+    "traitCode": "CAT_FRIENDLY_TOWARD_STRANGERS",
+    "sourceLabel": "Friendly Toward Strangers",
+    "isSummary": false,
+    "score": 2
+  },
+  {
+    "productId": "CAT-04",
+    "breed": "Persian",
+    "sourceBreed": "Persian",
+    "category": "CATS",
+    "traitCode": "CAT_GENERAL_HEALTH",
+    "sourceLabel": "General Health",
+    "isSummary": false,
+    "score": 2
+  },
+  {
+    "productId": "CAT-04",
+    "breed": "Persian",
+    "sourceBreed": "Persian",
+    "category": "CATS",
+    "traitCode": "CAT_KID_FRIENDLY",
+    "sourceLabel": "Kid Friendly",
+    "isSummary": false,
+    "score": 2
+  },
+  {
+    "productId": "CAT-04",
+    "breed": "Persian",
+    "sourceBreed": "Persian",
+    "category": "CATS",
+    "traitCode": "CAT_PET_FRIENDLY",
+    "sourceLabel": "Pet Friendly",
+    "isSummary": false,
+    "score": 2
+  },
+  {
+    "productId": "CAT-04",
+    "breed": "Persian",
+    "sourceBreed": "Persian",
+    "category": "CATS",
+    "traitCode": "CAT_POTENTIAL_FOR_PLAYFULNESS",
+    "sourceLabel": "Potential for Playfulness",
+    "isSummary": false,
+    "score": 2
+  },
+  {
+    "productId": "CAT-04",
+    "breed": "Persian",
+    "sourceBreed": "Persian",
+    "category": "CATS",
+    "traitCode": "CAT_TENDENCY_TO_VOCALIZE",
+    "sourceLabel": "Tendency to Vocalize",
+    "isSummary": false,
+    "score": 3
+  },
+  {
+    "productId": "CAT-07",
+    "breed": "Maine Coon",
+    "sourceBreed": "Maine Coon",
+    "category": "CATS",
+    "traitCode": "CAT_AFFECTIONATE_WITH_FAMILY",
+    "sourceLabel": "Affectionate with Family",
+    "isSummary": false,
+    "score": 3
+  },
+  {
+    "productId": "CAT-07",
+    "breed": "Maine Coon",
+    "sourceBreed": "Maine Coon",
+    "category": "CATS",
+    "traitCode": "CAT_AMOUNT_OF_SHEDDING",
+    "sourceLabel": "Amount of Shedding",
+    "isSummary": false,
+    "score": 4
+  },
+  {
+    "productId": "CAT-07",
+    "breed": "Maine Coon",
+    "sourceBreed": "Maine Coon",
+    "category": "CATS",
+    "traitCode": "CAT_EASY_TO_GROOM",
+    "sourceLabel": "Easy to Groom",
+    "isSummary": false,
+    "score": 4
+  },
+  {
+    "productId": "CAT-07",
+    "breed": "Maine Coon",
+    "sourceBreed": "Maine Coon",
+    "category": "CATS",
+    "traitCode": "CAT_FRIENDLY_TOWARD_STRANGERS",
+    "sourceLabel": "Friendly Toward Strangers",
+    "isSummary": false,
+    "score": 2
+  },
+  {
+    "productId": "CAT-07",
+    "breed": "Maine Coon",
+    "sourceBreed": "Maine Coon",
+    "category": "CATS",
+    "traitCode": "CAT_GENERAL_HEALTH",
+    "sourceLabel": "General Health",
+    "isSummary": false,
+    "score": 3
+  },
+  {
+    "productId": "CAT-07",
+    "breed": "Maine Coon",
+    "sourceBreed": "Maine Coon",
+    "category": "CATS",
+    "traitCode": "CAT_KID_FRIENDLY",
+    "sourceLabel": "Kid Friendly",
+    "isSummary": false,
+    "score": 5
+  },
+  {
+    "productId": "CAT-07",
+    "breed": "Maine Coon",
+    "sourceBreed": "Maine Coon",
+    "category": "CATS",
+    "traitCode": "CAT_PET_FRIENDLY",
+    "sourceLabel": "Pet Friendly",
+    "isSummary": false,
+    "score": 5
+  },
+  {
+    "productId": "CAT-07",
+    "breed": "Maine Coon",
+    "sourceBreed": "Maine Coon",
+    "category": "CATS",
+    "traitCode": "CAT_POTENTIAL_FOR_PLAYFULNESS",
+    "sourceLabel": "Potential for Playfulness",
+    "isSummary": false,
+    "score": 4
+  },
+  {
+    "productId": "CAT-07",
+    "breed": "Maine Coon",
+    "sourceBreed": "Maine Coon",
+    "category": "CATS",
+    "traitCode": "CAT_TENDENCY_TO_VOCALIZE",
+    "sourceLabel": "Tendency to Vocalize",
+    "isSummary": false,
+    "score": 4
+  },
+  {
+    "productId": "CAT-06",
+    "breed": "Ragdoll",
+    "sourceBreed": "Ragdoll Cats",
+    "category": "CATS",
+    "traitCode": "CAT_AFFECTIONATE_WITH_FAMILY",
+    "sourceLabel": "Affectionate with Family",
+    "isSummary": false,
+    "score": 5
+  },
+  {
+    "productId": "CAT-06",
+    "breed": "Ragdoll",
+    "sourceBreed": "Ragdoll Cats",
+    "category": "CATS",
+    "traitCode": "CAT_AMOUNT_OF_SHEDDING",
+    "sourceLabel": "Amount of Shedding",
+    "isSummary": false,
+    "score": 4
+  },
+  {
+    "productId": "CAT-06",
+    "breed": "Ragdoll",
+    "sourceBreed": "Ragdoll Cats",
+    "category": "CATS",
+    "traitCode": "CAT_EASY_TO_GROOM",
+    "sourceLabel": "Easy to Groom",
+    "isSummary": false,
+    "score": 1
+  },
+  {
+    "productId": "CAT-06",
+    "breed": "Ragdoll",
+    "sourceBreed": "Ragdoll Cats",
+    "category": "CATS",
+    "traitCode": "CAT_GENERAL_HEALTH",
+    "sourceLabel": "General Health",
+    "isSummary": false,
+    "score": 3
+  },
+  {
+    "productId": "CAT-06",
+    "breed": "Ragdoll",
+    "sourceBreed": "Ragdoll Cats",
+    "category": "CATS",
+    "traitCode": "CAT_INTELLIGENCE",
+    "sourceLabel": "Intelligence",
+    "isSummary": false,
+    "score": 4
+  },
+  {
+    "productId": "CAT-06",
+    "breed": "Ragdoll",
+    "sourceBreed": "Ragdoll Cats",
+    "category": "CATS",
+    "traitCode": "CAT_KID_FRIENDLY",
+    "sourceLabel": "Kid Friendly",
+    "isSummary": false,
+    "score": 5
+  },
+  {
+    "productId": "CAT-06",
+    "breed": "Ragdoll",
+    "sourceBreed": "Ragdoll Cats",
+    "category": "CATS",
+    "traitCode": "CAT_PET_FRIENDLY",
+    "sourceLabel": "Pet Friendly",
+    "isSummary": false,
+    "score": 4
+  },
+  {
+    "productId": "CAT-06",
+    "breed": "Ragdoll",
+    "sourceBreed": "Ragdoll Cats",
+    "category": "CATS",
+    "traitCode": "CAT_POTENTIAL_FOR_PLAYFULNESS",
+    "sourceLabel": "Potential for Playfulness",
+    "isSummary": false,
+    "score": 4
+  },
+  {
+    "productId": "CAT-06",
+    "breed": "Ragdoll",
+    "sourceBreed": "Ragdoll Cats",
+    "category": "CATS",
+    "traitCode": "CAT_TENDENCY_TO_VOCALIZE",
+    "sourceLabel": "Tendency to Vocalize",
+    "isSummary": false,
+    "score": 4
+  }
+]

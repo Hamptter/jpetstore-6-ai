@@ -1,3 +1,47 @@
+# JPetStore AI Search — Team Snapshot
+
+JPetStore 내부 검색창에서 자연어 조건을 해석하고, 상품 DB와 저장된 품종 지식을 함께 검색하는 팀 공유본입니다. 원본은 [shawnlyshawn/jpetstore-6-ai](https://github.com/shawnlyshawn/jpetstore-6-ai)이며 MyBatis JPetStore 기반입니다.
+
+## 실행 방법 (Windows)
+
+1. JDK 21과 Git을 설치하고 이 브랜치를 clone합니다.
+2. 프로젝트 루트에서 `.env.example`을 `.env`로 복사한 뒤, 본인의 OpenAI API 키를 `OPENAI_API_KEY=` 뒤에 입력합니다. 키는 공유하거나 커밋하지 않습니다.
+3. 처음 실행하거나 코드를 바꾼 뒤에는 PowerShell에서 아래 명령을 실행합니다.
+
+```powershell
+.\start-local.cmd -Build
+```
+
+빌드된 상태에서는 `.\start-local.cmd`로 실행합니다. 브라우저에서 http://localhost:8080/jpetstore/catalog 에 접속합니다. 종료는 서버 터미널에서 Ctrl+C입니다.
+
+기본 모델은 코드의 `gpt-6-luna`입니다. 계정에서 사용할 수 있는 다른 모델을 쓸 경우 `.env`의 `OPENAI_MODEL`에 지정합니다. Responses API의 JSON Schema 구조화 출력과 reasoning 설정을 지원하는 모델이 필요합니다. AI 요청에는 각자의 API 비용이 발생합니다.
+
+## 포함된 변경
+
+- 기존 검색창 통합: 단순 카테고리 검색은 로컬 처리, 복합 문장은 AI 조건 추출
+- 색상 제외, 가격, AND/OR 조건 및 상품별 이미지 연결
+- 저장된 품종 설명과 점수를 이용한 RAG 검색, 원문 ID 기반 근거 표시
+- 활동성 등 일부 점수 조건의 고정 기준 및 품종별 적합/부적합 진단
+- 소동물 카테고리의 햄스터 이미지와 메인 화면 연결
+
+로컬 진단: http://localhost:8080/jpetstore/catalog/searchDiagnostics
+
+검색 예시:
+- `dogs without white or cream fur`
+- `Find me a cat that is easy to care for, but not cream-colored.`
+- `dog with short fur but not grey`
+- `white dogs or green birds`
+
+## 데이터와 검증 범위
+
+DB는 내장 HSQLDB이며 시작할 때 SQL 스크립트로 초기화됩니다. 별도 MySQL 설치는 필요하지 않습니다. 재시작 시 실행 중 추가한 회원·주문 정보는 유지되지 않습니다.
+
+129개 자동 테스트 통과. 마지막 실제 API 확인에서 위 관리 난이도 고양이 검색과 짧은 털 개 검색은 각각 4개 결과를 반환했습니다. 설명 기반 AI 판단은 모델과 응답에 따라 달라질 수 있으며, 품종 경향은 개별 동물의 보장이 아닙니다. ‘관리하기 쉬움’은 일반적인 관리 책임이 없다는 뜻이 아닙니다.
+
+API 키, 실행 로그, 빌드 결과물은 저장소에 포함하지 않습니다. 이미지 검색·배너 생성·작명 기능의 완성본을 뜻하는 공유본은 아닙니다.
+
+---
+
 MyBatis JPetStore
 =================
 

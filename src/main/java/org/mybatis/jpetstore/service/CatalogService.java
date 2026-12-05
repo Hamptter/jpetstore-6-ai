@@ -15,16 +15,12 @@
  */
 package org.mybatis.jpetstore.service;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
-
 import java.util.ArrayList;
 import java.util.List;
 
 import org.mybatis.jpetstore.domain.Category;
 import org.mybatis.jpetstore.domain.Item;
 import org.mybatis.jpetstore.domain.Product;
-import org.mybatis.jpetstore.domain.SearchConditions;
 import org.mybatis.jpetstore.mapper.CategoryMapper;
 import org.mybatis.jpetstore.mapper.ItemMapper;
 import org.mybatis.jpetstore.mapper.ProductMapper;
@@ -133,47 +129,15 @@ public class CatalogService {
     return itemMapper.getItemListByProduct(productId);
   }
 
-  // 자연어 검색
   @Autowired
-  private AiService aiService;
-  private final ObjectMapper objectMapper = new ObjectMapper();
+  private UnifiedSearchService unifiedSearchService;
 
-  /**
-   * Search item list by AI.
-   *
-   * @param naturalLanguage
-   *          the naturalLanguage
-   *
-   * @return the list
-   */
   public List<Item> searchItemListByAi(String naturalLanguage) {
-    System.out.println("[AI Search] User input:");
-    System.out.println(naturalLanguage);
-
-    // 1. AI에게 검색 조건 추출 요청
-    String json = aiService.extractSearchConditions(naturalLanguage);
-
-    try {
-      System.out.println("[AI Search] JSON response:");
-      System.out.println(objectMapper.writerWithDefaultPrettyPrinter() // 출력 형식 정리
-          .writeValueAsString(objectMapper.readTree(json)));
-
-      // 2. JSON을 Java 객체로 변환
-      SearchConditions conditions = objectMapper.readValue(json, SearchConditions.class);
-
-      // 3. DB 검색
-      List<Item> itemList = itemMapper.searchItemListByAi(conditions);
-
-      // 검색 결과 개수 확인
-      System.out.println("[AI Search] Result count: " + itemList.size());
-      System.out.println("----------------------------------------");
-
-      // 4. 검색 결과 반환
-      return itemList;
-
-    } catch (JsonProcessingException e) {
-      throw new IllegalStateException("Failed to parse AI search conditions.", e);
+    UnifiedSearchService.Result result = unifiedSearchService.search(naturalLanguage);
+    if (result.getError() != null) {
+      throw new SearchUnavailableException();
     }
+    return result.getItems();
   }
 
   /**

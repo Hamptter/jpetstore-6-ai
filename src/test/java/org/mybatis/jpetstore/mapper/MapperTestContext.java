@@ -42,8 +42,8 @@ public class MapperTestContext {
   @Bean
   DataSource dataSource() {
     return new EmbeddedDatabaseBuilder().generateUniqueName(true).setType(EmbeddedDatabaseType.HSQL)
-        .setScriptEncoding("UTF-8").ignoreFailedDrops(true).addScript("database/jpetstore-hsqldb-schema.sql")
-        .addScripts("database/jpetstore-hsqldb-dataload.sql").build();
+        .setScriptEncoding("UTF-8").ignoreFailedDrops(true).addScript("database-legacy/jpetstore-hsqldb-schema.sql")
+        .addScripts("database-legacy/jpetstore-hsqldb-dataload.sql").build();
   }
 
   /**

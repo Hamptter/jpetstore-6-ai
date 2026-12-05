@@ -1,0 +1,83 @@
+====
+       Copyright 2010-2026 the original author or authors.
+
+       Licensed under the Apache License, Version 2.0 (the "License");
+       you may not use this file except in compliance with the License.
+       You may obtain a copy of the License at
+
+          https://www.apache.org/licenses/LICENSE-2.0
+
+       Unless required by applicable law or agreed to in writing, software
+       distributed under the License is distributed on an "AS IS" BASIS,
+       WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+       See the License for the specific language governing permissions and
+       limitations under the License.
+====
+
+﻿통합 검색 및 검색 진단 안내
+2026-12-05
+
+변경 내용
+상단의 일반 검색·AI 검색을 Search 입력창 하나로 통합했다.
+기존 searchProducts, searchItemsByAi 주소도 새 /catalog/search?q=... 주소로 이동한다.
+카테고리 이름(dogs, cats, birds, 고양이 등), 등록 품종명, PRODUCT/ITEM ID의 정확한 일치는 API 없이 조회한다.
+영어의 제한된 완전 일치 문법 dogs without white or cream fur 역시 로컬에서 처리한다.
+그 외 문장은 AI가 조건 묶음으로 변환한다. 입력 일부만 알아봤다고 나머지 조건을 버리지 않는다.
+
+복합 조건
+묶음 안은 AND, 묶음 사이는 OR다.
+흰색 개 또는 초록색 새 = (DOGS AND WHITE) OR (BIRDS AND GREEN).
+초록색 개나 흰색 새를 포함하도록 평평하게 합치지 않는다.
+각 묶음에 가격·포함·제외·설명 조건을 독립적으로 적용하고 ITEM ID로 중복 제거한다.
+한 묶음의 RAG 결과가 없다고 다른 묶음의 정상 결과까지 제거하지 않는다.
+색상·가격은 DB에서 먼저 처리하고, RAG에는 해당 묶음의 나머지 설명 조건만 전달한다.
+단모라는 조건은 크기가 작다는 조건으로 취급하지 않는다.
+가격은 구매 가격이다. 월 양육비·초기 용품비는 자료가 없으면 판단할 수 없다.
+범위: OR 묶음 최대 8개, 묶음당 속성 조건 최대 16개, 가격 조건 최대 8개, 입력 최대 1000자.
+이 범위를 넘거나 잘못된 조건 구조가 나오면 전체 상품을 대신 반환하지 않고 오류/미지원으로 처리한다.
+
+진단 화면
+기본 주소: http://localhost:8080/jpetstore/catalog/searchDiagnostics
+포트를 변경해 실행한다면 해당 포트로 접속한다.
+검색 결과의 Inspect this search (local) 링크로 해당 검색 기록 위치로 바로 이동할 수도 있다.
+서버가 실행되는 PC의 localhost/127.0.0.1에서만 접근할 수 있다. 외부 접속·전달 프록시 요청은 403 처리한다.
+최근 완료된 검색 100개를 메모리에 유지한다. 서버를 재시작하면 삭제된다. 페이지는 Refresh로 갱신한다.
+진단 기능은 요청을 다시 실행하지 않으므로 열어보는 것만으로 API 요금이 생기지 않는다.
+
+읽는 순서
+1. route: EXACT_CATEGORY/EXACT_PRODUCT/EXACT_ITEM/ALL_PETS/LOCAL_COLOR_EXCLUSION은 로컬 처리, AI_GROUPED는 AI 조건 추출.
+2. EXTRACTED_PLAN: AI가 반환한 조건. 개를 요청했는데 CATEGORY가 빠졌는지, 색상이 INCLUDE/EXCLUDE 중 어디에 있는지 본다.
+3. CATEGORY_GUARD: 단일 카테고리를 명확히 요청했는데 누락한 경우 보정 기록. '개와 함께 살 동물'처럼 단순 언급한 경우에는 강제하지 않는다.
+4. EFFECTIVE_PLAN: 실제 DB 검색에 사용한 최종 조건 묶음.
+5. GROUP_n_DB: 해당 묶음의 DB 후보 개수와 ITEM ID. 여기서 0이면 DB 필터·데이터를 먼저 확인한다.
+6. GROUP_n_RAG_DOCUMENTS: 설명 판단에 실제 전달한 문서 ID.
+7. GROUP_n_RAG_MODEL_RESPONSE: AI의 선택과 근거 인용문.
+8. GROUP_n_RAG_REJECT: 없는 문서 ID, 다른 품종의 문서, 원문에 없는 인용문 등 서버가 거절한 이유.
+9. GROUP_n_RAG_RESULT: 최종 통과 ITEM과 미선택 품종. 미선택은 AI의 거절 또는 근거 검증 탈락이며 개별 REJECT와 함께 본다.
+10. FINAL_ITEM_IDS: 모든 묶음을 합친 최종 결과.
+ERROR에서 UnauthorizedException은 인증, RateLimitException 등은 사용 제한, OpenAIIoException은 통신/시간 제한 계열을 확인한다.
+오류 원문이나 API 인증 정보는 기록하지 않는다. 화면의 모델 응답과 검색어는 HTML 이스케이프하고 키 형태 문자열은 가린다.
+기록은 크기 제한이 있어 긴 모델 응답은 잘릴 수 있다. API calls는 시도 횟수이지 청구 금액이 아니다.
+
+테스트 추천
+- dogs: 개만, API 0회
+- Labrador Retriever: 해당 품종만, API 0회
+- DOG-02-01: 해당 ITEM만, API 0회
+- dogs without white or cream fur: 개 중 두 색상이 모두 없는 개체, API 0회
+- white dogs or green birds: 흰색 개 또는 초록색 새
+- 흰색 털 개나 초록색 새 보여줘: 위와 같은 조건 묶음이어야 함
+- find me a short fur dog, but i don't like one with white fur: 흰색은 DB에서 제외, 단모는 설명으로 판단
+- black or brown dogs under 101 dollars, but no Poodles: 색상 OR, 가격 제한, 품종 제외 모두 적용
+- a white dog or a quiet green bird: 조용함은 새 묶음에만 적용
+
+실행
+기존 서버를 실행한 터미널에서 Ctrl+C로 먼저 종료한다.
+프로젝트 폴더에서 .\start-local.cmd -Build 로 빌드 후 시작한다.
+.env는 사용자가 직접 관리하고, 에이전트는 읽거나 검사하지 않는다.
+새 빌드에 기존 테스트용 DB fixture 분리가 포함되어 있으므로 테스트 생략 옵션이 필요 없다.
+현재 메모리 DB 구조상 재시작하면 실행 중 새로 만든 사용자·주문은 초기화된다.
+
+검증 범위
+121개 자동 테스트 통과(실제 HSQLDB + 가짜 AI 응답 포함).
+외부 API를 직접 호출하지 않으므로 실제 모델의 문장 해석 정확도까지 보장하는 검증은 아니다.
+진단 화면으로 실제 검색의 조건과 탈락 지점을 확인하고 보완할 수 있도록 구성했다.
