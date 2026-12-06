@@ -61,6 +61,9 @@ class OrderServiceTest {
   private SequenceMapper sequenceMapper;
 
   /** The order service. */
+  @Mock
+  private org.mybatis.jpetstore.mapper.PetNameMapper petNameMapper;
+
   @InjectMocks
   private OrderService orderService;
 

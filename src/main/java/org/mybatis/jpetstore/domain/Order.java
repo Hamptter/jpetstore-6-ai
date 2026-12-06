@@ -86,6 +86,40 @@ public class Order implements Serializable {
   private String status;
   /** The line items. */
   private List<LineItem> lineItems = new ArrayList<>();
+  private final java.util.Map<String, String> petNames = new java.util.LinkedHashMap<>();
+  private final String namingToken = java.util.UUID.randomUUID().toString();
+  private int namingRequests;
+
+  public java.util.Map<String, String> getPetNames() {
+    return petNames;
+  }
+
+  public String getNamingToken() {
+    return namingToken;
+  }
+
+  public synchronized boolean allowNamingRequest() {
+    if (namingRequests >= 30) return false;
+    namingRequests++;
+    return true;
+  }
+
+  public String getPetWelcomeMessage() {
+    long count = 0;
+    String first = null;
+    for (LineItem line : lineItems.stream().sorted(java.util.Comparator.comparingInt(LineItem::getLineNumber)).toList()) {
+      count += line.getQuantity();
+      for (int i = 1; i <= line.getQuantity() && first == null; i++) {
+        String name = petNames.get(line.getLineNumber() + ":" + i);
+        if (name != null && !name.isBlank()) first = name;
+      }
+    }
+    if (count <= 0) return "";
+    if (count == 1) return (first == null ? "Your new companion" : first) + " is on the way to you!";
+    if (first == null) return "Your " + count + " new companions are on their way to you!";
+    return first + " and " + (count == 2 ? "one other companion" : (count - 1) + " other companions")
+        + " are on their way to you!";
+  }
 
   /**
    * Gets the order id.

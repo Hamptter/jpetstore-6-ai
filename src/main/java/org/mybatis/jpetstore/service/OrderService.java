@@ -43,6 +43,8 @@ public class OrderService {
   private final SequenceMapper sequenceMapper;
   /** The line item mapper. */
   private final LineItemMapper lineItemMapper;
+  @org.springframework.beans.factory.annotation.Autowired
+  private org.mybatis.jpetstore.mapper.PetNameMapper petNameMapper;
 
   /**
    * Instantiates a new order service.
@@ -87,6 +89,10 @@ public class OrderService {
     order.getLineItems().forEach(lineItem -> {
       lineItem.setOrderId(order.getOrderId());
       lineItemMapper.insertLineItem(lineItem);
+      for (int i = 1; i <= lineItem.getQuantity(); i++) {
+        String name = PetNamingService.validName(order.getPetNames().get(lineItem.getLineNumber() + ":" + i));
+        if (!name.isEmpty()) petNameMapper.insert(order.getOrderId(), lineItem.getLineNumber(), i, name);
+      }
     });
   }
 
@@ -109,6 +115,8 @@ public class OrderService {
       lineItem.setItem(item);
     });
 
+    petNameMapper.list(orderId).forEach(row -> order.getPetNames().put(
+        row.get("LINENUM") + ":" + row.get("PET_INDEX"), (String) row.get("PET_NAME")));
     return order;
   }
 

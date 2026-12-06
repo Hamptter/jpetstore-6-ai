@@ -137,6 +137,14 @@
                                 ${lineItem.item.attribute4}
                                 ${lineItem.item.attribute5}
                                 ${lineItem.item.product.name}
+                                <c:if test="${lineItem.quantity gt 0}">
+                                    <c:forEach var="petIndex" begin="1" end="${lineItem.quantity}">
+                                        <c:set var="petKey" value="${lineItem.lineNumber}:${petIndex}"/>
+                                        <c:if test="${not empty order.petNames[petKey]}">
+                                            <br/>Pet #${petIndex}: <strong><c:out value="${order.petNames[petKey]}"/></strong>
+                                        </c:if>
+                                    </c:forEach>
+                                </c:if>
                                 </c:if>
                                 <c:if test="${lineItem.item == null}">
                                     <i>{description unavailable}</i>
@@ -157,6 +165,12 @@
 
     </table>
 
+    <c:if test="${not empty petWelcomeMessage}">
+        <section style="margin:24px auto;text-align:center;padding:20px;border:1px solid #bbb;border-radius:8px;max-width:620px">
+            <h2><c:out value="${petWelcomeMessage}"/></h2>
+            <p>A lifetime of happy memories awaits.</p>
+        </section>
+    </c:if>
 </div>
 
 <%@ include file="../common/IncludeBottom.jsp"%>

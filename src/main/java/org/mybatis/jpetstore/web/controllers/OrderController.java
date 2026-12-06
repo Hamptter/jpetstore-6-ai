@@ -145,7 +145,18 @@ public class OrderController {
     // submits confirmed=true with no other fields, so @ModelAttribute Order is empty
     if (confirmed) {
       if (sessionOrder != null) {
+        // Accept names only for actual individual pets in the server-side order.
+        sessionOrder.getPetNames().clear();
+        for (var line : sessionOrder.getLineItems()) {
+          for (int i = 1; i <= line.getQuantity(); i++) {
+            String key = line.getLineNumber() + ":" + i;
+            String name = org.mybatis.jpetstore.service.PetNamingService.validName(order.getPetNames().get(key));
+            if (!name.isEmpty()) sessionOrder.getPetNames().put(key, name);
+          }
+        }
         orderService.insertOrder(sessionOrder);
+        model.addAttribute("petWelcomeMessage", sessionOrder.getPetWelcomeMessage());
+        session.removeAttribute("order");
         session.setAttribute("cart", new Cart());
         model.addAttribute("message", "Thank you, your order has been submitted.");
         model.addAttribute("order", sessionOrder);

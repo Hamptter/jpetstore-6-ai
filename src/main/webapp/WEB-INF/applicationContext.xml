@@ -35,6 +35,7 @@
         <jdbc:script location="classpath:database/jpetstore-traits-dataload.sql"/>
         <jdbc:script location="classpath:database/jpetstore-knowledge-schema.sql"/>
         <jdbc:script location="classpath:database/jpetstore-knowledge-dataload.sql"/>
+        <jdbc:script location="classpath:database/jpetstore-pet-naming-schema.sql"/>
     </jdbc:embedded-database>
 
     <!-- transaction manager, use DataSourceTransactionManager" for JDBC local tx -->
