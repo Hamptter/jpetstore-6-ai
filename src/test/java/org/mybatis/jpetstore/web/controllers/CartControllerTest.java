@@ -222,6 +222,7 @@ class CartControllerTest {
 
     assertThat(view).isEqualTo("cart/Cart");
     assertThat(cart.getCartItemList()).isEmpty();
+    assertThat(cart.containsItemId("EST-1")).isFalse();
   }
 
   /**
@@ -278,5 +279,56 @@ class CartControllerTest {
     assertThat(model.asMap().get("cart")).isInstanceOf(Cart.class);
     org.mockito.Mockito.verify(session).setAttribute(org.mockito.ArgumentMatchers.eq("cart"),
         org.mockito.ArgumentMatchers.any(Cart.class));
+  }
+  @Test
+  void checkoutAppliesEditedQuantityBeforeOrderCreation() {
+    var session = new org.springframework.mock.web.MockHttpSession();
+    var request = new org.springframework.mock.web.MockHttpServletRequest();
+    Cart cart = new Cart();
+    Item item = new Item();
+    item.setItemId("EST-1");
+    item.setListPrice(new java.math.BigDecimal("10.00"));
+    cart.addItem(item, true);
+    cart.addItem(item, true);
+    session.setAttribute("cart", cart);
+    var account = new org.mybatis.jpetstore.domain.Account();
+    account.setUsername("j2ee");
+    session.setAttribute("accountBean", new AccountController.AccountSession(account, java.util.List.of(), true));
+    var oldOrder = new org.mybatis.jpetstore.domain.Order();
+    oldOrder.initOrder(account, cart);
+    session.setAttribute("order", oldOrder);
+    request.addParameter("EST-1", "1");
+
+    assertThat(cartController.updateAndCheckout(request, session, new ExtendedModelMap()))
+        .isEqualTo("redirect:/order/new");
+    assertThat(session.getAttribute("order")).isNull();
+    assertThat(cart.getCartItemList().get(0).getQuantity()).isEqualTo(1);
+    assertThat(cart.getSubTotal()).isEqualByComparingTo("10.00");
+
+    var model = new ExtendedModelMap();
+    assertThat(new OrderController().newOrderForm(session, model)).isEqualTo("order/NewOrderForm");
+    var order = (org.mybatis.jpetstore.domain.Order) model.get("order");
+    assertThat(order.getLineItems().get(0).getQuantity()).isEqualTo(1);
+    assertThat(order.getTotalPrice()).isEqualByComparingTo("10.00");
+    assertThat(order.getPetWelcomeMessage()).isEqualTo("Your new companion is on the way to you!");
+  }
+
+  @Test
+  void checkoutDoesNotProceedWithEmptyCart() {
+    var session = new org.springframework.mock.web.MockHttpSession();
+    var request = new org.springframework.mock.web.MockHttpServletRequest();
+    Cart cart = new Cart();
+    Item item = new Item();
+    item.setItemId("EST-1");
+    item.setListPrice(new java.math.BigDecimal("10.00"));
+    cart.addItem(item, true);
+    session.setAttribute("cart", cart);
+    request.addParameter("EST-1", "0");
+
+    assertThat(cartController.updateAndCheckout(request, session, new ExtendedModelMap())).isEqualTo("cart/Cart");
+    assertThat(cart.getNumberOfItems()).isZero();
+    assertThat(cart.containsItemId("EST-1")).isFalse();
+    cart.addItem(item, true);
+    assertThat(cart.getCartItemList().get(0).getQuantity()).isEqualTo(1);
   }
 }

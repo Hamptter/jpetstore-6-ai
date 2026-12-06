@@ -15,7 +15,7 @@
  */
 package org.mybatis.jpetstore.web.controllers;
 
-import java.util.Iterator;
+import java.util.ArrayList;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpSession;
@@ -106,6 +106,7 @@ public class CartController {
       Item item = catalogService.getItem(workingItemId);
       cart.addItem(item, isInStock);
     }
+    session.removeAttribute("order");
     model.addAttribute("cart", cart);
     return "cart/Cart";
   }
@@ -135,6 +136,7 @@ public class CartController {
       model.addAttribute("message", "Attempted to remove null CartItem from Cart.");
       return ERROR_VIEW;
     }
+    session.removeAttribute("order");
     model.addAttribute("cart", cart);
     return "cart/Cart";
   }
@@ -154,22 +156,55 @@ public class CartController {
   @PostMapping("/update")
   public String updateCartQuantities(HttpServletRequest request, HttpSession session, Model model) {
     Cart cart = getCart(session);
-    Iterator<CartItem> cartItems = cart.getAllCartItems();
-    while (cartItems.hasNext()) {
-      CartItem cartItem = cartItems.next();
+    applyQuantities(request, session, cart);
+    model.addAttribute("cart", cart);
+    return "cart/Cart";
+  }
+
+  // Update the server cart before creating the order snapshot.
+  @PostMapping("/checkout")
+  public String updateAndCheckout(HttpServletRequest request, HttpSession session, Model model) {
+    Cart cart = getCart(session);
+    // Validate all visible quantities before starting checkout.
+    for (CartItem cartItem : cart.getCartItemList()) {
+      try {
+        Integer.parseInt(request.getParameter(cartItem.getItem().getItemId()));
+      } catch (NumberFormatException e) {
+        model.addAttribute("message", "Enter a valid whole number for each quantity before checking out.");
+        model.addAttribute("cart", cart);
+        return "cart/Cart";
+      }
+    }
+    applyQuantities(request, session, cart);
+    if (cart.getNumberOfItems() == 0) {
+      model.addAttribute("message", "Your cart is empty.");
+      model.addAttribute("cart", cart);
+      return "cart/Cart";
+    }
+    return "redirect:/order/new";
+  }
+
+  private void applyQuantities(HttpServletRequest request, HttpSession session, Cart cart) {
+    boolean changed = false;
+    // Iterate a snapshot so removing an item updates both the cart list and its ID map.
+    for (CartItem cartItem : new ArrayList<>(cart.getCartItemList())) {
       String itemId = cartItem.getItem().getItemId();
       try {
         int quantity = Integer.parseInt(request.getParameter(itemId));
-        cart.setQuantityByItemId(itemId, quantity);
         if (quantity < 1) {
-          cartItems.remove();
+          cart.removeItemById(itemId);
+          changed = true;
+        } else if (quantity != cartItem.getQuantity()) {
+          cart.setQuantityByItemId(itemId, quantity);
+          changed = true;
         }
       } catch (NumberFormatException e) {
-        // ignore invalid numeric input on purpose
+        // Preserve the existing Update Cart behavior for invalid numeric input.
       }
     }
-    model.addAttribute("cart", cart);
-    return "cart/Cart";
+    if (changed) {
+      session.removeAttribute("order");
+    }
   }
 
   /**

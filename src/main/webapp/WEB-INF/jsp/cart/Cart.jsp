@@ -64,10 +64,10 @@
                 </tr>
             </table>
 
+            <c:if test="${cart.numberOfItems > 0}">
+                <button type="submit" class="Button" formaction="${pageContext.request.contextPath}/cart/checkout">Proceed to Checkout</button>
+            </c:if>
         </form>
-        <c:if test="${cart.numberOfItems > 0}">
-            <a class="Button" href="${pageContext.request.contextPath}/order/new">Proceed to Checkout</a>
-        </c:if>
     </div>
 
     <div id="MyList">

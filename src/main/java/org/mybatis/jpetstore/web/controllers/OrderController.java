@@ -167,6 +167,10 @@ public class OrderController {
       }
     }
 
+    if (sessionOrder == null) {
+      // A cart edit invalidates the previous checkout; start a fresh order.
+      return "redirect:/cart";
+    }
     if (sessionOrder != null) {
       // Only overwrite fields that were actually submitted (non-null).
       // ShippingForm only posts ship fields; NewOrderForm only posts billing/payment fields.
