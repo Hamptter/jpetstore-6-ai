@@ -39,6 +39,7 @@ import org.mybatis.jpetstore.domain.Sequence;
 import org.mybatis.jpetstore.mapper.ItemMapper;
 import org.mybatis.jpetstore.mapper.LineItemMapper;
 import org.mybatis.jpetstore.mapper.OrderMapper;
+import org.mybatis.jpetstore.mapper.PetNameMapper;
 import org.mybatis.jpetstore.mapper.SequenceMapper;
 
 /**
@@ -62,7 +63,7 @@ class OrderServiceTest {
 
   /** The order service. */
   @Mock
-  private org.mybatis.jpetstore.mapper.PetNameMapper petNameMapper;
+  private PetNameMapper petNameMapper;
 
   @InjectMocks
   private OrderService orderService;
@@ -200,6 +201,39 @@ class OrderServiceTest {
     verify(orderMapper).insertOrderStatus(order);
     verify(lineItemMapper).insertLineItem(argThat(v -> v == item && v.getOrderId() == 100));
     verify(itemMapper).updateInventoryQuantity(expectedItemParam);
+  }
+
+  @Test
+  void shouldLoadIndividualPetNames() {
+    Order order = new Order();
+    when(orderMapper.getOrder(100)).thenReturn(order);
+    when(lineItemMapper.getLineItemsByOrderId(100)).thenReturn(List.of());
+    when(petNameMapper.list(100)).thenReturn(List.of(
+        Map.of("LINENUM", 1, "PET_INDEX", 1, "PET_NAME", "Sunny"),
+        Map.of("LINENUM", 1, "PET_INDEX", 2, "PET_NAME", "Mochi")));
+
+    assertThat(orderService.getOrder(100).getPetNames())
+        .containsEntry("1:1", "Sunny").containsEntry("1:2", "Mochi");
+  }
+
+  @Test
+  void shouldPersistNamesForEachPurchasedPet() {
+    Order order = new Order();
+    LineItem line = new LineItem();
+    line.setLineNumber(1);
+    line.setItemId("DOG-02-01");
+    line.setQuantity(2);
+    order.addLineItem(line);
+    order.getPetNames().put("1:1", "Sunny");
+    order.getPetNames().put("1:2", "Mochi");
+    order.getPetNames().put("1:3", "NotPurchased");
+    when(sequenceMapper.getSequence(any())).thenReturn(new Sequence("ordernum", 100));
+
+    orderService.insertOrder(order);
+
+    verify(petNameMapper).insert(100, 1, 1, "Sunny");
+    verify(petNameMapper).insert(100, 1, 2, "Mochi");
+    org.mockito.Mockito.verifyNoMoreInteractions(petNameMapper);
   }
 
 }

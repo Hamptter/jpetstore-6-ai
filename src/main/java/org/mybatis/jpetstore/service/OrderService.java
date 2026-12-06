@@ -25,6 +25,7 @@ import org.mybatis.jpetstore.domain.Sequence;
 import org.mybatis.jpetstore.mapper.ItemMapper;
 import org.mybatis.jpetstore.mapper.LineItemMapper;
 import org.mybatis.jpetstore.mapper.OrderMapper;
+import org.mybatis.jpetstore.mapper.PetNameMapper;
 import org.mybatis.jpetstore.mapper.SequenceMapper;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -43,8 +44,7 @@ public class OrderService {
   private final SequenceMapper sequenceMapper;
   /** The line item mapper. */
   private final LineItemMapper lineItemMapper;
-  @org.springframework.beans.factory.annotation.Autowired
-  private org.mybatis.jpetstore.mapper.PetNameMapper petNameMapper;
+  private final PetNameMapper petNameMapper;
 
   /**
    * Instantiates a new order service.
@@ -57,13 +57,16 @@ public class OrderService {
    *          the sequence mapper
    * @param lineItemMapper
    *          the line item mapper
+   * @param petNameMapper
+   *          the pet name mapper
    */
   public OrderService(ItemMapper itemMapper, OrderMapper orderMapper, SequenceMapper sequenceMapper,
-      LineItemMapper lineItemMapper) {
+      LineItemMapper lineItemMapper, PetNameMapper petNameMapper) {
     this.itemMapper = itemMapper;
     this.orderMapper = orderMapper;
     this.sequenceMapper = sequenceMapper;
     this.lineItemMapper = lineItemMapper;
+    this.petNameMapper = petNameMapper;
   }
 
   /**
