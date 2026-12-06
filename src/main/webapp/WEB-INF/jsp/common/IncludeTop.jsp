@@ -26,6 +26,7 @@
 
 <head>
     <link rel="StyleSheet" href="${pageContext.request.contextPath}/css/jpetstore.css" type="text/css" media="screen" />
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/pet-naming.css" type="text/css" media="screen" />
     <meta name="generator" content="HTML Tidy for Linux/x86 (vers 1st November 2002), see www.w3.org" />
     <title>JPetStore Demo</title>
     <meta content="text/html; charset=UTF-8" http-equiv="Content-Type" />

@@ -30,23 +30,49 @@
         count++;
       }
     });
-    summary.textContent = count + " / " + states.size + " pets named";
+    summary.textContent = count + " of " + states.size + (states.size === 1 ? " pet named" : " pets named");
+    byId("progress").max = states.size;
+    byId("progress").value = count;
+    name.classList.toggle("has-name", !!state().name.trim() && valid(state().name));
+    byId("clear").disabled = !state().name;
+  }
+  function updateSelected() {
+    const chosen = state().name.trim().normalize("NFKC");
+    results.querySelectorAll(".pet-naming-candidate").forEach(button => {
+      button.setAttribute("aria-pressed", String(button.dataset.name === chosen));
+    });
   }
   function showResults() {
     results.replaceChildren();
+    if (state().results.length) {
+      const heading = document.createElement("h3");
+      heading.textContent = "A few names to fall in love with";
+      results.append(heading);
+    }
     state().results.forEach(candidate => {
-      const row = document.createElement("p");
       const button = document.createElement("button");
       button.type = "button";
-      button.textContent = candidate.name;
+      button.className = "pet-naming-candidate";
+      button.dataset.name = candidate.name;
+      const title = document.createElement("strong");
+      title.textContent = candidate.name;
+      const reason = document.createElement("span");
+      reason.className = "pet-naming-reason";
+      reason.textContent = candidate.reason;
+      const check = document.createElement("span");
+      check.className = "pet-naming-check";
+      check.setAttribute("aria-hidden", "true");
+      check.textContent = "\u2713";
+      button.append(title, reason, check);
       button.addEventListener("click", () => {
         state().name = candidate.name;
         name.value = candidate.name;
+        updateSelected();
         updateValues();
       });
-      row.append(button, document.createTextNode(" — " + candidate.reason));
-      results.append(row);
+      results.append(button);
     });
+    updateSelected();
   }
   function render() {
     const s = state();
@@ -56,11 +82,15 @@
     styles.hidden = !!s.preference.trim();
     const option = pet.selectedOptions[0];
     photo.hidden = !option.dataset.image;
+    byId("placeholder").hidden = !!option.dataset.image;
     if (option.dataset.image) photo.src = option.dataset.image;
     else photo.removeAttribute("src");
-    description.textContent = option.dataset.description || "";
+    byId("breed").textContent = option.dataset.breed || "Your new companion";
+    description.textContent = (option.dataset.description || "").trim();
+    description.hidden = !description.textContent;
     generate.disabled = s.pending;
-    generate.textContent = s.history.length ? "Generate New Names" : "Generate Names";
+    generate.setAttribute("aria-busy", String(s.pending));
+    generate.textContent = s.pending ? "Finding the perfect names..." : (s.history.length ? "Generate New Names" : "Generate Names");
     status.textContent = s.pending ? "Generating names..." : s.error;
     showResults();
     updateValues();
@@ -76,7 +106,19 @@
   name.addEventListener("input", () => {
     state().name = name.value;
     status.textContent = valid(name.value) ? "" : "Use letters, numbers, spaces, apostrophes or hyphens (60 characters maximum).";
+    updateSelected();
     updateValues();
+  });
+  byId("clear").addEventListener("click", () => {
+    state().name = "";
+    name.value = "";
+    updateSelected();
+    updateValues();
+    name.focus();
+  });
+  photo.addEventListener("error", () => {
+    photo.hidden = true;
+    byId("placeholder").hidden = false;
   });
   generate.addEventListener("click", async () => {
     const key = pet.value, s = state();

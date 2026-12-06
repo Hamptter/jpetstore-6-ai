@@ -1,0 +1,117 @@
+/**
+ *    Copyright 2010-2026 the original author or authors.
+ *
+ *    Licensed under the Apache License, Version 2.0 (the "License");
+ *    you may not use this file except in compliance with the License.
+ *    You may obtain a copy of the License at
+ *
+ *       https://www.apache.org/licenses/LICENSE-2.0
+ *
+ *    Unless required by applicable law or agreed to in writing, software
+ *    distributed under the License is distributed on an "AS IS" BASIS,
+ *    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ *    See the License for the specific language governing permissions and
+ *    limitations under the License.
+ */
+/* Styles are scoped to the optional checkout naming feature. */
+.pet-naming-card, .pet-naming-welcome {
+  --pet-green: #005e21;
+  --pet-ink: #263d2d;
+  --pet-muted: #526457;
+  --pet-border: #d7e3d6;
+  --pet-cream: #fffdf6;
+  box-sizing: border-box;
+  width: min(100%, 620px);
+  margin: 24px auto;
+  padding: 24px;
+  background: var(--pet-cream);
+  border: 1px solid var(--pet-border);
+  border-radius: 16px;
+  box-shadow: 0 3px 12px rgba(0, 60, 25, .08);
+  color: var(--pet-ink);
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.pet-naming-card *, .pet-naming-welcome * { box-sizing: border-box; }
+.pet-naming-card [hidden], .pet-naming-welcome [hidden] { display: none !important; }
+.pet-naming-card p, .pet-naming-welcome p { padding: 0; margin: 0; }
+.pet-naming-header { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 20px; }
+.pet-naming-mark {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: #e7f2e4; border: 1px solid #d5e5d1; border-radius: 50%;
+  color: #267343; width: 52px; height: 52px; flex: 0 0 52px;
+}
+.pet-naming-paw { fill: currentColor; }
+.pet-naming-eyebrow { color: #44704c; font-size: 11px; font-weight: bold; letter-spacing: .07em; text-transform: uppercase; }
+.pet-naming-card h2, .pet-naming-welcome h2 {
+  margin: 3px 0 6px; font-size: 21px; line-height: 1.3; color: var(--pet-green);
+}
+.pet-naming-header p, .pet-naming-hint { color: var(--pet-muted); font-size: 13px; }
+.pet-naming-optional { display: inline-block; vertical-align: middle; font-size: 11px; font-weight: normal;
+  color: #536348; border: 1px solid #d9e3cb; background: #edf2e4; border-radius: 999px; padding: 2px 8px; }
+.pet-naming-label { display: block; font-weight: bold; margin: 14px 0 6px; }
+.pet-naming-card select, .pet-naming-card textarea, .pet-naming-card input[type="text"] {
+  width: 100%; color: var(--pet-ink); background: #fff; border: 1px solid #bdcdbd;
+  border-radius: 8px; padding: 10px 12px; font: inherit; min-height: 40px;
+}
+.pet-naming-card textarea { resize: vertical; min-height: 78px; }
+.pet-naming-card :is(button, input, select, textarea):focus-visible {
+  outline: 2px solid #438d54; outline-offset: 3px;
+}
+.pet-naming-profile { display: flex; align-items: center; gap: 16px; margin: 12px 0 18px;
+  padding: 12px; background: #eef5eb; border: 1px solid #dfebdc; border-radius: 11px; }
+.pet-naming-profile img { display: block; width: 94px; height: 94px; object-fit: cover; border-radius: 9px; background: #e1eadc; }
+.pet-naming-profile-info { min-width: 0; overflow-wrap: anywhere; }
+.pet-naming-profile-info strong { font-size: 16px; color: var(--pet-green); }
+.pet-naming-profile-info p { margin-top: 4px; color: var(--pet-muted); }
+.pet-naming-card fieldset { border: 0; margin: 12px 0 16px; padding: 0; display: flex; flex-wrap: wrap; gap: 7px; }
+.pet-naming-card legend { margin-bottom: 8px; font-size: 12px; color: var(--pet-muted); }
+.pet-naming-chip { position: relative; display: inline-flex; cursor: pointer; }
+.pet-naming-chip input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.pet-naming-chip span { padding: 5px 11px; border: 1px solid #c9d8c8; background: #fff;
+  border-radius: 999px; font-size: 12px; }
+.pet-naming-chip input:checked + span { background: #dcefdc; border-color: #4a8f57; color: #005e21; font-weight: bold; }
+.pet-naming-chip input:focus-visible + span { outline: 2px solid #438d54; outline-offset: 3px; }
+.pet-naming-primary, .pet-naming-secondary {
+  border-radius: 8px; padding: 10px 15px; font: inherit; font-weight: bold; cursor: pointer;
+}
+.pet-naming-primary { margin-top: 12px; width: 100%; border: 1px solid #005e21; background: #005e21; color: #fff; }
+.pet-naming-primary:hover:not(:disabled) { background: #187b36; }
+.pet-naming-secondary { border: 1px solid #bdcdbd; background: #fff; color: var(--pet-green); }
+.pet-naming-secondary:hover:not(:disabled) { background: #edf5e9; }
+.pet-naming-card button:disabled { opacity: .6; cursor: default; }
+#naming-status { margin-top: 10px; font-size: 13px; color: #526457; }
+#naming-status:empty { display: none; }
+#naming-results { display: grid; gap: 8px; margin-top: 16px; }
+#naming-results:empty { display: none; }
+#naming-results h3 { margin: 0 0 3px; font-size: 15px; line-height: 1.4; color: var(--pet-green); }
+.pet-naming-candidate { position: relative; display: grid; gap: 4px; width: 100%; text-align: left;
+  border: 1px solid #dce5d8; background: #fff; border-radius: 10px; padding: 11px 42px 11px 14px;
+  color: var(--pet-ink); font: inherit; cursor: pointer; overflow-wrap: anywhere; }
+.pet-naming-candidate strong { color: var(--pet-green); font-size: 16px; }
+.pet-naming-reason { font-size: 12px; color: var(--pet-muted); }
+.pet-naming-check { position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+  display: grid; place-items: center; width: 23px; height: 23px; border: 1px solid #dce5d8;
+  border-radius: 50%; color: transparent; background: #fff; }
+.pet-naming-candidate:hover { border-color: #8eb991; background: #f8fcf6; }
+.pet-naming-candidate[aria-pressed="true"] { border-color: #448b52; background: #e9f4e6; box-shadow: inset 0 0 0 1px #448b52; }
+.pet-naming-candidate[aria-pressed="true"] .pet-naming-check { color: #fff; background: #267343; border-color: #267343; }
+.pet-naming-chosen { border-top: 1px solid var(--pet-border); margin-top: 18px; padding-top: 3px; }
+.pet-naming-name-row { display: flex; gap: 8px; }
+.pet-naming-name-row input { min-width: 0; flex: 1; }
+.pet-naming-name-row input.has-name { border-color: #4a8f57; background: #f2f8ee; }
+.pet-naming-chosen .pet-naming-hint { margin-top: 7px; }
+.pet-naming-progress-row { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+#naming-summary { font-size: 12px; font-weight: bold; color: var(--pet-green); }
+#naming-progress { flex: 1; min-width: 30px; height: 8px; accent-color: #267343; border-radius: 8px; }
+#Catalog #pet-naming-confirm { min-height: 40px; padding: 10px 24px; border-radius: 8px; font-size: 14px; font-weight: bold; }
+.pet-naming-welcome { text-align: center; }
+.pet-naming-welcome .pet-naming-mark { margin-bottom: 8px; }
+.pet-naming-welcome p { color: var(--pet-muted); }
+@media (max-width: 480px) {
+  .pet-naming-card, .pet-naming-welcome { padding: 14px; }
+  .pet-naming-header { gap: 9px; }
+  .pet-naming-card h2, .pet-naming-welcome h2 { font-size: 18px; }
+  .pet-naming-profile img { width: 72px; height: 72px; }
+}

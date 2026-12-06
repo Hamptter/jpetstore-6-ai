@@ -15,6 +15,7 @@
        limitations under the License.
 
 --%>
+<%@ page pageEncoding="UTF-8" %>
 <%@ include file="../common/IncludeTop.jsp"%>
 
 <div id="BackLink"><a href="${pageContext.request.contextPath}/catalog">Return to Main Menu</a></div>
@@ -166,7 +167,8 @@
     </table>
 
     <c:if test="${not empty petWelcomeMessage}">
-        <section style="margin:24px auto;text-align:center;padding:20px;border:1px solid #bbb;border-radius:8px;max-width:620px">
+        <section class="pet-naming-welcome">
+            <span class="pet-naming-mark"><svg class="pet-naming-paw" viewBox="0 0 40 40" width="32" height="32" aria-hidden="true" focusable="false"><ellipse cx="9" cy="14" rx="4" ry="5" transform="rotate(-25 9 14)"/><ellipse cx="16" cy="8" rx="4" ry="5"/><ellipse cx="25" cy="8" rx="4" ry="5"/><ellipse cx="32" cy="14" rx="4" ry="5" transform="rotate(25 32 14)"/><path d="M20 17 C14 17 7 25 8 30 C9 37 15 34 20 32 C25 34 31 37 32 30 C33 25 26 17 20 17 Z"/></svg></span>
             <h2><c:out value="${petWelcomeMessage}"/></h2>
             <p>A lifetime of happy memories awaits.</p>
         </section>
