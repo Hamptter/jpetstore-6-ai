@@ -30,8 +30,10 @@ final class SearchIntentPolicy {
   private static final String ANIMAL = "dogs?|cats?|birds?|fish|reptiles?";
   private static final String SIZE = "small|medium|large";
   private static final List<String> SIZE_ORDER = List.of("SMALL", "MEDIUM", "LARGE");
+  private static final String LOW_ACTIVITY = "calm|relaxed|laid-back";
   private static final Pattern SUBJECTIVE_PREFIX = Pattern.compile(
-      "^(?:a |an )?(?:(?:cute|adorable|pretty|beautiful|handsome|friendly|affectionate|gentle|playful|sociable|calm|relaxed|laid-back) )+");
+      "^(?:a |an )?(?:(?:cute|adorable|pretty|beautiful|handsome|friendly|affectionate|gentle|playful|sociable|"
+          + LOW_ACTIVITY + ") )+");
   private static final Pattern MAIN = Pattern.compile("^(?:a |an )?(?:(" + SIZE + ")(?: (?:to|through) (" + SIZE
       + "))?(?:[ -]sized)? )?(" + ANIMAL + "|pets?)(?: with ((?:" + COLOR + ")(?: or (?:" + COLOR
       + "))*) (fur|coats?|feathers|color|colour))?(?: with (curly fur|curly coat|curly hair))?$");
@@ -48,8 +50,8 @@ final class SearchIntentPolicy {
   private static final Pattern COLOR_EXCLUSION = Pattern
       .compile("(?:,? (?:and|but))? (?:not |without |excluding )((?:" + COLOR + ")(?:[- ]colou?red)?" + "(?: or (?:"
           + COLOR + ")(?:[- ]colou?red)?)*)" + "(?: (?:fur|coats?|feathers))?$");
-  private static final Pattern PREFER = Pattern
-      .compile("(?:,?\\s+and|,)?\\s+(?:i )?prefer (" + COLOR + "|curly)(?: one| ones| fur| coat)?$");
+  private static final Pattern PREFER = Pattern.compile("(?:,?\\s+and|,)?\\s+(?:i )?prefer (?:a |an )?(" + COLOR
+      + "|curly|" + LOW_ACTIVITY + ")(?: one| ones| fur| coat)?$");
   private static final Map<String, String> CATEGORY = Map.ofEntries(Map.entry("dog", "DOGS"), Map.entry("dogs", "DOGS"),
       Map.entry("cat", "CATS"), Map.entry("cats", "CATS"), Map.entry("bird", "BIRDS"), Map.entry("birds", "BIRDS"),
       Map.entry("fish", "FISH"), Map.entry("reptile", "REPTILES"), Map.entry("reptiles", "REPTILES"));
@@ -86,6 +88,8 @@ final class SearchIntentPolicy {
     if (prefer.find()) {
       if (prefer.group(1).equals("curly"))
         g.preferredConditions = List.of("curly fur");
+      else if (prefer.group(1).matches(LOW_ACTIVITY))
+        g.preferences = List.of(attr("ACTIVITY_LEVEL", "LOW"));
       else
         g.preferences = List.of(attr("COLOR", color(prefer.group(1))));
       text = text.substring(0, prefer.start()).trim();
@@ -155,19 +159,16 @@ final class SearchIntentPolicy {
       appendRequirement(g, "curly fur");
     if (hasSubjectivePrefix) {
       var cues = new ArrayList<>(g.preferredConditions);
-      boolean preferLowActivity = false;
+      boolean requiresLowActivity = false;
       for (String word : subjective.group().trim().split(" ")) {
-        preferLowActivity |= "calm".equals(word) || "relaxed".equals(word) || "laid-back".equals(word);
+        requiresLowActivity |= word.matches(LOW_ACTIVITY);
         String cue = "cute".equals(word) || "adorable".equals(word) ? "round face" : word;
         if (RagSearchService.hasRecordedPreference(cue) && !cues.contains(cue))
           cues.add(cue);
       }
       g.preferredConditions = cues;
-      if (preferLowActivity) {
-        var preferences = new ArrayList<>(g.preferences);
-        preferences.add(attr("ACTIVITY_LEVEL", "LOW"));
-        g.preferences = preferences;
-      }
+      if (requiresLowActivity)
+        g.include.add(attr("ACTIVITY_LEVEL", "LOW"));
     }
     return plan;
   }

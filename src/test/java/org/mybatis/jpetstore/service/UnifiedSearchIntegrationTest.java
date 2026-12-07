@@ -143,18 +143,31 @@ class UnifiedSearchIntegrationTest {
   }
 
   @Test
-  void genericPetRequestsKeepColorRequiredAndRankTemperamentFromCatalog() {
+  void genericPetRequestsKeepColorAndActivityRequired() {
     var brown = service.search("recommend me a calm pet with brown fur");
     assertThat(brown.getError()).isNull();
     assertThat(brown.getItems()).isNotEmpty()
         .allMatch(item -> List.of("DOGS", "CATS", "SMALLPETS").contains(item.getProduct().getCategoryId()))
-        .allMatch(item -> colors(item).contains("BROWN"));
-    assertThat(brown.getItems().get(0).getProduct().getActivityLevel()).isEqualTo("LOW");
+        .allMatch(item -> colors(item).contains("BROWN"))
+        .allMatch(item -> "LOW".equals(item.getProduct().getActivityLevel()));
 
     var birds = service.search("suggest a relaxed pet with green or yellow feathers");
     assertThat(birds.getError()).isNull();
-    assertThat(birds.getItems()).isNotEmpty().allMatch(item -> "BIRDS".equals(item.getProduct().getCategoryId()))
+    assertThat(birds.getItems()).allMatch(item -> "BIRDS".equals(item.getProduct().getCategoryId()))
+        .allMatch(item -> "LOW".equals(item.getProduct().getActivityLevel()))
         .allMatch(item -> colors(item).stream().anyMatch(List.of("GREEN", "YELLOW")::contains));
+    verifyNoInteractions(ai);
+  }
+
+  @Test
+  void calmDogFiltersActivityUnlessTheQueryExplicitlySaysPrefer() {
+    var required = service.search("recommend me a calm dog");
+    assertThat(required.getError()).isNull();
+    assertThat(required.getItems()).isNotEmpty().allMatch(item -> "LOW".equals(item.getProduct().getActivityLevel()));
+    var preferred = service.search("show me dogs, I prefer a calm one");
+    assertThat(preferred.getError()).isNull();
+    assertThat(preferred.getItems()).hasSameSizeAs(service.search("dogs").getItems());
+    assertThat(preferred.getItems().get(0).getProduct().getActivityLevel()).isEqualTo("LOW");
     verifyNoInteractions(ai);
   }
 
