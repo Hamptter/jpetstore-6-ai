@@ -300,12 +300,85 @@ class UnifiedSearchIntegrationTest {
 
   @Test
   void v2WhiteSortPrefersSingleRecordedWhiteAndKeepsNine() {
-    var result = service.search("small to medium sized cat with white or grey fur, sort white cats first");
+    String query = "small to medium sized cat with white or grey fur, sort white cats first";
+    var result = service.search(query);
     assertThat(result.getError()).isNull();
     assertThat(result.getItems()).hasSize(9);
     assertThat(result.getItems().get(0).getItemId()).isEqualTo("CAT-04-01");
     assertThat(result.getItems().subList(0, 3)).allMatch(i -> colors(i).contains("WHITE"));
     assertThat(result.getRelatedItems()).isEmpty();
+    var ids = result.getItems().stream().map(Item::getItemId).toList();
+    for (int repeat = 0; repeat < 9; repeat++) {
+      assertThat(service.search(query).getItems()).extracting(Item::getItemId).containsExactlyElementsOf(ids);
+    }
+    assertThat(service.search("adorable small through medium-sized cats with white or gray coats, sort white first")
+        .getItems()).extracting(Item::getItemId).containsExactlyElementsOf(ids);
+    verifyNoInteractions(ai);
+  }
+
+  @Test
+  void subjectiveAdjectivesKeepStableCategoryResultsWithoutInventingTraits() {
+    var expected = service.search("dogs").getItems().stream().map(Item::getItemId).toList();
+    assertThat(expected).isNotEmpty();
+    for (int repeat = 0; repeat < 10; repeat++) {
+      var result = service.search("cute dog");
+      assertThat(result.getError()).isNull();
+      assertThat(result.getItems()).extracting(Item::getItemId).containsExactlyElementsOf(expected);
+    }
+    assertThat(service.search("an adorable dog").getItems()).extracting(Item::getItemId)
+        .containsExactlyElementsOf(expected);
+    verifyNoInteractions(ai);
+  }
+
+  @Test
+  void subjectiveCatPreferenceUsesRecordedEvidenceAndKeepsCats() {
+    var baseline = service.search("cats").getItems().stream().map(Item::getItemId).toList();
+    for (int repeat = 0; repeat < 10; repeat++) {
+      var result = service.search("cute cat");
+      assertThat(result.getError()).isNull();
+      assertThat(result.getItems()).extracting(Item::getItemId).containsExactlyInAnyOrderElementsOf(baseline);
+      assertThat(result.getItems().get(0).getProduct().getName()).isEqualTo("British Shorthair");
+    }
+    verifyNoInteractions(ai);
+  }
+
+  @Test
+  void snakeAliasReturnsOnlyCatalogSnakesWithoutAi() {
+    var result = service.search("snake");
+    assertThat(result.getError()).isNull();
+    assertThat(result.getItems().stream().map(i -> i.getProduct().getName()).distinct().toList())
+        .containsExactlyInAnyOrder("Corn Snake", "Ball Python");
+    verifyNoInteractions(ai);
+  }
+
+  @Test
+  void catalogCareAndColorExclusionsCombineWithoutModelCalls() {
+    var harder = service.search("Show me dogs that are hard to look after and without cream fur.");
+    assertThat(harder.getError()).isNull();
+    assertThat(harder.getItems()).isNotEmpty().allMatch(i -> "DOGS".equals(i.getProduct().getCategoryId()))
+        .allMatch(i -> !colors(i).contains("CREAM"));
+    verifyNoInteractions(ai);
+  }
+
+  @Test
+  void missingCareLevelUsesEvidenceWithoutAnotherModelCallToParseTheQuery() {
+    when(ai.evaluateKnowledge(anyString())).thenReturn("{\"matches\":[]}");
+    var result = service.search("Find me a cat that is easy to care for, but not cream-colored.");
+    assertThat(result.getError()).isNull();
+    assertThat(result.getItems()).isEmpty();
+    verify(ai, never()).extractSearchPlan(anyString());
+    verify(ai, org.mockito.Mockito.atLeastOnce()).evaluateKnowledge(anyString());
+  }
+
+  @Test
+  void otherPreferencesAndSpeciesUseTheSameLocalPolicies() {
+    var baseline = service.search("cats").getItems().stream().map(Item::getItemId).toList();
+    var playful = service.search("playful cat");
+    assertThat(playful.getError()).isNull();
+    assertThat(playful.getItems()).extracting(Item::getItemId).containsExactlyInAnyOrderElementsOf(baseline);
+    assertThat(playful.getItems().get(0).getSearchPreferenceSummary()).contains("playful: supported");
+    assertThat(service.search("lizard").getItems().stream().map(i -> i.getProduct().getName()).distinct().toList())
+        .containsExactlyInAnyOrder("Leopard Gecko", "Crested Gecko", "Bearded Dragon");
     verifyNoInteractions(ai);
   }
 

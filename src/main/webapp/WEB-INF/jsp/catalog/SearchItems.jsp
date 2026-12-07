@@ -25,6 +25,7 @@
 </div>
 
 <div id="Catalog" class="search-results-page">
+    <c:set var="tieredSearch" value="${naturalSearch or searchType eq 'IMAGE'}"/>
 
     <h2>Search Results</h2>
     <c:if test="${showSearchDiagnostics}">
@@ -59,7 +60,7 @@
         </c:when>
         <c:otherwise>
             <c:choose>
-              <c:when test="${naturalSearch}">
+              <c:when test="${tieredSearch}">
                 <p class="search-result-count">${fn:length(itemList)} exact matches<c:if test="${not empty relatedItems}"> &middot; ${fn:length(relatedItems)} related matches</c:if></p>
               </c:when>
               <c:otherwise><p class="search-result-count">${fn:length(itemList)} items found.</p></c:otherwise>
@@ -70,13 +71,21 @@
         </c:otherwise>
     </c:choose>
 
-    <c:if test="${naturalSearch and empty searchError}">
-      <div class="search-result-tabs" role="group" aria-label="Search result type">
+    <c:if test="${tieredSearch and empty searchError and (not empty itemList or not empty relatedItems)}">
+      <div class="search-result-tabs" role="group" aria-label="Search result type"
+           data-image-search="${searchType eq 'IMAGE'}">
         <button type="button" id="exactTab" aria-pressed="true">Exact matches (${fn:length(itemList)})</button>
         <button type="button" id="relatedTab" aria-pressed="false">Related matches (${fn:length(relatedItems)})</button>
         <span id="resultTierNote" role="status" aria-live="polite"></span>
       </div>
-      <p class="search-result-help">Related matches meet the recorded filters, but other requirements may not be confirmed. Color similarity is estimated from catalog descriptions, not measured from photos.</p>
+      <c:choose>
+        <c:when test="${searchType eq 'IMAGE'}">
+          <p class="search-result-help">Exact matches have strong visual evidence for the catalog breed or species. Related matches are visually similar, with uncertain identification.</p>
+        </c:when>
+        <c:otherwise>
+          <p class="search-result-help">Related matches meet the recorded filters, but other requirements may not be confirmed. Color similarity is estimated from catalog descriptions, not measured from photos.</p>
+        </c:otherwise>
+      </c:choose>
     </c:if>
     <div class="search-result-table-wrap" tabindex="0" role="region" aria-label="Search results table">
     <table class="search-result-table">
@@ -95,8 +104,8 @@
             <th>Why this matches</th>
         </tr>
 
-        <c:forEach var="item" items="${naturalSearch ? displayItems : itemList}">
-            <tr class="search-item" data-tier="${item.searchMatchStatus eq 'MATCH' ? 'exact' : (naturalSearch ? 'related' : 'image')}">
+        <c:forEach var="item" items="${tieredSearch ? displayItems : itemList}">
+            <tr class="search-item" data-tier="${item.searchMatchStatus eq 'MATCH' ? 'exact' : 'related'}">
 
                 <!-- 사진 -->
                 <td>
@@ -281,7 +290,9 @@
         currentPage = 1;
         exactTab.setAttribute("aria-pressed", String(tier === "exact"));
         relatedTab.setAttribute("aria-pressed", String(tier === "related"));
+        const imageSearch = exactTab.parentElement.dataset.imageSearch === "true";
         document.getElementById("resultTierNote").textContent = items.length === 0 ? "No items in this group." :
+          imageSearch ? (tier === "exact" ? "Strong visual matches." : "Visually similar candidates.") :
           tier === "exact" ? "All required conditions are supported by the recorded catalog." : "Additional conditions may be unverified or contradicted.";
         if (totalPages > 0) showPage(1); else renderPagination();
     }

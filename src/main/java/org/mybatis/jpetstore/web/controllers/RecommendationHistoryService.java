@@ -7,7 +7,6 @@
  */
 package org.mybatis.jpetstore.web.controllers;
 
-import java.io.File;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
@@ -40,13 +39,14 @@ import javax.servlet.http.HttpSession;
 import org.mybatis.jpetstore.domain.Item;
 import org.mybatis.jpetstore.domain.Product;
 import org.mybatis.jpetstore.service.CatalogService;
+import org.springframework.beans.factory.DisposableBean;
 import org.springframework.beans.factory.InitializingBean;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 /** Stable Dogs/Cats first recommendation; subsequent suggestions from the last ten weighted actions. */
 @Component
-public class RecommendationHistoryService implements InitializingBean {
+public class RecommendationHistoryService implements InitializingBean, DisposableBean {
   private static final Logger LOG = Logger.getLogger(RecommendationHistoryService.class.getName());
   private static final String COOKIE = "JPET_REC_ID";
   private static final String REQUEST_ID = RecommendationHistoryService.class.getName() + ".visitorId";
@@ -126,12 +126,18 @@ public class RecommendationHistoryService implements InitializingBean {
   private CatalogService catalogService;
 
   public RecommendationHistoryService() {
-    File directory = new File(System.getProperty("user.home"), ".jpetstore-final-recommendations");
-    if (!directory.exists() && !directory.mkdirs()) {
-      LOG.warning("Cannot create recommendation directory: " + directory);
-    }
-    url = "jdbc:hsqldb:file:" + new File(directory, "search-history").getAbsolutePath().replace('\\', '/');
+    // This demo resets recommendation state on each application startup.
+    url = "jdbc:hsqldb:mem:jpetstore-recommendations-" + UUID.randomUUID();
     nowMillis = System::currentTimeMillis;
+  }
+
+  @Override
+  public synchronized void destroy() throws SQLException {
+    if (initialized) {
+      try (Connection db = DriverManager.getConnection(url, "SA", ""); Statement stmt = db.createStatement()) {
+        stmt.execute("SHUTDOWN");
+      }
+    }
   }
 
   RecommendationHistoryService(String url, java.util.function.LongSupplier nowMillis) {

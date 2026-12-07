@@ -121,7 +121,9 @@ public class UnifiedSearchService {
       }
       if (plan == null) {
         trace.route = "AI_GROUPED";
-        String request = json.writeValueAsString(Map.of("query", query, "products", products));
+        var catalogNames = products.stream().map(product -> Map.of("productId", product.getProductId(), "name",
+            product.getName(), "categoryId", product.getCategoryId())).toList();
+        String request = json.writeValueAsString(Map.of("query", query, "products", catalogNames));
         memoKey = SearchMemo.key(request);
         String response = planMemo.get(memoKey);
         if (response == null) {
@@ -218,6 +220,22 @@ public class UnifiedSearchService {
 
   private List<Item> matchRequired(String query, String condition, List<Item> candidates, SearchDiagnostics.Trace trace,
       int groupIndex) {
+    if (!candidates.isEmpty() && condition != null) {
+      String level = switch (condition) {
+        case "easy to care for" -> "EASY";
+        case "moderately difficult to care for" -> "MODERATE";
+        case "hard to care for", "difficult to care for" -> "HARD";
+        default -> null;
+      };
+      if (level != null) {
+        Set<String> recorded = attributeMatches(condition("CARE_LEVEL", level));
+        List<Item> exact = candidates.stream().filter(item -> recorded.contains(item.getItemId())).toList();
+        if (!exact.isEmpty()) {
+          trace.add("GROUP_" + groupIndex + "_CATALOG_CARE_LEVEL", level);
+          return exact;
+        }
+      }
+    }
     List<Item> local = ItemAppearancePolicy.select(condition, candidates);
     if (local != null) {
       trace.add("GROUP_" + groupIndex + "_ITEM_EVIDENCE", local.stream().map(Item::getItemId).toList());
@@ -254,8 +272,10 @@ public class UnifiedSearchService {
       Set<String> ids = Set.of();
       boolean available = true;
       try {
-        ids = matchRequired(query, condition, copies, trace, groupIndex).stream().map(Item::getItemId)
-            .collect(java.util.stream.Collectors.toSet());
+        List<Item> supported = RagSearchService.hasRecordedPreference(condition)
+            ? rag.withRecordedPreference(condition, copies)
+            : matchRequired(query, condition, copies, trace, groupIndex);
+        ids = supported.stream().map(Item::getItemId).collect(java.util.stream.Collectors.toSet());
       } catch (SearchUnavailableException ex) {
         available = false;
         trace.add("PREFERENCE_EVALUATION_UNAVAILABLE", groupIndex);
@@ -394,6 +414,21 @@ public class UnifiedSearchService {
       if (p.getName().equalsIgnoreCase(query) || p.getProductId().equalsIgnoreCase(query)) {
         trace.route = "EXACT_PRODUCT";
         return plan(group(condition("BREED_OR_SPECIES_NAME", p.getName())));
+      }
+    }
+    String reptileFamily = switch (normalized) {
+      case "snake", "snakes" -> "snake|python|boa|viper|cobra|anaconda";
+      case "lizard", "lizards" -> "lizard|gecko|bearded dragon|iguana|chameleon|skink";
+      case "turtle", "turtles", "tortoise", "tortoises" -> "turtle|tortoise";
+      default -> null;
+    };
+    if (reptileFamily != null) {
+      String[] species = products.stream().filter(p -> "REPTILES".equals(p.getCategoryId())).map(Product::getName)
+          .filter(name -> name.toLowerCase(Locale.ROOT).matches(".*(?:" + reptileFamily + ")s?\\b.*"))
+          .toArray(String[]::new);
+      if (species.length > 0) {
+        trace.route = "LOCAL_SPECIES_ALIAS";
+        return plan(group(condition("CATEGORY", "REPTILES"), condition("BREED_OR_SPECIES_NAME", species)));
       }
     }
     // A deliberately complete small grammar; any extra words fall through to AI instead of being discarded.

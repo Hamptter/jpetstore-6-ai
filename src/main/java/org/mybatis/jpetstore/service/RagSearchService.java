@@ -31,6 +31,8 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class RagSearchService {
+  private static final Map<String, String> RECORDED_PREFERENCES = Map.of("round face", "round(?:ed)? face", "friendly",
+      "friendly", "affectionate", "affectionate", "gentle", "gentle", "playful", "playful", "sociable", "sociable");
   private final KnowledgeMapper knowledgeMapper;
   private final AiService aiService;
   private final ObjectMapper json = new ObjectMapper();
@@ -43,6 +45,22 @@ public class RagSearchService {
 
   public List<Item> select(String query, String remaining, List<Item> candidates) {
     return select(query, remaining, candidates, null, 0);
+  }
+
+  static boolean hasRecordedPreference(String condition) {
+    return RECORDED_PREFERENCES.containsKey(condition);
+  }
+
+  List<Item> withRecordedPreference(String condition, List<Item> candidates) {
+    var evidence = java.util.regex.Pattern.compile("\\b(?:" + RECORDED_PREFERENCES.get(condition) + ")\\b",
+        java.util.regex.Pattern.CASE_INSENSITIVE);
+    var productIds = candidates.stream().map(i -> i.getProduct().getProductId()).distinct().toList();
+    if (productIds.isEmpty())
+      return List.of();
+    var supported = knowledgeMapper.findByProductIds(productIds).stream()
+        .filter(doc -> evidence.matcher(doc.getBody()).find()).map(KnowledgeDocument::getProductId)
+        .collect(Collectors.toSet());
+    return candidates.stream().filter(i -> supported.contains(i.getProduct().getProductId())).toList();
   }
 
   public List<Item> select(String query, String remaining, List<Item> candidates, SearchDiagnostics.Trace trace,

@@ -76,6 +76,6 @@ public interface ItemMapper {
   List<Item> searchItemListByAi(SearchConditions conditions);
 
   // 이미지 검색
-  List<Item> getItemsWithImageEmbedding();
+  List<Item> getImageSearchItems();
 
 }

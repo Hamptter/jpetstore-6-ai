@@ -1,4 +1,4 @@
-param([switch]$Build)
+param([switch]$Build, [switch]$TextOnly, [ValidateRange(1, 65535)][int]$Port = 8080, [switch]$Standalone)
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
 $envPath = Join-Path $PSScriptRoot '.env'
@@ -43,8 +43,10 @@ try {
     if (-not (Test-Path -LiteralPath (Join-Path $PSScriptRoot 'target\jpetstore.war'))) {
         throw 'WAR is missing. Run start-local.cmd -Build first.'
     }
-    $health = Image-Health
-    if ($health) {
+    $health = if (-not $TextOnly) { Image-Health }
+    if ($TextOnly) {
+        Write-Host 'Starting without BioCLIP image search.' -ForegroundColor Cyan
+    } elseif ($health) {
         if (-not (Has-EmbeddingRoute)) { throw 'Port 8000 is occupied by a different service.' }
         Write-Host ('Reusing existing image server: ' + $health.device) -ForegroundColor Green
     } else {
@@ -79,7 +81,18 @@ try {
         [Environment]::SetEnvironmentVariable($name, $settings[$name], 'Process')
     }
     Write-Host 'Starting JPetStore Java server...' -ForegroundColor Cyan
-    & (Join-Path $PSScriptRoot 'mvnw.cmd') cargo:run -P tomcat9
+    if ($Standalone) {
+        $previous['CATALINA_HOME'] = $env:CATALINA_HOME
+        $previous['CATALINA_BASE'] = $env:CATALINA_BASE
+        $previous['CATALINA_OPTS'] = $env:CATALINA_OPTS
+        $env:CATALINA_HOME = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot 'target\cargo\installs\tomcat-9.0.120\apache-tomcat-9.0.120')).Path
+        $env:CATALINA_BASE = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot "target\standalone-$Port")).Path
+        $env:CATALINA_OPTS = '-Duser.home="' + $env:CATALINA_BASE + '"'
+        Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'target\jpetstore.war') -Destination (Join-Path $env:CATALINA_BASE 'webapps\jpetstore.war') -Force
+        & (Join-Path $env:CATALINA_HOME 'bin\catalina.bat') run
+        exit $LASTEXITCODE
+    }
+    & (Join-Path $PSScriptRoot 'mvnw.cmd') cargo:run -P tomcat9 "-Dcargo.servlet.port=$Port"
     exit $LASTEXITCODE
 } finally {
     foreach ($name in $previous.Keys) { [Environment]::SetEnvironmentVariable($name, $previous[$name], 'Process') }

@@ -200,15 +200,12 @@ public class CatalogController {
     }
 
     try {
-      List<Item> items = imageSearchService.searchItemsByImage(file);
-
-      System.out.println("Search result count: " + items.size());
-
-      for (Item item : items) {
-        System.out.printf("ITEMID: %s / Similarity: %.6f%n", item.getItemId(), item.getImageSimilarity());
-      }
-
-      model.addAttribute("itemList", items);
+      var result = imageSearchService.searchItemsByImage(file);
+      var displayItems = new java.util.ArrayList<>(result.exact());
+      displayItems.addAll(result.related());
+      model.addAttribute("itemList", result.exact());
+      model.addAttribute("relatedItems", result.related());
+      model.addAttribute("displayItems", displayItems);
       model.addAttribute("searchQuery", file.getOriginalFilename());
       model.addAttribute("searchType", "IMAGE");
       model.addAttribute("showSearchDiagnostics", false);

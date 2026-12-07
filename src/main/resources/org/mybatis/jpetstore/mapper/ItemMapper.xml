@@ -305,7 +305,7 @@
 
   </select>
 
-  <select id="getItemsWithImageEmbedding"
+  <select id="getImageSearchItems"
           resultType="Item"
           useCache="false">
 
@@ -334,8 +334,6 @@
     FROM ITEM I
            INNER JOIN PRODUCT P
                       ON I.PRODUCTID = P.PRODUCTID
-
-    WHERE I.ITEM_IMAGE_EMBEDDING IS NOT NULL
 
   </select>
 

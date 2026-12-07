@@ -28,15 +28,26 @@ import org.mybatis.jpetstore.domain.SearchPlan;
 final class SearchIntentPolicy {
   private static final String COLOR = "white|black|gray|grey|brown|cream|gold|orange|red|yellow|green|blue|purple|pink|beige|silver|tan";
   private static final String ANIMAL = "dogs?|cats?|birds?|fish|reptiles?";
-  private static final Pattern MAIN = Pattern.compile(
-      "^(?:a |an )?(?:(small to medium|small|medium|large)(?:[ -]sized)? )?(" + ANIMAL + ")(?: with ((?:" + COLOR
-          + ")(?: or (?:" + COLOR + "))*) (?:fur|coat|feathers))?(?: with (curly fur|curly coat|curly hair))?$");
+  private static final String SIZE = "small|medium|large";
+  private static final List<String> SIZE_ORDER = List.of("SMALL", "MEDIUM", "LARGE");
+  private static final Pattern SUBJECTIVE_PREFIX = Pattern.compile(
+      "^(?:a |an )?(?:(?:cute|adorable|pretty|beautiful|handsome|friendly|affectionate|gentle|playful|sociable) )+");
+  private static final Pattern MAIN = Pattern.compile("^(?:a |an )?(?:(" + SIZE + ")(?: (?:to|through) (" + SIZE
+      + "))?(?:[ -]sized)? )?(" + ANIMAL + ")(?: with ((?:" + COLOR + ")(?: or (?:" + COLOR
+      + "))*) (?:fur|coats?|feathers))?(?: with (curly fur|curly coat|curly hair))?$");
   private static final Pattern DARK = Pattern.compile(
       "^(?:a |an )?dark(?: color| colored| coloured)? (" + ANIMAL + ") with (?:curly fur|curly coat|curly hair)$");
   private static final Pattern CURLY = Pattern
       .compile("^(?:a |an )?(?:(" + COLOR + ") )?(" + ANIMAL + ") with (?:curly fur|curly coat|curly hair)$");
   private static final Pattern SORT = Pattern
-      .compile(",?\\s+(?:sort |show me |show )(" + COLOR + ")(?: one| ones| (dogs?|cats?|birds?))? first$");
+      .compile(",?\\s+(?:sort |show me |show )(" + COLOR + ")(?: one| ones| (" + ANIMAL + "))? first$");
+  private static final Pattern REQUEST_START = Pattern
+      .compile("^(?:please )?(?:find me |find |show me |show |i'm looking for |i am looking for )");
+  private static final Pattern CARE = Pattern.compile(
+      "(?:,? (?:and|but))? (?:(?:that )?(?:is|are) )?(easy|moderately difficult|difficult|hard) to (?:care for|look after)$");
+  private static final Pattern COLOR_EXCLUSION = Pattern
+      .compile("(?:,? (?:and|but))? (?:not |without |excluding )((?:" + COLOR + ")(?:[- ]colou?red)?" + "(?: or (?:"
+          + COLOR + ")(?:[- ]colou?red)?)*)" + "(?: (?:fur|coats?|feathers))?$");
   private static final Pattern PREFER = Pattern
       .compile("(?:,?\\s+and|,)?\\s+(?:i )?prefer (" + COLOR + "|curly)(?: one| ones| fur| coat)?$");
   private static final Map<String, String> CATEGORY = Map.ofEntries(Map.entry("dog", "DOGS"), Map.entry("dogs", "DOGS"),
@@ -44,7 +55,9 @@ final class SearchIntentPolicy {
       Map.entry("fish", "FISH"), Map.entry("reptile", "REPTILES"), Map.entry("reptiles", "REPTILES"));
 
   static SearchPlan parse(String input) {
-    String text = input.toLowerCase(Locale.ROOT).trim().replaceAll("\\s+", " ").replaceFirst("[.!]$", "");
+    String text = REQUEST_START
+        .matcher(input.toLowerCase(Locale.ROOT).trim().replaceAll("\\s+", " ").replaceFirst("[.!?]$", ""))
+        .replaceFirst("");
     SearchConditions g = new SearchConditions();
     g.include = new ArrayList<>();
     g.exclude = List.of();
@@ -77,12 +90,25 @@ final class SearchIntentPolicy {
         g.preferences = List.of(attr("COLOR", color(prefer.group(1))));
       text = text.substring(0, prefer.start()).trim();
     }
+    // Consume only recognized suffix clauses. An unrecognized remainder still falls through to AI.
+    var exclusion = COLOR_EXCLUSION.matcher(text);
+    if (exclusion.find()) {
+      var colors = java.util.Arrays.stream(exclusion.group(1).split(" or "))
+          .map(value -> value.replaceFirst("[- ]colou?red$", "")).map(SearchIntentPolicy::color).toArray(String[]::new);
+      g.exclude = List.of(attr("COLOR", colors));
+      text = text.substring(0, exclusion.start()).trim();
+    }
+    var care = CARE.matcher(text);
+    if (care.find()) {
+      g.remainingConditions = care.group(1) + " to care for";
+      text = text.substring(0, care.start()).trim();
+    }
     var dark = DARK.matcher(text);
     if (dark.matches()) {
       if (sortCategory != null && !sortCategory.equals(CATEGORY.get(dark.group(1))))
         return null;
       g.include.add(attr("CATEGORY", CATEGORY.get(dark.group(1))));
-      g.remainingConditions = "dark color and curly fur";
+      appendRequirement(g, "dark color and curly fur");
       return plan;
     }
     var curly = CURLY.matcher(text);
@@ -92,28 +118,49 @@ final class SearchIntentPolicy {
       g.include.add(attr("CATEGORY", CATEGORY.get(curly.group(2))));
       if (curly.group(1) != null)
         g.include.add(attr("COLOR", color(curly.group(1))));
-      g.remainingConditions = "curly fur";
+      appendRequirement(g, "curly fur");
       return plan;
     }
-    var m = MAIN.matcher(text);
+    var subjective = SUBJECTIVE_PREFIX.matcher(text);
+    boolean hasSubjectivePrefix = subjective.find();
+    // A subjective adjective supplies no catalog predicate on its own.
+    var m = MAIN.matcher(hasSubjectivePrefix ? text.substring(subjective.end()) : text);
     if (!m.matches())
       return null;
-    if (sortCategory != null && !sortCategory.equals(CATEGORY.get(m.group(2))))
+    if (sortCategory != null && !sortCategory.equals(CATEGORY.get(m.group(3))))
       return null;
-    if (m.group(1) == null && m.group(3) == null && m.group(4) == null && plan.sort.isEmpty()
-        && "NONE".equals(plan.priceSort) && g.preferences.isEmpty() && g.preferredConditions.isEmpty())
+    if (!hasSubjectivePrefix && m.group(1) == null && m.group(4) == null && m.group(5) == null && plan.sort.isEmpty()
+        && "NONE".equals(plan.priceSort) && g.preferences.isEmpty() && g.preferredConditions.isEmpty()
+        && g.remainingConditions == null && g.exclude.isEmpty())
       return null;
-    g.include.add(attr("CATEGORY", CATEGORY.get(m.group(2))));
+    g.include.add(attr("CATEGORY", CATEGORY.get(m.group(3))));
     if (m.group(1) != null) {
-      g.include.add(m.group(1).equals("small to medium") ? attr("SIZE_TYPE", "SMALL", "MEDIUM")
-          : attr("SIZE_TYPE", m.group(1).toUpperCase(Locale.ROOT)));
+      int start = SIZE_ORDER.indexOf(m.group(1).toUpperCase(Locale.ROOT));
+      int end = m.group(2) == null ? start : SIZE_ORDER.indexOf(m.group(2).toUpperCase(Locale.ROOT));
+      if (end < start)
+        return null;
+      g.include.add(attr("SIZE_TYPE", SIZE_ORDER.subList(start, end + 1).toArray(String[]::new)));
     }
-    if (m.group(3) != null)
-      g.include.add(attr("COLOR",
-          java.util.Arrays.stream(m.group(3).split(" or ")).map(SearchIntentPolicy::color).toArray(String[]::new)));
     if (m.group(4) != null)
-      g.remainingConditions = "curly fur";
+      g.include.add(attr("COLOR",
+          java.util.Arrays.stream(m.group(4).split(" or ")).map(SearchIntentPolicy::color).toArray(String[]::new)));
+    if (m.group(5) != null)
+      appendRequirement(g, "curly fur");
+    if (hasSubjectivePrefix) {
+      var cues = new ArrayList<>(g.preferredConditions);
+      for (String word : subjective.group().trim().split(" ")) {
+        String cue = "cute".equals(word) || "adorable".equals(word) ? "round face" : word;
+        if (RagSearchService.hasRecordedPreference(cue) && !cues.contains(cue))
+          cues.add(cue);
+      }
+      g.preferredConditions = cues;
+    }
     return plan;
+  }
+
+  private static void appendRequirement(SearchConditions group, String requirement) {
+    group.remainingConditions = group.remainingConditions == null ? requirement
+        : group.remainingConditions + " and " + requirement;
   }
 
   private static String color(String s) {
