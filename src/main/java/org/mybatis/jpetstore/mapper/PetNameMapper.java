@@ -17,13 +17,15 @@ package org.mybatis.jpetstore.mapper;
 
 import java.util.List;
 import java.util.Map;
+
 import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;
 
 public interface PetNameMapper {
   @Insert("INSERT INTO ORDER_PET_NAME (ORDERID, LINENUM, PET_INDEX, PET_NAME) VALUES (#{orderId},#{line},#{index},#{name})")
-  void insert(@Param("orderId") int orderId, @Param("line") int line, @Param("index") int index, @Param("name") String name);
+  void insert(@Param("orderId") int orderId, @Param("line") int line, @Param("index") int index,
+      @Param("name") String name);
 
   @Select("SELECT LINENUM, PET_INDEX, PET_NAME FROM ORDER_PET_NAME WHERE ORDERID=#{orderId} ORDER BY LINENUM,PET_INDEX")
   List<Map<String, Object>> list(@Param("orderId") int orderId);

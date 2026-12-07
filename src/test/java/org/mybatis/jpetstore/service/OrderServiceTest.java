@@ -208,12 +208,10 @@ class OrderServiceTest {
     Order order = new Order();
     when(orderMapper.getOrder(100)).thenReturn(order);
     when(lineItemMapper.getLineItemsByOrderId(100)).thenReturn(List.of());
-    when(petNameMapper.list(100)).thenReturn(List.of(
-        Map.of("LINENUM", 1, "PET_INDEX", 1, "PET_NAME", "Sunny"),
+    when(petNameMapper.list(100)).thenReturn(List.of(Map.of("LINENUM", 1, "PET_INDEX", 1, "PET_NAME", "Sunny"),
         Map.of("LINENUM", 1, "PET_INDEX", 2, "PET_NAME", "Mochi")));
 
-    assertThat(orderService.getOrder(100).getPetNames())
-        .containsEntry("1:1", "Sunny").containsEntry("1:2", "Mochi");
+    assertThat(orderService.getOrder(100).getPetNames()).containsEntry("1:1", "Sunny").containsEntry("1:2", "Mochi");
   }
 
   @Test

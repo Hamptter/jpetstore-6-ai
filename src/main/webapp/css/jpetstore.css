@@ -414,3 +414,13 @@ body>#Banner {
 .image-file-input:focus-within {
   outline: 1px solid #fff;
 }
+
+/* 47-product All catalog: independent of the existing footer banner styling. */
+.all-products-view { padding: 0 2ex 3ex; }
+.all-products-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:14px; margin:12px 0 20px; }
+.all-product-tile { display:flex; flex-direction:column; align-items:center; gap:6px; border:1px solid #ddd; border-radius:7px; padding:12px 8px; background:#fff; text-decoration:none; color:#333; text-align:center; }
+.all-product-tile:hover { border-color:#888; background:#f7f7f7; }
+.all-product-photo { width:112px; height:112px; object-fit:contain; border-radius:6px; }
+.no-photo { display:flex; align-items:center; justify-content:center; background:#eee; font-size:32px; }
+.all-product-name { color:#333; font-size:14px; font-weight:bold; }
+.all-product-category { color:#777; font-size:11px; }

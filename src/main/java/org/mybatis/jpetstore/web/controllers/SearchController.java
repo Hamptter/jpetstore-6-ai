@@ -32,6 +32,9 @@ public class SearchController {
   private final UnifiedSearchService search;
   private final SearchDiagnostics diagnostics;
 
+  @org.springframework.beans.factory.annotation.Autowired
+  private RecommendationHistoryService recommendationHistory;
+
   public SearchController(UnifiedSearchService search, SearchDiagnostics diagnostics) {
     this.search = search;
     this.diagnostics = diagnostics;
@@ -42,6 +45,24 @@ public class SearchController {
       HttpServletRequest request, HttpServletResponse response) {
     response.setHeader("Cache-Control", "no-store");
     UnifiedSearchService.Result result = search.search(query);
+
+    if (recommendationHistory != null && result.getError() == null && !result.getItems().isEmpty()) {
+      try {
+        var products = new java.util.LinkedHashMap<String, org.mybatis.jpetstore.domain.Product>();
+
+        for (var item : result.getItems()) {
+          var product = item.getProduct();
+          if (product != null && product.getProductId() != null) {
+            products.putIfAbsent(product.getProductId(), product);
+          }
+        }
+
+        recommendationHistory.recordSearch(request, query, new java.util.ArrayList<>(products.values()));
+      } catch (RuntimeException ex) {
+        java.util.logging.Logger.getLogger(SearchController.class.getName())
+            .warning("Recommendation history unavailable.");
+      }
+    }
     model.addAttribute("itemList", result.getItems());
     model.addAttribute("searchQuery", query);
     model.addAttribute("searchError", result.getError());

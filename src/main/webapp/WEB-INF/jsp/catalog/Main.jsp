@@ -49,9 +49,9 @@
     <div id="MainImage">
         <div id="MainImageContent">
             <div class="catalog-orbit" aria-label="Browse pet categories">
-                <svg class="catalog-orbit-lines" viewBox="0 0 390 400" aria-hidden="true" focusable="false">
+                <svg class="catalog-orbit-lines" viewBox="0 0 440 420" aria-hidden="true" focusable="false">
                     <g stroke="#202020" stroke-width="2" fill="none">
-                        <path d="M79 190 L42 225 M118 235 L94 302 M178 253 L156 347 M203 251 L242 352 M238 238 L315 303 M275 188 L352 225" />
+                        <path d="M132 190 L45 225 M168 228 L105 304 M197 247 L166 366 M243 247 L274 366 M272 228 L335 304 M308 190 L395 225" />
                     </g>
                 </svg>
                 <a class="catalog-animal catalog-parrot" href="${pageContext.request.contextPath}/catalog/viewCategory?categoryId=BIRDS" aria-label="Birds" title="Birds"></a>

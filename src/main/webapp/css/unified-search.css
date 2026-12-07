@@ -1,0 +1,197 @@
+/* Unified search interface */
+
+#Header {
+    position: relative;
+    z-index: 20;
+    overflow: visible;
+}
+
+#Header #SearchContent {
+    position: relative;
+    overflow: visible;
+}
+
+#Header #SearchContent .unified-search-input {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    height: 38px;
+    background: white;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid #87978b;
+}
+
+#Header #SearchContent .unified-search-input input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    height: 100%;
+    border: 0;
+    color: #23372a;
+    background: white;
+    padding: 0 10px;
+    outline: none;
+}
+
+#Header #SearchContent input::placeholder {
+    color: #78827b;
+}
+
+#Header #SearchContent .unified-search-input:focus-within {
+    outline: 2px solid #75b887;
+}
+
+#imageSearchToggle {
+    flex: 0 0 38px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    background: #edf3ee;
+    color: #315d40;
+    cursor: pointer;
+}
+
+#Header #SearchContent input[type="submit"] {
+    height: 38px;
+}
+
+#imageSearchPanel[hidden],
+#petImagePreview[hidden],
+#petDropZone[hidden] {
+    display: none !important;
+}
+
+#imageSearchPanel {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 100%;
+    min-width: 240px;
+    box-sizing: border-box;
+    padding: 14px;
+    background: white;
+    color: #24372a;
+    border: 1px solid #d5ded6;
+    border-radius: 10px;
+    box-shadow: 0 12px 30px #0003;
+    text-align: left;
+    z-index: 100;
+}
+
+.image-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+#closeImagePanel {
+    border: 0;
+    background: transparent;
+    font-size: 24px;
+    color: #647369;
+    cursor: pointer;
+}
+
+#Header #SearchContent #imageSearchForm {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+}
+
+#petDropZone {
+    width: 100%;
+    min-height: 100px;
+    padding: 12px;
+    border: 2px dashed #b6c8b9;
+    border-radius: 8px;
+    background: #f5f8f3;
+    color: #36573e;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+#petDropZone:hover,
+#petDropZone.dragging {
+    border-color: #228345;
+    background: #e2f1e5;
+}
+
+.drop-icon {
+    font-size: 24px;
+}
+
+#petImagePreview {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#petPreviewPhoto {
+    width: 100%;
+    max-height: 240px;
+    object-fit: contain;
+    background: #f2f5f0;
+    border-radius: 8px;
+}
+
+.preview-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+#petPreviewName {
+    overflow-wrap: anywhere;
+    font-size: 12px;
+    min-width: 0;
+}
+
+#removePetImage {
+    background: #f6eaea;
+    border: 0;
+    padding: 7px 10px;
+    color: #9c3434;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#Header #SearchContent #petImagePreview input[type="submit"] {
+    width: 100%;
+    flex: none;
+}
+
+#petImageError {
+    color: #a32929;
+    font-size: 12px;
+}
+
+/* Larger independent AI banner */
+
+@media (min-width: 1100px) {
+    #Content {
+        grid-template-columns: minmax(0, 1fr) 220px;
+    }
+
+    #JpetRightRail {
+        width: 220px;
+    }
+
+    #JpetMainContent #Main {
+        grid-template-columns:
+            minmax(0, calc(50% - 77px))
+            390px minmax(0, 1fr);
+    }
+}
+
+#JpetRightRail #JpetSideAiBanner {
+    width: 100%;
+}

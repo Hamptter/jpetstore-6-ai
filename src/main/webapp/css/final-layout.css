@@ -1,0 +1,300 @@
+/* Final integration layout corrections */
+
+body {
+    margin: 0 clamp(8px, 2vw, 32px);
+}
+
+/* Header: replace legacy floating columns with a grid. */
+#Header {
+    display: grid;
+    grid-template-columns: minmax(180px, 1fr)
+                           minmax(140px, 1fr)
+                           minmax(280px, 1.3fr);
+    background: #000;
+    align-items: stretch;
+}
+
+#Header #Logo,
+#Header #Menu,
+#Header #Search {
+    float: none;
+    width: auto;
+    height: auto;
+    min-width: 0;
+    min-height: 94px;
+    box-sizing: border-box;
+    border: 0;
+    line-height: normal;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+}
+
+#Header #Logo {
+    justify-content: flex-start;
+}
+
+#LogoContent img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+#Header #SearchContent {
+    width: 100%;
+    max-width: 470px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#Header #SearchContent form {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+#Header #SearchContent input[type="text"],
+#Header #SearchContent .image-file-input {
+    flex: 1;
+    min-width: 0;
+    height: 32px;
+    border-radius: 4px;
+}
+
+#Header #SearchContent input[type="submit"] {
+    flex: 0 0 108px;
+    height: 32px;
+    border-radius: 4px;
+    background: #005e21;
+    color: #fff;
+    border: 1px solid #477c50;
+}
+
+#Header #SearchContent input[type="submit"]:hover {
+    background: #16803d;
+}
+
+#Header #QuickLinks {
+    grid-column: 1 / -1;
+    width: 100%;
+    box-sizing: border-box;
+    float: none;
+    padding: 6px 8px;
+    border-top: 1px solid #bbb;
+    line-height: normal;
+}
+
+#QuickLinks img {
+    vertical-align: middle;
+}
+
+/* Independent main content and right-side banner. */
+#Content {
+    clear: both;
+    width: 100%;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 160px;
+    gap: 16px;
+    align-items: start;
+    padding: 16px;
+    overflow: visible;
+}
+
+#JpetMainContent {
+    min-width: 0;
+    display: flow-root;
+}
+
+#JpetRightRail {
+    position: static;
+    width: 160px;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+#JpetSideAiBanner {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Symmetric category artwork. */
+#JpetMainContent #Main {
+    display: grid;
+    grid-template-columns: minmax(0, calc(50% - 107px))
+                           390px minmax(0, 1fr);
+    align-items: start;
+    min-height: 420px;
+}
+
+#JpetMainContent #Sidebar {
+    width: auto;
+    float: none;
+    line-height: 1.4;
+}
+
+#JpetMainContent #MainImage {
+    width: 100%;
+    float: none;
+    margin: 0;
+}
+
+#JpetMainContent #Separator {
+    display: none;
+}
+
+#Main .catalog-orbit {
+    width: 390px;
+    height: 400px;
+    margin: 0 auto;
+    transform: none;
+}
+
+#Main .catalog-orbit .catalog-parrot {
+    left: 87px;
+}
+
+#Main .catalog-orbit .catalog-fish {
+    left: 5px;
+    top: 183px;
+}
+
+#Main .catalog-orbit .catalog-bird {
+    left: 306px;
+    top: 183px;
+}
+
+#Main .catalog-orbit .catalog-dog {
+    left: 54px;
+    top: 262px;
+}
+
+#Main .catalog-orbit .catalog-cat {
+    left: 257px;
+    top: 262px;
+}
+
+#Main .catalog-orbit .catalog-reptile {
+    left: 111px;
+    top: 306px;
+}
+
+#Main .catalog-orbit .catalog-hamster {
+    left: 204px;
+    top: 309px;
+}
+
+#Main .catalog-hamster-frame {
+    transform: none;
+}
+
+/* Footer: remove legacy floats and fixed heights. */
+#Footer {
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    clear: both;
+    float: none;
+    box-sizing: border-box;
+    background: #000;
+    border-top: 1px solid #bbb;
+    border-bottom: 1px solid #bbb;
+}
+
+#Footer #RecommendationArea {
+    width: 100%;
+    padding: 16px 12px 8px;
+    box-sizing: border-box;
+}
+
+#Footer #Banner,
+#Footer #PoweredBy {
+    float: none;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    border: 0;
+    line-height: normal;
+    margin: 0;
+    text-align: center;
+    background: transparent;
+    box-sizing: border-box;
+}
+
+#Footer #Banner {
+    padding: 0;
+}
+
+#Footer #PoweredBy {
+    padding: 10px;
+}
+
+#Footer #PoweredBy a {
+    color: #c1c1c1;
+    font-size: 12px;
+}
+
+/* Responsive layout. */
+@media (max-width: 1099px) {
+    #Content {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #JpetMainContent #Main {
+        grid-template-columns: minmax(0, 1fr)
+                               390px minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 760px) {
+    #Header {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    #Header #Search {
+        grid-column: 1 / -1;
+    }
+
+    #Header #Logo,
+    #Header #Menu {
+        min-height: 64px;
+    }
+
+    #JpetMainContent #Main {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #JpetMainContent #Sidebar {
+        text-align: center;
+    }
+
+    #JpetMainContent #MainImage {
+        margin-top: 20px;
+    }
+
+    #MainImageContent {
+        display: flex;
+        justify-content: center;
+    }
+
+    #Main .catalog-orbit {
+        flex-shrink: 0;
+    }
+}
+
+@media (max-width: 460px) {
+    #Main .catalog-orbit {
+        transform: scale(.72);
+        transform-origin: top center;
+        margin-bottom: -112px;
+    }
+}
+/* orbit-spacing-v2 */
+#Main .catalog-orbit { width:440px; height:420px; zoom:.88; transform:none; margin:0 auto; } #Main .catalog-orbit .catalog-parrot { left:117px; } #Main .catalog-orbit .catalog-fish { left:8px; top:183px; } #Main .catalog-orbit .catalog-bird { left:353px; top:183px; } #Main .catalog-orbit .catalog-dog { left:66px; top:263px; } #Main .catalog-orbit .catalog-cat { left:295px; top:263px; } #Main .catalog-orbit .catalog-reptile { left:128px; top:324px; } #Main .catalog-orbit .catalog-hamster { left:237px; top:324px; } #Main .catalog-orbit svg { z-index:0; pointer-events:none; } #JpetMainContent #Main { min-height:0; padding:4px; border:0; } #Footer #RecommendationArea { padding:8px 12px 4px; } #Footer #PoweredBy { padding:6px; } @media(max-height:900px) { body:has(.catalog-orbit) #Content { padding:8px 16px; min-height:0; } body:has(.catalog-orbit) #Main .catalog-orbit { zoom:.82; } body:has(.catalog-orbit) #Header #Logo, body:has(.catalog-orbit) #Header #Menu, body:has(.catalog-orbit) #Header #Search { min-height:76px; } } @media(max-width:460px) { #Main .catalog-orbit { zoom:.65; } }

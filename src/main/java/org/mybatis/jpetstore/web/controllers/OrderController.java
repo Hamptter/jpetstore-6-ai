@@ -151,7 +151,8 @@ public class OrderController {
           for (int i = 1; i <= line.getQuantity(); i++) {
             String key = line.getLineNumber() + ":" + i;
             String name = org.mybatis.jpetstore.service.PetNamingService.validName(order.getPetNames().get(key));
-            if (!name.isEmpty()) sessionOrder.getPetNames().put(key, name);
+            if (!name.isEmpty())
+              sessionOrder.getPetNames().put(key, name);
           }
         }
         orderService.insertOrder(sessionOrder);

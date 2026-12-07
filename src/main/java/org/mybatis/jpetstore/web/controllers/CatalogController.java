@@ -140,6 +140,34 @@ public class CatalogController {
     return "redirect:/catalog/search?q=" + java.net.URLEncoder.encode(keyword, java.nio.charset.StandardCharsets.UTF_8);
   }
 
+  @GetMapping("/all")
+  public String viewAll(Model model) {
+    var products = new java.util.ArrayList<Product>();
+    var photos = new java.util.LinkedHashMap<String, String>();
+    var pattern = java.util.regex.Pattern.compile(
+        "/images/((?:products/|items/)[a-zA-Z0-9_-]+\\.(?:jpg|jpeg|png|gif|webp))",
+        java.util.regex.Pattern.CASE_INSENSITIVE);
+
+    for (Category category : catalogService.getCategoryList()) {
+      var categoryProducts = catalogService.getProductListByCategory(category.getCategoryId());
+
+      if (categoryProducts == null)
+        continue;
+
+      for (Product product : categoryProducts) {
+        products.add(product);
+        var matcher = pattern.matcher(product.getDescription() == null ? "" : product.getDescription());
+        if (matcher.find()) {
+          photos.put(product.getProductId(), matcher.group(1));
+        }
+      }
+    }
+
+    model.addAttribute("productList", products);
+    model.addAttribute("productImages", photos);
+    return "catalog/AllProducts";
+  }
+
   // 자연어검색
   /**
    * Search items by AI.

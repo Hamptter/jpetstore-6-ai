@@ -93,6 +93,16 @@ public class Item implements Serializable {
   /** The quantity. */
   private int quantity;
   private String imagePath;
+  private String detailDescription;
+
+  public String getDetailDescription() {
+    return detailDescription;
+  }
+
+  public void setDetailDescription(String detailDescription) {
+    this.detailDescription = detailDescription;
+  }
+
   private String estimatedAgeStage;
 
   private String itemImageEmbedding;

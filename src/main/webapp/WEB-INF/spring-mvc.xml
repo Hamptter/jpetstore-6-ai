@@ -30,6 +30,17 @@
 
     <context:component-scan base-package="org.mybatis.jpetstore.web.controllers" />
 
+    <mvc:interceptors>
+        <mvc:interceptor>
+            <mvc:mapping path="/catalog/**" />
+            <mvc:mapping path="/cart/**" />
+            <mvc:mapping path="/order/**" />
+            <mvc:mapping path="/account/**" />
+            <mvc:exclude-mapping path="/catalog/searchDiagnostics" />
+            <ref bean="recommendationBannerInterceptor" />
+        </mvc:interceptor>
+    </mvc:interceptors>
+
     <bean class="org.springframework.web.servlet.view.InternalResourceViewResolver">
         <property name="prefix" value="/WEB-INF/jsp/" />
         <property name="suffix" value=".jsp" />

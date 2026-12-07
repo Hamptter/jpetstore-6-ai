@@ -280,6 +280,7 @@ class CartControllerTest {
     org.mockito.Mockito.verify(session).setAttribute(org.mockito.ArgumentMatchers.eq("cart"),
         org.mockito.ArgumentMatchers.any(Cart.class));
   }
+
   @Test
   void checkoutAppliesEditedQuantityBeforeOrderCreation() {
     var session = new org.springframework.mock.web.MockHttpSession();

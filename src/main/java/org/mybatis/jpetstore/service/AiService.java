@@ -272,8 +272,8 @@ public class AiService {
 
   public String generatePetNames(String input) {
     Map<String, Object> candidate = Map.of("type", "object", "properties",
-        Map.of("name", Map.of("type", "string"), "reason", Map.of("type", "string"),
-            "featureKeys", Map.of("type", "array", "items", Map.of("type", "string"))),
+        Map.of("name", Map.of("type", "string"), "reason", Map.of("type", "string"), "featureKeys",
+            Map.of("type", "array", "items", Map.of("type", "string"))),
         "required", List.of("name", "reason", "featureKeys"), "additionalProperties", false);
     return requestJson("""
         Generate ten distinct short, family-friendly pet names and brief English reasons, ordered by user preference.
@@ -283,9 +283,9 @@ public class AiService {
         Use supplied facts only; breed tendencies are not individual traits. Never invent sex or personality.
         featureKeys must reference exact keys in the features object; use [] if no feature inspired the name.
         Avoid excluded names. No HTML. Return only the specified JSON.
-        """, input, "pet_name_candidates", Map.of("type", "object", "properties",
-            Map.of("names", Map.of("type", "array", "items", candidate)),
-            "required", List.of("names"), "additionalProperties", false));
+        """, input, "pet_name_candidates",
+        Map.of("type", "object", "properties", Map.of("names", Map.of("type", "array", "items", candidate)), "required",
+            List.of("names"), "additionalProperties", false));
   }
 
   private String requestJson(String system, String input, String name, Map<String, Object> jsonSchema) {

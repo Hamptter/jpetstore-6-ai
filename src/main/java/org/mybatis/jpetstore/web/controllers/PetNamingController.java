@@ -17,7 +17,9 @@ package org.mybatis.jpetstore.web.controllers;
 
 import java.util.List;
 import java.util.Map;
+
 import javax.servlet.http.HttpSession;
+
 import org.mybatis.jpetstore.domain.Order;
 import org.mybatis.jpetstore.service.PetNamingService;
 import org.springframework.http.ResponseEntity;
@@ -34,7 +36,9 @@ public class PetNamingController {
     this.naming = naming;
   }
 
-  public record Request(String token, int line, int index, String preference, List<String> styles, List<String> excluded) {}
+  public record Request(String token, int line, int index, String preference, List<String> styles,
+      List<String> excluded) {
+  }
 
   @PostMapping(value = "/order/pet-names", consumes = "application/json", produces = "application/json")
   @ResponseBody
@@ -54,13 +58,15 @@ public class PetNamingController {
       return ResponseEntity.badRequest().body(Map.of("error", "Invalid pet or naming preference."));
     }
     if (!order.allowNamingRequest()) {
-      return ResponseEntity.status(429).body(Map.of("error", "Naming limit reached. You can still enter names manually."));
+      return ResponseEntity.status(429)
+          .body(Map.of("error", "Naming limit reached. You can still enter names manually."));
     }
     try {
-      return ResponseEntity.ok(Map.of("names", naming.generate(line.getItemId(), request.preference(),
-          request.styles(), request.excluded())));
+      return ResponseEntity.ok(Map.of("names",
+          naming.generate(line.getItemId(), request.preference(), request.styles(), request.excluded())));
     } catch (Exception e) {
-      return ResponseEntity.status(503).body(Map.of("error", "Name suggestions are unavailable. Enter a name or continue without one."));
+      return ResponseEntity.status(503)
+          .body(Map.of("error", "Name suggestions are unavailable. Enter a name or continue without one."));
     }
   }
 }

@@ -16,6 +16,7 @@
 package org.mybatis.jpetstore.service;
 
 import static org.junit.jupiter.api.Assertions.*;
+
 import org.junit.jupiter.api.Test;
 import org.mybatis.jpetstore.mapper.PetNameMapper;
 import org.mybatis.jpetstore.mapper.PetNamingMapper;
@@ -29,8 +30,8 @@ class PetNamingDatabaseTest {
   void catalogFactsAndIndividualNamesUseRealHsqlSchema() throws Exception {
     var db = new EmbeddedDatabaseBuilder().generateUniqueName(true).setType(EmbeddedDatabaseType.HSQL)
         .setScriptEncoding("UTF-8").addScript("database/jpetstore-hsqldb-schema.sql")
-        .addScript("database/jpetstore-hsqldb-dataload.sql")
-        .addScript("database/jpetstore-pet-naming-schema.sql").build();
+        .addScript("database/jpetstore-hsqldb-dataload.sql").addScript("database/jpetstore-pet-naming-schema.sql")
+        .build();
     try {
       var jdbc = new JdbcTemplate(db);
       var factory = new SqlSessionFactoryBean();
@@ -38,7 +39,8 @@ class PetNamingDatabaseTest {
       var sf = factory.getObject();
       sf.getConfiguration().addMapper(PetNamingMapper.class);
       sf.getConfiguration().addMapper(PetNameMapper.class);
-      jdbc.update("INSERT INTO LINEITEM (ORDERID, LINENUM, ITEMID, QUANTITY, UNITPRICE) VALUES (999,1,'DOG-02-01',2,100)");
+      jdbc.update(
+          "INSERT INTO LINEITEM (ORDERID, LINENUM, ITEMID, QUANTITY, UNITPRICE) VALUES (999,1,'DOG-02-01',2,100)");
       try (var session = sf.openSession(true)) {
         var facts = session.getMapper(PetNamingMapper.class);
         assertNotNull(facts.features("DOG-02-01").get("BREED"));

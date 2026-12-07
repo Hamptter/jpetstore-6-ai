@@ -99,7 +99,8 @@ public class Order implements Serializable {
   }
 
   public synchronized boolean allowNamingRequest() {
-    if (namingRequests >= 30) return false;
+    if (namingRequests >= 30)
+      return false;
     namingRequests++;
     return true;
   }
@@ -107,16 +108,21 @@ public class Order implements Serializable {
   public String getPetWelcomeMessage() {
     long count = 0;
     String first = null;
-    for (LineItem line : lineItems.stream().sorted(java.util.Comparator.comparingInt(LineItem::getLineNumber)).toList()) {
+    for (LineItem line : lineItems.stream().sorted(java.util.Comparator.comparingInt(LineItem::getLineNumber))
+        .toList()) {
       count += line.getQuantity();
       for (int i = 1; i <= line.getQuantity() && first == null; i++) {
         String name = petNames.get(line.getLineNumber() + ":" + i);
-        if (name != null && !name.isBlank()) first = name;
+        if (name != null && !name.isBlank())
+          first = name;
       }
     }
-    if (count <= 0) return "";
-    if (count == 1) return (first == null ? "Your new companion" : first) + " is on the way to you!";
-    if (first == null) return "Your " + count + " new companions are on their way to you!";
+    if (count <= 0)
+      return "";
+    if (count == 1)
+      return (first == null ? "Your new companion" : first) + " is on the way to you!";
+    if (first == null)
+      return "Your " + count + " new companions are on their way to you!";
     return first + " and " + (count == 2 ? "one other companion" : (count - 1) + " other companions")
         + " are on their way to you!";
   }

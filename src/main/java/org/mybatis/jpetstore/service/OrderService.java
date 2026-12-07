@@ -94,7 +94,8 @@ public class OrderService {
       lineItemMapper.insertLineItem(lineItem);
       for (int i = 1; i <= lineItem.getQuantity(); i++) {
         String name = PetNamingService.validName(order.getPetNames().get(lineItem.getLineNumber() + ":" + i));
-        if (!name.isEmpty()) petNameMapper.insert(order.getOrderId(), lineItem.getLineNumber(), i, name);
+        if (!name.isEmpty())
+          petNameMapper.insert(order.getOrderId(), lineItem.getLineNumber(), i, name);
       }
     });
   }
@@ -118,8 +119,8 @@ public class OrderService {
       lineItem.setItem(item);
     });
 
-    petNameMapper.list(orderId).forEach(row -> order.getPetNames().put(
-        row.get("LINENUM") + ":" + row.get("PET_INDEX"), (String) row.get("PET_NAME")));
+    petNameMapper.list(orderId).forEach(
+        row -> order.getPetNames().put(row.get("LINENUM") + ":" + row.get("PET_INDEX"), (String) row.get("PET_NAME")));
     return order;
   }
 
