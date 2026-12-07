@@ -159,7 +159,18 @@ public class UnifiedSearchService {
         }
         trace.add("GROUP_" + groupIndex + "_DB",
             Map.of("count", candidates.size(), "itemIds", candidates.stream().map(Item::getItemId).toList()));
-        List<Item> matches = matchRequired(query, group.remainingConditions, candidates, trace, groupIndex);
+        List<Item> matches;
+        try {
+          matches = matchRequired(query, group.remainingConditions, candidates, trace, groupIndex);
+        } catch (SearchUnavailableException ex) {
+          if (candidates.isEmpty() || group.remainingConditions == null || !allowRelated
+              || !allowRelated(group.remainingConditions)
+              || (group.include.isEmpty() && group.exclude.isEmpty() && group.price.isEmpty())) {
+            throw ex;
+          }
+          trace.add("GROUP_" + groupIndex + "_EVIDENCE_UNAVAILABLE", true);
+          matches = List.of();
+        }
         Set<String> matched = matches.stream().map(Item::getItemId).collect(java.util.stream.Collectors.toSet());
         List<Item> displayed = allowRelated
             && (group.remainingConditions == null || allowRelated(group.remainingConditions)) ? candidates : matches;
@@ -429,6 +440,15 @@ public class UnifiedSearchService {
       if (species.length > 0) {
         trace.route = "LOCAL_SPECIES_ALIAS";
         return plan(group(condition("CATEGORY", "REPTILES"), condition("BREED_OR_SPECIES_NAME", species)));
+      }
+    }
+    if (normalized.length() >= 3 && normalized.matches("[a-z]+(?: [a-z]+)*")) {
+      Pattern nameFragment = Pattern.compile("\\b" + Pattern.quote(normalized), Pattern.CASE_INSENSITIVE);
+      String[] matchingNames = products.stream().map(Product::getName).filter(name -> nameFragment.matcher(name).find())
+          .distinct().toArray(String[]::new);
+      if (matchingNames.length > 0 && matchingNames.length <= 20) {
+        trace.route = "LOCAL_PRODUCT_FRAGMENT";
+        return plan(group(condition("BREED_OR_SPECIES_NAME", matchingNames)));
       }
     }
     // A deliberately complete small grammar; any extra words fall through to AI instead of being discarded.

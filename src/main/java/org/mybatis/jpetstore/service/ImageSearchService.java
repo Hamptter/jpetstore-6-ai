@@ -38,6 +38,8 @@ public class ImageSearchService {
   private static final double STRONG_SIMILARITY = 0.70;
   private static final double NEAR_DUPLICATE_SIMILARITY = 0.97;
   private static final double PRODUCT_MARGIN = 0.04;
+  private static final double CATEGORY_REFERENCE_MIN = 0.65;
+  private static final double CATEGORY_REFERENCE_MARGIN = 0.08;
   private static final double RELATED_WINDOW = 0.12;
   private static final int RESULTS_PER_TIER = 3;
 
@@ -122,8 +124,17 @@ public class ImageSearchService {
         .limit(RESULTS_PER_TIER).filter(item -> item.getImageSimilarity() >= best - RELATED_WINDOW)
         .filter(item -> Objects.equals(item.getProduct().getProductId(), product.getProductId())).count() >= 2;
     boolean nearDuplicate = best >= NEAR_DUPLICATE_SIMILARITY && best - competingProduct >= 0.01;
+    double strongestItemScore = candidates.stream()
+        .filter(item -> Objects.equals(item.getProduct().getProductId(), product.getProductId()))
+        .mapToDouble(Item::getImageSimilarity).max().orElse(-1);
     boolean confident = nearDuplicate
-        || (agreement && best >= STRONG_SIMILARITY && best - competingProduct >= PRODUCT_MARGIN);
+        || (agreement && strongestItemScore >= STRONG_SIMILARITY && best - competingProduct >= PRODUCT_MARGIN);
+    double competingCategoryReference = scoredItems.stream()
+        .filter(item -> !Objects.equals(item.getProduct().getCategoryId(), product.getCategoryId()))
+        .mapToDouble(item -> productScores.getOrDefault(item.getProduct().getProductId(), -1.0)).max().orElse(-1);
+    double referenceScore = productScores.getOrDefault(product.getProductId(), -1.0);
+    boolean supportedCategory = confident || agreement || (referenceScore >= CATEGORY_REFERENCE_MIN
+        && competingCategoryReference >= 0 && referenceScore - competingCategoryReference >= CATEGORY_REFERENCE_MARGIN);
     var exact = confident
         ? candidates.stream().filter(item -> Objects.equals(item.getProduct().getProductId(), product.getProductId()))
             .filter(item -> score.applyAsDouble(item) >= Math.max(STRONG_SIMILARITY, best - RELATED_WINDOW))
@@ -132,8 +143,8 @@ public class ImageSearchService {
     // Once the leading product is supported by the nearest photos, cross-category resemblance is not useful.
     var related = candidates.stream().filter(item -> !exact.contains(item))
         .filter(item -> score.applyAsDouble(item) >= best - RELATED_WINDOW)
-        .filter(item -> (!confident && !agreement)
-            || Objects.equals(item.getProduct().getCategoryId(), product.getCategoryId()))
+        .filter(
+            item -> !supportedCategory || Objects.equals(item.getProduct().getCategoryId(), product.getCategoryId()))
         .limit(RESULTS_PER_TIER).toList();
     exact.forEach(item -> {
       item.setSearchMatchStatus("MATCH");

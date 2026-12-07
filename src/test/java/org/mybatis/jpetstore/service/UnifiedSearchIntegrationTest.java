@@ -119,6 +119,46 @@ class UnifiedSearchIntegrationTest {
   }
 
   @Test
+  void catalogNameFragmentsMatchAtWordBoundariesWithoutAi() {
+    assertThat(service.search("inu").getItems()).isNotEmpty()
+        .allMatch(item -> "Shiba Inu".equals(item.getProduct().getName()));
+    assertThat(service.search("labr").getItems()).isNotEmpty()
+        .allMatch(item -> "Labrador Retriever".equals(item.getProduct().getName()));
+    assertThat(service.search("dwarf rabbit").getItems()).isNotEmpty()
+        .allMatch(item -> "Netherland Dwarf Rabbit".equals(item.getProduct().getName()));
+    verifyNoInteractions(ai);
+  }
+
+  @Test
+  void unavailableEvidenceKeepsVerifiedDatabaseMatchesAsRelatedOnly() throws Exception {
+    plan(List.of(group(List.of(attr("CATEGORY", "CATS"), attr("COLOR", "GRAY")), List.of(), List.of(),
+        "likes sitting on laps")));
+    when(ai.evaluateKnowledge(anyString())).thenThrow(new IllegalStateException("unavailable"));
+
+    var result = service.search("find a grey cat that likes sitting on laps");
+    assertThat(result.getError()).isNull();
+    assertThat(result.getItems()).isEmpty();
+    assertThat(result.getRelatedItems()).isNotEmpty().allMatch(item -> "CATS".equals(item.getProduct().getCategoryId()))
+        .allMatch(item -> colors(item).contains("GRAY"));
+  }
+
+  @Test
+  void genericPetRequestsKeepColorRequiredAndRankTemperamentFromCatalog() {
+    var brown = service.search("recommend me a calm pet with brown fur");
+    assertThat(brown.getError()).isNull();
+    assertThat(brown.getItems()).isNotEmpty()
+        .allMatch(item -> List.of("DOGS", "CATS", "SMALLPETS").contains(item.getProduct().getCategoryId()))
+        .allMatch(item -> colors(item).contains("BROWN"));
+    assertThat(brown.getItems().get(0).getProduct().getActivityLevel()).isEqualTo("LOW");
+
+    var birds = service.search("suggest a relaxed pet with green or yellow feathers");
+    assertThat(birds.getError()).isNull();
+    assertThat(birds.getItems()).isNotEmpty().allMatch(item -> "BIRDS".equals(item.getProduct().getCategoryId()))
+        .allMatch(item -> colors(item).stream().anyMatch(List.of("GREEN", "YELLOW")::contains));
+    verifyNoInteractions(ai);
+  }
+
+  @Test
   void dogsWithoutWhiteOrCreamIsLocalAndNeverLeaksOtherCategories() {
     var result = service.search("dogs without white or cream fur");
     assertThat(result.getError()).isNull();

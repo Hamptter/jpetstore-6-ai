@@ -39,6 +39,16 @@ class ImageSearchServiceTest {
   }
 
   @Test
+  void separatedCatalogReferenceKeepsUncertainResultsInItsCategory() {
+    var result = ImageSearchService.rank(List.of(item("SMP-04-01", "SMP-04", "SMALLPETS", 0.65),
+        item("SMP-04-02", "SMP-04", "SMALLPETS", 0.67), item("CAT-04-01", "CAT-04", "CATS", 0.69)),
+        Map.of("SMP-04", 0.77, "CAT-04", 0.60));
+
+    assertThat(result.exact()).isEmpty();
+    assertThat(result.related()).extracting(Item::getItemId).containsExactly("SMP-04-02", "SMP-04-01");
+  }
+
+  @Test
   void representativePhotosRecoverProductsWithoutItemEmbeddings() {
     var result = ImageSearchService.rank(
         List.of(item("SMP-08-01", "SMP-08", "SMALLPETS", -1), item("DOG-01-01", "DOG-01", "DOGS", 0.78)),

@@ -141,7 +141,7 @@ public class CatalogService {
   }
 
   public List<Item> getItemsWithImageEmbedding() {
-    return itemMapper.getItemsWithImageEmbedding();
+    return itemMapper.getImageSearchItems().stream().filter(item -> item.getItemImageEmbedding() != null).toList();
   }
 
   /**
