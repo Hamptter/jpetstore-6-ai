@@ -247,6 +247,58 @@ class UnifiedSearchIntegrationTest {
   }
 
   @Test
+  void colorPreferencesAndSortKeepAllNineCandidates() {
+    String base = "small to medium sized cat with white or grey fur";
+    var normal = service.search(base);
+    assertThat(normal.getError()).isNull();
+    assertThat(normal.getItems()).hasSize(9);
+    for (String suffix : List.of(" and i prefer white one, show me white one first", ", sort white cats first")) {
+      var result = service.search(base + suffix);
+      assertThat(result.getError()).isNull();
+      assertThat(result.getItems()).hasSize(9);
+      assertThat(result.getItems().subList(0, 3)).allMatch(i -> colors(i).contains("WHITE"));
+      assertThat(result.getItems().subList(3, 9))
+          .allMatch(i -> colors(i).contains("GRAY") && !colors(i).contains("WHITE"));
+    }
+    var curly = service.search(base + " and i prefer curly one");
+    assertThat(curly.getError()).isNull();
+    assertThat(curly.getItems()).hasSize(9);
+    verifyNoInteractions(ai);
+  }
+
+  @Test
+  void repeatedDarkCurlySearchUsesActualItemDescriptions() {
+    for (int i = 0; i < 10; i++) {
+      var result = service.search("dark color dog with curly fur");
+      assertThat(result.getError()).isNull();
+      assertThat(result.getItems()).extracting(Item::getItemId).containsExactly("DOG-03-02", "DOG-03-04");
+    }
+    verifyNoInteractions(ai);
+  }
+
+  @Test
+  void hardCurlyAndSmallCatAreNotRelaxed() {
+    assertThat(service.search("small cat").getItems()).isEmpty();
+    assertThat(service.search("grey cat with curly fur").getItems()).isEmpty();
+    verifyNoInteractions(ai);
+  }
+
+  @Test
+  void aiGroupPreferencesAndGlobalSortNeverFilterRequiredMatches() throws Exception {
+    var g = group(List.of(attr("CATEGORY", "CATS"), attr("SIZE_TYPE", "MEDIUM"), attr("COLOR", "WHITE", "GRAY")),
+        List.of(), List.of(), null);
+    g.put("PREFERENCES", List.of(attr("COLOR", "GRAY")));
+    g.put("PREFERRED_CONDITIONS", List.of("curly fur"));
+    when(ai.extractSearchPlan(anyString())).thenReturn(json.writeValueAsString(
+        Map.of("GROUPS", List.of(g), "UNSUPPORTED_CONDITIONS", List.of(), "SORT", List.of(attr("COLOR", "WHITE")))));
+    var result = service.search("find a suitable medium cat in white or gray; favor gray but list white first");
+    assertThat(result.getError()).isNull();
+    assertThat(result.getItems()).hasSize(9);
+    assertThat(result.getItems().subList(0, 3)).allMatch(i -> colors(i).contains("WHITE"));
+    verify(ai, never()).evaluateKnowledge(anyString());
+  }
+
+  @Test
   void activeBreedsUseStoredScoresAndRetainBlackExclusion() {
     when(ai.extractSearchPlan(anyString())).thenReturn(
         """

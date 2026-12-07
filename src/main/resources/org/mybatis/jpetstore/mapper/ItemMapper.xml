@@ -87,6 +87,7 @@
     SELECT
     I.ITEMID,
     I.IMAGE_PATH AS imagePath,
+    CAST(I.DETAIL_DESCRIPTION AS VARCHAR(4000)) AS detailDescription,
     I.LISTPRICE,
     I.UNITCOST,
     I.SUPPLIER AS supplierId,

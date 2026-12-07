@@ -25,4 +25,8 @@ public class SearchPlan {
   public List<SearchConditions> groups;
   @JsonProperty("UNSUPPORTED_CONDITIONS")
   public List<String> unsupportedConditions;
+
+  /** Ordered attribute priorities; never used as SQL exclusion filters. */
+  @JsonProperty("SORT")
+  public List<SearchConditions.AttributeCondition> sort = List.of();
 }

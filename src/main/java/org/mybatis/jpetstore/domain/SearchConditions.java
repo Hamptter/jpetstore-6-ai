@@ -34,6 +34,12 @@ public class SearchConditions {
   @JsonProperty("REMAINING_CONDITIONS")
   public String remainingConditions;
 
+  @JsonProperty("PREFERENCES")
+  public List<AttributeCondition> preferences = List.of();
+
+  @JsonProperty("PREFERRED_CONDITIONS")
+  public List<String> preferredConditions = List.of();
+
   // 속성 조건
   public static class AttributeCondition {
 
