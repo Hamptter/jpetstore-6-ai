@@ -1,3 +1,4 @@
+<%@ page pageEncoding="UTF-8" %>
 <%--
 
        Copyright 2010-2026 the original author or authors.
@@ -15,40 +16,6 @@
        limitations under the License.
 
 --%>
-<style>
-    #pagination {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 6px;
-        margin: 25px 0;
-    }
-
-    #pagination button {
-        padding: 8px 12px;
-        border: 1px solid #cccccc;
-        border-radius: 4px;
-        background-color: white;
-        color: #333333;
-        cursor: pointer;
-    }
-
-    #pagination button:hover:not(:disabled) {
-        background-color: #eeeeee;
-    }
-
-    #pagination button.active {
-        background-color: #333333;
-        color: white;
-        font-weight: bold;
-    }
-
-    #pagination button:disabled {
-        color: #bbbbbb;
-        cursor: default;
-    }
-</style>
-
 <%@ include file="../common/IncludeTop.jsp"%>
 
 <div id="BackLink">
@@ -57,7 +24,7 @@
     </a>
 </div>
 
-<div id="Catalog">
+<div id="Catalog" class="search-results-page">
 
     <h2>Search Results</h2>
     <c:if test="${showSearchDiagnostics}">
@@ -80,7 +47,7 @@
     </c:choose>
     <c:choose>
       <c:when test="${not empty searchError}"><p role="alert"><c:out value="${searchError}"/></p></c:when>
-        <c:when test="${empty itemList}">
+        <c:when test="${empty itemList and empty relatedItems}">
             <c:choose>
                 <c:when test="${searchType eq 'IMAGE'}">
                     <p>No matching items were found.</p>
@@ -91,14 +58,28 @@
             </c:choose>
         </c:when>
         <c:otherwise>
-            <p>${fn:length(itemList)} items found.</p>
+            <c:choose>
+              <c:when test="${naturalSearch}">
+                <p class="search-result-count">${fn:length(itemList)} exact matches<c:if test="${not empty relatedItems}"> &middot; ${fn:length(relatedItems)} related matches</c:if></p>
+              </c:when>
+              <c:otherwise><p class="search-result-count">${fn:length(itemList)} items found.</p></c:otherwise>
+            </c:choose>
             <c:if test="${searchType ne 'IMAGE'}">
                 <p>Breed tendencies do not guarantee individual traits.</p>
             </c:if>
         </c:otherwise>
     </c:choose>
 
-    <table>
+    <c:if test="${naturalSearch and empty searchError}">
+      <div class="search-result-tabs" role="group" aria-label="Search result type">
+        <button type="button" id="exactTab" aria-pressed="true">Exact matches (${fn:length(itemList)})</button>
+        <button type="button" id="relatedTab" aria-pressed="false">Related matches (${fn:length(relatedItems)})</button>
+        <span id="resultTierNote" role="status" aria-live="polite"></span>
+      </div>
+      <p class="search-result-help">Related matches meet the recorded filters, but other requirements may not be confirmed. Color similarity is estimated from catalog descriptions, not measured from photos.</p>
+    </c:if>
+    <div class="search-result-table-wrap" tabindex="0" role="region" aria-label="Search results table">
+    <table class="search-result-table">
         <tr>
             <th>Image</th>
             <th>Item ID</th>
@@ -114,8 +95,8 @@
             <th>Why this matches</th>
         </tr>
 
-        <c:forEach var="item" items="${itemList}">
-            <tr class="search-item">
+        <c:forEach var="item" items="${naturalSearch ? displayItems : itemList}">
+            <tr class="search-item" data-tier="${item.searchMatchStatus eq 'MATCH' ? 'exact' : (naturalSearch ? 'related' : 'image')}">
 
                 <!-- 사진 -->
                 <td>
@@ -123,7 +104,7 @@
                         <img src="${pageContext.request.contextPath}/${item.imagePath}"
                              alt="${item.product.name}"
                              loading="lazy"
-                             style="width: 150px; height: 150px; object-fit: cover;">
+                             class="search-pet-photo">
                     </a>
                 </td>
 
@@ -171,11 +152,21 @@
                             pattern="$#,##0.00"/>
                 </td>
 
-            <td style="min-width:230px;max-width:360px;text-align:left">
+            <td class="search-match-cell">
+                  <c:if test="${naturalSearch}">
+                    <p class="search-match-label"><strong><c:choose>
+                      <c:when test="${item.searchMatchStatus eq 'MATCH'}">Exact match</c:when>
+                      <c:when test="${item.searchMatchStatus eq 'MISMATCH'}">Related - conflicting evidence</c:when>
+                      <c:otherwise>Related - additional requirement unverified</c:otherwise>
+                    </c:choose></strong></p>
+                    <c:if test="${not empty item.searchFilterSummary}"><p class="search-match-meta"><small>Search criteria: <c:out value="${item.searchFilterSummary}"/></small></p></c:if>
+                    <c:if test="${not empty item.searchPreferenceSummary}"><p class="search-match-meta"><small>Preferences: <c:out value="${item.searchPreferenceSummary}"/></small></p></c:if>
+                  </c:if>
                   <c:choose>
                     <c:when test="${not empty item.searchReason}">
-                      <p><c:out value="${item.searchReason}"/></p>
-                      <details><summary>Retrieved evidence</summary>
+                      <p class="search-match-reason"><c:out value="${item.searchReason}"/></p>
+                      <c:if test="${not empty item.searchEvidence}">
+                      <details class="search-match-evidence"><summary>Retrieved evidence</summary>
                         <c:forEach var="evidence" items="${item.searchEvidence}">
                           <p><c:out value="${evidence.quote}"/><br/>
                           <c:choose>
@@ -184,6 +175,7 @@
                           </c:choose></p>
                         </c:forEach>
                       </details>
+                      </c:if>
                     </c:when>
                     <c:otherwise>Matches recorded catalog filters.</c:otherwise>
                   </c:choose>
@@ -191,20 +183,24 @@
             </tr>
         </c:forEach>
 
-        <c:if test="${empty itemList}">
+        <c:if test="${empty itemList and empty relatedItems}">
             <tr>
                 <td colspan="12">No items found.</td>
             </tr>
         </c:if>
 
     </table>
+    </div>
     <div id="pagination"></div>
 </div>
 
 <script>
     const itemsPerPage = 7;
-    const items = document.querySelectorAll(".search-item");
-    const totalPages = Math.ceil(items.length / itemsPerPage);
+    const allItems = Array.from(document.querySelectorAll(".search-item"));
+    const exactTab = document.getElementById("exactTab");
+    const relatedTab = document.getElementById("relatedTab");
+    let items = allItems;
+    let totalPages = Math.ceil(items.length / itemsPerPage);
 
     let currentPage = 1;
 
@@ -278,8 +274,22 @@
         document.getElementById("pagination").appendChild(button);
     }
 
-    // 처음에는 1페이지 표시
-    showPage(1);
+    function chooseTier(tier) {
+        items = allItems.filter(row => row.dataset.tier === tier);
+        allItems.forEach(row => row.style.display = "none");
+        totalPages = Math.ceil(items.length / itemsPerPage);
+        currentPage = 1;
+        exactTab.setAttribute("aria-pressed", String(tier === "exact"));
+        relatedTab.setAttribute("aria-pressed", String(tier === "related"));
+        document.getElementById("resultTierNote").textContent = items.length === 0 ? "No items in this group." :
+          tier === "exact" ? "All required conditions are supported by the recorded catalog." : "Additional conditions may be unverified or contradicted.";
+        if (totalPages > 0) showPage(1); else renderPagination();
+    }
+    if (exactTab && relatedTab) {
+        exactTab.addEventListener("click", () => chooseTier("exact"));
+        relatedTab.addEventListener("click", () => chooseTier("related"));
+        chooseTier(allItems.some(row => row.dataset.tier === "exact") ? "exact" : "related");
+    } else showPage(1);
 </script>
 
 <%@ include file="../common/IncludeBottom.jsp"%>

@@ -1,0 +1,197 @@
+/* Search results only. Keep the existing JPetStore table, header and recommendation banners. */
+#Catalog.search-results-page {
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 10px 0 16px;
+    text-align: left;
+    color: #333;
+}
+#Catalog.search-results-page h2 {
+    margin: 4px 0 12px;
+    font-size: 24px;
+    line-height: 1.25;
+    color: #25432b;
+}
+#Catalog.search-results-page p {
+    margin: 5px 0;
+    padding: 0;
+    line-height: 1.45;
+}
+#Catalog.search-results-page > p {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+#Catalog.search-results-page .search-result-count {
+    font-size: 15px;
+    font-weight: 600;
+    color: #25432b;
+    margin-top: 12px;
+}
+#Catalog.search-results-page .search-result-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+    margin: 16px 0 8px;
+}
+#Catalog.search-results-page .search-result-tabs button,
+#Catalog.search-results-page #pagination button {
+    font: inherit;
+    font-size: 13px;
+    line-height: 1.3;
+    padding: 8px 12px;
+    border: 1px solid #c8d4c8;
+    border-radius: 6px;
+    background: #fff;
+    color: #36513b;
+    cursor: pointer;
+    box-shadow: none;
+}
+#Catalog.search-results-page .search-result-tabs button[aria-pressed="true"],
+#Catalog.search-results-page #pagination button.active {
+    background: #005e21;
+    border-color: #005e21;
+    color: #fff;
+    font-weight: 600;
+}
+#Catalog.search-results-page .search-result-tabs button:hover:not([aria-pressed="true"]),
+#Catalog.search-results-page #pagination button:hover:not(.active):not(:disabled) {
+    background: #eef4ed;
+}
+#Catalog.search-results-page .search-result-tabs button:focus-visible,
+#Catalog.search-results-page #pagination button:focus-visible,
+#Catalog.search-results-page .search-result-table-wrap:focus-visible {
+    outline: 2px solid #54845b;
+    outline-offset: 2px;
+}
+#Catalog.search-results-page #resultTierNote {
+    font-size: 12px;
+    line-height: 1.4;
+    color: #55645a;
+    flex: 1 1 200px;
+}
+#Catalog.search-results-page .search-result-help {
+    font-size: 12px;
+    color: #5d675f;
+    margin-bottom: 12px;
+}
+#Catalog.search-results-page .search-result-table-wrap {
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    box-sizing: border-box;
+    border: 1px solid #dce5da;
+    border-radius: 7px;
+    background: white;
+}
+#Catalog.search-results-page .search-result-table {
+    width: 100%;
+    min-width: 940px;
+    margin: 0;
+    border-spacing: 0;
+    border-collapse: separate;
+    font-size: 12px;
+    line-height: 1.45;
+    text-align: left;
+}
+#Catalog.search-results-page .search-result-table th,
+#Catalog.search-results-page .search-result-table td {
+    box-sizing: border-box;
+    padding: 9px 7px;
+    border-bottom: 1px solid #e4e9e3;
+    vertical-align: top;
+    text-align: left;
+    overflow-wrap: anywhere;
+    background: #fff;
+}
+#Catalog.search-results-page .search-result-table th {
+    background: #e9f0e7;
+    color: #304c34;
+    font-weight: 600;
+    padding: 10px 7px;
+}
+#Catalog.search-results-page .search-result-table tr:nth-child(odd) td {
+    background: #f7faf6;
+}
+#Catalog.search-results-page .search-result-table tr:last-child td {
+    border-bottom: 0;
+}
+#Catalog.search-results-page .search-result-table tr.search-item:hover td {
+    background: #f0f5ef;
+}
+#Catalog.search-results-page .search-result-table td:nth-child(2),
+#Catalog.search-results-page .search-result-table td:nth-child(3),
+#Catalog.search-results-page .search-result-table td:nth-child(11) {
+    white-space: nowrap;
+}
+#Catalog.search-results-page .search-result-table a {
+    color: #235a34;
+}
+#Catalog.search-results-page .search-result-table a:hover {
+    text-decoration: underline;
+}
+#Catalog.search-results-page .search-pet-photo {
+    display: block;
+    width: 86px;
+    height: 86px;
+    object-fit: cover;
+    border-radius: 5px;
+    background: #edf1ec;
+}
+#Catalog.search-results-page .search-match-cell {
+    min-width: 210px;
+    width: 25%;
+    max-width: 340px;
+}
+#Catalog.search-results-page .search-match-cell p {
+    margin: 0 0 6px;
+    padding: 0;
+    font-size: 12px;
+}
+#Catalog.search-results-page .search-match-label {
+    color: #315e39;
+    font-size: 12px;
+    font-weight: 600;
+}
+#Catalog.search-results-page tr[data-tier="related"] .search-match-label {
+    color: #79603b;
+}
+#Catalog.search-results-page .search-match-meta {
+    color: #58655b;
+    overflow-wrap: anywhere;
+}
+#Catalog.search-results-page .search-match-meta small {
+    font-size: 11px;
+    line-height: 1.4;
+}
+#Catalog.search-results-page .search-match-reason {
+    color: #333;
+}
+#Catalog.search-results-page .search-match-evidence {
+    margin-top: 7px;
+    color: #455e49;
+    font-size: 12px;
+    line-height: 1.5;
+}
+#Catalog.search-results-page .search-match-evidence summary {
+    cursor: pointer;
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+#Catalog.search-results-page .search-match-evidence p {
+    padding: 6px 0;
+    border-top: 1px solid #e1e8e0;
+}
+#Catalog.search-results-page #pagination {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    margin: 18px 0 4px;
+}
+#Catalog.search-results-page #pagination button:disabled {
+    color: #8d968d;
+    background: #f5f7f4;
+    cursor: default;
+}

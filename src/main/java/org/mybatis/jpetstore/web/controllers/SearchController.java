@@ -64,6 +64,11 @@ public class SearchController {
       }
     }
     model.addAttribute("itemList", result.getItems());
+    model.addAttribute("relatedItems", result.getRelatedItems());
+    model.addAttribute("naturalSearch", true);
+    var displayItems = new java.util.ArrayList<>(result.getItems());
+    displayItems.addAll(result.getRelatedItems());
+    model.addAttribute("displayItems", displayItems);
     model.addAttribute("searchQuery", query);
     model.addAttribute("searchError", result.getError());
     model.addAttribute("searchTraceId", result.getTraceId());

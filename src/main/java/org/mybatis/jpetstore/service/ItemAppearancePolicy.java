@@ -51,6 +51,16 @@ final class ItemAppearancePolicy {
         continue;
       String curlyEvidence = curly ? evidence(body, CURLS) : null;
       String darkEvidence = dark ? evidence(body, DARK) : null;
+      if (curly && curlyEvidence == null) {
+        String contrary = evidence(body, Pattern
+            .compile("\\b(?:straight (?:fur|hair|coat)|(?:fur|hair|coat) is straight)\\b", Pattern.CASE_INSENSITIVE));
+        if (contrary != null) {
+          item.setSearchMatchStatus("MISMATCH");
+          item.setSearchReason("The recorded item description indicates a straight coat.");
+          item.setSearchEvidence(
+              List.of(new Item.SearchEvidence("Catalog item appearance (image-derived)", "", contrary)));
+        }
+      }
       if ((curly && curlyEvidence == null) || (dark && darkEvidence == null))
         continue;
       List<Item.SearchEvidence> refs = new ArrayList<>();

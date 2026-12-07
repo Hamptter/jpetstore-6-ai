@@ -65,6 +65,7 @@ final class KnowledgeEvidence {
       var result = JSON.readTree(response);
       if (result.path("assessments").isObject()) {
         var matches = ((ObjectNode) result).putArray("matches");
+        var mismatches = ((ObjectNode) result).putArray("mismatches");
         java.util.Set<String> expected = new java.util.LinkedHashSet<>();
         for (var doc : input.path("documents"))
           expected.add(doc.path("productId").asText());
@@ -76,21 +77,38 @@ final class KnowledgeEvidence {
           var decision = result.path("assessments").path(id);
           if (!decision.path("matched").isBoolean() || decision.path("reason").asText().isBlank())
             throw new IllegalArgumentException();
-          if (decision.path("matched").asBoolean()) {
+          boolean matched = decision.path("matched").asBoolean();
+          String status = decision.path("status").asText(matched ? "MATCH" : "UNKNOWN");
+          if (!java.util.Set.of("MATCH", "UNKNOWN", "MISMATCH").contains(status) || matched != status.equals("MATCH")
+              || decision.path("reason").asText().length() > 2000)
+            throw new IllegalArgumentException();
+          if (decision.has("status") && (!decision.path("evidence").isArray()
+              || (status.equals("UNKNOWN") && !decision.path("evidence").isEmpty())
+              || (!status.equals("UNKNOWN") && decision.path("evidence").isEmpty())))
+            throw new IllegalArgumentException();
+          if (matched || status.equals("MISMATCH")) {
             ObjectNode match = decision.deepCopy();
             match.put("productId", id);
-            matches.add(match);
+            match.put("status", status);
+            if (matched)
+              matches.add(match);
+            else
+              mismatches.add(match);
           }
         }
       }
       if (!result.path("matches").isArray())
         throw new IllegalArgumentException();
-      for (JsonNode match : result.path("matches")) {
+      java.util.List<JsonNode> decisions = new java.util.ArrayList<>();
+      result.path("matches").forEach(decisions::add);
+      result.path("mismatches").forEach(decisions::add);
+      for (JsonNode match : decisions) {
         if (!match.path("evidence").isArray())
           throw new IllegalArgumentException();
         for (JsonNode evidence : match.path("evidence")) {
           JsonNode source = references.get(evidence.path("referenceId").asText());
-          if (source == null || !source.path("productId").asText().equals(match.path("productId").asText())) {
+          if (source == null || source.path("quote").asText().length() < 8
+              || !source.path("productId").asText().equals(match.path("productId").asText())) {
             throw new IllegalArgumentException();
           }
           ((ObjectNode) evidence).put("documentId", source.path("documentId").asText());

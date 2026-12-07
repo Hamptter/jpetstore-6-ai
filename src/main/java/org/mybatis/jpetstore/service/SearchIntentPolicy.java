@@ -52,6 +52,15 @@ final class SearchIntentPolicy {
     SearchPlan plan = new SearchPlan();
     plan.groups = List.of(g);
     plan.unsupportedConditions = List.of();
+    var priceSort = Pattern.compile(
+        ",?\\s+(?:sort by (?:lowest|highest) price|(?:cheapest|most expensive) first|sort by price (?:ascending|descending))$")
+        .matcher(text);
+    if (priceSort.find()) {
+      String suffix = priceSort.group();
+      plan.priceSort = suffix.contains("highest") || suffix.contains("expensive") || suffix.contains("descending")
+          ? "DESC" : "ASC";
+      text = text.substring(0, priceSort.start()).trim();
+    }
     String sortCategory = null;
     var sort = SORT.matcher(text);
     if (sort.find()) {
@@ -91,8 +100,8 @@ final class SearchIntentPolicy {
       return null;
     if (sortCategory != null && !sortCategory.equals(CATEGORY.get(m.group(2))))
       return null;
-    if (m.group(1) == null && m.group(3) == null && m.group(4) == null && plan.sort.isEmpty() && g.preferences.isEmpty()
-        && g.preferredConditions.isEmpty())
+    if (m.group(1) == null && m.group(3) == null && m.group(4) == null && plan.sort.isEmpty()
+        && "NONE".equals(plan.priceSort) && g.preferences.isEmpty() && g.preferredConditions.isEmpty())
       return null;
     g.include.add(attr("CATEGORY", CATEGORY.get(m.group(2))));
     if (m.group(1) != null) {

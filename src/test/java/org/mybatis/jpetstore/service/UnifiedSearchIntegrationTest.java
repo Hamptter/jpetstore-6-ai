@@ -299,6 +299,58 @@ class UnifiedSearchIntegrationTest {
   }
 
   @Test
+  void v2WhiteSortPrefersSingleRecordedWhiteAndKeepsNine() {
+    var result = service.search("small to medium sized cat with white or grey fur, sort white cats first");
+    assertThat(result.getError()).isNull();
+    assertThat(result.getItems()).hasSize(9);
+    assertThat(result.getItems().get(0).getItemId()).isEqualTo("CAT-04-01");
+    assertThat(result.getItems().subList(0, 3)).allMatch(i -> colors(i).contains("WHITE"));
+    assertThat(result.getRelatedItems()).isEmpty();
+    verifyNoInteractions(ai);
+  }
+
+  @Test
+  void v2UnverifiedRequiredCoatIsRelatedNotExact() {
+    var result = service.search("grey cat with curly fur");
+    assertThat(result.getError()).isNull();
+    assertThat(result.getItems()).isEmpty();
+    assertThat(result.getRelatedItems()).isNotEmpty().allMatch(i -> colors(i).contains("GRAY")
+        && "CATS".equals(i.getProduct().getCategoryId()) && !"MATCH".equals(i.getSearchMatchStatus()));
+    verifyNoInteractions(ai);
+  }
+
+  @Test
+  void v2RepeatedAiPlanIsCachedWithoutCachingItemLists() throws Exception {
+    plan(List.of(group(List.of(attr("CATEGORY", "CATS")), List.of(), List.of(), null)));
+    var first = service.search("please find a suitable feline");
+    var second = service.search("please find a suitable feline");
+    assertThat(first.getError()).isNull();
+    assertThat(second.getError()).isNull();
+    assertThat(second.getItems()).extracting(Item::getItemId)
+        .containsExactlyElementsOf(first.getItems().stream().map(Item::getItemId).toList());
+    assertThat(diagnostics.recent().get(0).getDetails()).contains("PLAN_CACHE_HIT");
+    verify(ai, org.mockito.Mockito.times(1)).extractSearchPlan(anyString());
+  }
+
+  @Test
+  void v2NegativeRequestDoesNotDisplayRelaxedCandidates() throws Exception {
+    plan(List.of(group(List.of(attr("CATEGORY", "CATS")), List.of(attr("COLOR", "WHITE")), List.of(), "curly fur")));
+    var result = service.search("cats without white fur but with curly fur");
+    assertThat(result.getError()).isNull();
+    assertThat(result.getItems()).isEmpty();
+    assertThat(result.getRelatedItems()).isEmpty();
+  }
+
+  @Test
+  void v2PriceSortUsesRealPricesAndDoesNotFilter() {
+    var result = service.search("dogs, sort by lowest price");
+    assertThat(result.getError()).isNull();
+    assertThat(result.getItems()).isNotEmpty();
+    assertThat(result.getItems().stream().map(Item::getListPrice).toList()).isSorted();
+    verifyNoInteractions(ai);
+  }
+
+  @Test
   void activeBreedsUseStoredScoresAndRetainBlackExclusion() {
     when(ai.extractSearchPlan(anyString())).thenReturn(
         """

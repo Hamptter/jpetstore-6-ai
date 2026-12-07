@@ -42,6 +42,7 @@ public class UnifiedSearchService {
   private final RagSearchService rag;
   private final SearchDiagnostics diagnostics;
   private final ObjectMapper json = new ObjectMapper();
+  private final SearchMemo planMemo = new SearchMemo(128, java.time.Duration.ofMinutes(10));
   private static final Map<String, String> CATEGORIES = Map.ofEntries(Map.entry("dog", "DOGS"),
       Map.entry("dogs", "DOGS"), Map.entry("개", "DOGS"), Map.entry("강아지", "DOGS"), Map.entry("cat", "CATS"),
       Map.entry("cats", "CATS"), Map.entry("고양이", "CATS"), Map.entry("bird", "BIRDS"), Map.entry("birds", "BIRDS"),
@@ -67,7 +68,12 @@ public class UnifiedSearchService {
 
   public static class Result {
     private final List<Item> items;
+    private List<Item> relatedItems = List.of();
     private final String traceId, error;
+
+    public List<Item> getRelatedItems() {
+      return relatedItems;
+    }
 
     Result(List<Item> items, String traceId, String error) {
       this.items = items;
@@ -104,6 +110,7 @@ public class UnifiedSearchService {
           trace.route = "LOCAL_STRUCTURED_V2";
       }
       String exactItem = null;
+      String memoKey = null;
       if (plan == null) {
         exactItem = catalog.getSearchItemIds().stream().filter(id -> id.equalsIgnoreCase(query)).findFirst()
             .orElse(null);
@@ -114,8 +121,15 @@ public class UnifiedSearchService {
       }
       if (plan == null) {
         trace.route = "AI_GROUPED";
-        trace.apiCalls++;
-        String response = ai.extractSearchPlan(json.writeValueAsString(Map.of("query", query, "products", products)));
+        String request = json.writeValueAsString(Map.of("query", query, "products", products));
+        memoKey = SearchMemo.key(request);
+        String response = planMemo.get(memoKey);
+        if (response == null) {
+          trace.apiCalls++;
+          response = ai.extractSearchPlan(request);
+        } else {
+          trace.add("PLAN_CACHE_HIT", true);
+        }
         trace.add("EXTRACTED_PLAN", SearchDiagnostics.redact(response));
         plan = json.readValue(response, SearchPlan.class);
       }
@@ -129,46 +143,64 @@ public class UnifiedSearchService {
       preserveSingleExplicitCategory(query, plan, trace);
       trace.add("EFFECTIVE_PLAN", json.readTree(json.writeValueAsString(plan)));
       LinkedHashMap<String, Item> union = new LinkedHashMap<>();
-      Map<String, Integer> preferenceScores = new java.util.HashMap<>();
+      LinkedHashMap<String, Item> related = new LinkedHashMap<>();
+      Map<String, Integer> exactScores = new java.util.HashMap<>();
+      Map<String, Integer> relatedScores = new java.util.HashMap<>();
       int groupIndex = 0;
+      boolean allowRelated = allowRelated(query);
       for (SearchConditions group : plan.groups) {
         groupIndex++;
-        List<Item> candidates = items.searchItemListByAi(group);
+        List<Item> candidates = items.searchItemListByAi(group).stream().map(UnifiedSearchService::copyItem).toList();
         if (exactItem != null) {
           String id = exactItem;
           candidates = candidates.stream().filter(i -> id.equals(i.getItemId())).toList();
         }
         trace.add("GROUP_" + groupIndex + "_DB",
             Map.of("count", candidates.size(), "itemIds", candidates.stream().map(Item::getItemId).toList()));
-        // Each branch keeps its own residual requirements; one branch must not veto another.
         List<Item> matches = matchRequired(query, group.remainingConditions, candidates, trace, groupIndex);
-        Map<String, Integer> groupScores = preferenceScores(query, group, matches, trace, groupIndex);
-        for (Item item : matches) {
-          union.putIfAbsent(item.getItemId(), item);
-          preferenceScores.merge(item.getItemId(), groupScores.getOrDefault(item.getItemId(), 0), Math::max);
+        Set<String> matched = matches.stream().map(Item::getItemId).collect(java.util.stream.Collectors.toSet());
+        List<Item> displayed = allowRelated
+            && (group.remainingConditions == null || allowRelated(group.remainingConditions)) ? candidates : matches;
+        Map<String, Integer> groupScores = preferenceScores(query, group, displayed, trace, groupIndex);
+        for (Item item : displayed) {
+          boolean exact = matched.contains(item.getItemId());
+          item.setSearchFilterSummary(filterSummary(group));
+          if (exact) {
+            item.setSearchMatchStatus("MATCH");
+            retain(union, exactScores, item, groupScores.getOrDefault(item.getItemId(), 0));
+          } else {
+            if (!"MISMATCH".equals(item.getSearchMatchStatus())) {
+              item.setSearchMatchStatus("UNKNOWN");
+              item.setSearchReason(
+                  "Recorded filters match, but the additional required condition is not established by catalog evidence.");
+            }
+            retain(related, relatedScores, item, groupScores.getOrDefault(item.getItemId(), 0));
+          }
         }
       }
+      union.keySet().forEach(related::remove);
       List<Item> ranked = new ArrayList<>(union.values());
+      List<Item> alternatives = new ArrayList<>(related.values());
       List<Set<String>> priorities = new ArrayList<>();
-      if (!ranked.isEmpty()) {
+      if (!ranked.isEmpty() || !alternatives.isEmpty()) {
         for (var c : plan.sort)
           priorities.add(attributeMatches(c));
       }
-      ranked.sort((a, b) -> {
-        for (Set<String> priority : priorities) {
-          int cmp = Boolean.compare(priority.contains(b.getItemId()), priority.contains(a.getItemId()));
-          if (cmp != 0)
-            return cmp;
-        }
-        int cmp = Integer.compare(preferenceScores.getOrDefault(b.getItemId(), 0),
-            preferenceScores.getOrDefault(a.getItemId(), 0));
-        return cmp != 0 ? cmp : a.getItemId().compareTo(b.getItemId());
-      });
+      SearchPlan finalPlan = plan;
+      ranked.sort((a, b) -> compare(a, b, priorities, exactScores, finalPlan, false));
+      alternatives.sort((a, b) -> compare(a, b, priorities, relatedScores, finalPlan, true));
+      annotateSort(ranked, finalPlan, priorities);
+      annotateSort(alternatives, finalPlan, priorities);
       trace.resultCount = ranked.size();
       trace.status = ranked.isEmpty() ? "NO_MATCH" : "OK";
-      trace.add("PREFERENCE_SCORES", preferenceScores);
+      trace.add("PREFERENCE_SCORES", exactScores);
+      trace.add("RELATED_ITEM_IDS", alternatives.stream().map(Item::getItemId).toList());
       trace.add("FINAL_ITEM_IDS", ranked.stream().map(Item::getItemId).toList());
-      return new Result(ranked, trace.id, null);
+      if (memoKey != null && planMemo.get(memoKey) == null)
+        planMemo.put(memoKey, json.writeValueAsString(plan));
+      Result result = new Result(ranked, trace.id, null);
+      result.relatedItems = alternatives;
+      return result;
     } catch (Exception e) {
       trace.status = "ERROR";
       trace.add("ERROR",
@@ -202,32 +234,149 @@ public class UnifiedSearchService {
   private Map<String, Integer> preferenceScores(String query, SearchConditions g, List<Item> matches,
       SearchDiagnostics.Trace trace, int groupIndex) {
     Map<String, Integer> scores = new java.util.HashMap<>();
+    Map<String, List<String>> notes = new java.util.HashMap<>();
     if (matches.isEmpty())
       return scores;
     for (var c : g.preferences) {
       Set<String> ids = attributeMatches(c);
-      for (Item item : matches)
-        if (ids.contains(item.getItemId()))
-          scores.merge(item.getItemId(), 1, Integer::sum);
-    }
-    for (String condition : g.preferredConditions) {
-      // Do not mutate the accepted item's required-match reason/evidence when scoring preferences.
-      List<Item> copies = matches.stream().map(i -> {
-        Item copy = new Item();
-        copy.setItemId(i.getItemId());
-        copy.setProduct(i.getProduct());
-        copy.setDetailDescription(i.getDetailDescription());
-        return copy;
-      }).toList();
-      try {
-        for (Item item : matchRequired(query, condition, copies, trace, groupIndex))
-          scores.merge(item.getItemId(), 1, Integer::sum);
-      } catch (SearchUnavailableException ex) {
-        // A preference failure must not discard required matches; expose it in the local trace.
-        trace.add("PREFERENCE_EVALUATION_UNAVAILABLE", groupIndex);
+      for (Item item : matches) {
+        boolean exact = ids.contains(item.getItemId());
+        int score = "COLOR".equals(c.field) ? ColorRankPolicy.score(item, c.values, exact) : exact ? 100 : 0;
+        scores.merge(item.getItemId(), score, Integer::sum);
+        notes.computeIfAbsent(item.getItemId(), k -> new ArrayList<>())
+            .add(c.field + " " + c.values + ": "
+                + (exact ? "recorded match" : score > 0 ? "similar recorded color" : "not recorded")
+                + ("COLOR".equals(c.field) ? " (catalog color score " + score + "/100)" : ""));
       }
     }
+    for (String condition : g.preferredConditions) {
+      List<Item> copies = matches.stream().map(UnifiedSearchService::copyItem).toList();
+      Set<String> ids = Set.of();
+      boolean available = true;
+      try {
+        ids = matchRequired(query, condition, copies, trace, groupIndex).stream().map(Item::getItemId)
+            .collect(java.util.stream.Collectors.toSet());
+      } catch (SearchUnavailableException ex) {
+        available = false;
+        trace.add("PREFERENCE_EVALUATION_UNAVAILABLE", groupIndex);
+      }
+      for (Item item : matches) {
+        boolean hit = ids.contains(item.getItemId());
+        if (hit)
+          scores.merge(item.getItemId(), 100, Integer::sum);
+        notes.computeIfAbsent(item.getItemId(), k -> new ArrayList<>()).add(condition + ": "
+            + (hit ? "supported" : available ? "not established by catalog evidence" : "evaluation unavailable"));
+      }
+    }
+    for (Item item : matches) {
+      List<String> n = notes.get(item.getItemId());
+      if (n != null)
+        item.setSearchPreferenceSummary(String.join("; ", n));
+    }
     return scores;
+  }
+
+  private static boolean allowRelated(String query) {
+    // Do not display relaxed candidates for requests containing explicit negative language.
+    // SQL exclusions remain mandatory for all other requests as well.
+    return !Pattern.compile(
+        "(?i)\\b(?:no|not|never|without|except|excluding|exclude|avoid|don.t|cannot|can.t|mustn.t|non)\\b|제외|싫|없는|않|아닌|금지")
+        .matcher(query).find();
+  }
+
+  private static void retain(Map<String, Item> target, Map<String, Integer> scores, Item item, int score) {
+    String id = item.getItemId();
+    Item previous = target.get(id);
+    int old = scores.getOrDefault(id, -1);
+    if (previous == null
+        || ("MISMATCH".equals(previous.getSearchMatchStatus()) && "UNKNOWN".equals(item.getSearchMatchStatus()))
+        || (java.util.Objects.equals(previous.getSearchMatchStatus(), item.getSearchMatchStatus()) && score > old)) {
+      target.put(id, item);
+      scores.put(id, score);
+    }
+  }
+
+  private static int compare(Item a, Item b, List<Set<String>> priorities, Map<String, Integer> scores, SearchPlan plan,
+      boolean related) {
+    if (!"NONE".equals(plan.priceSort)) {
+      int cmp = java.util.Comparator.nullsLast(java.util.Comparator.<java.math.BigDecimal>naturalOrder())
+          .compare(a.getListPrice(), b.getListPrice());
+      if (cmp != 0)
+        return "DESC".equals(plan.priceSort) && a.getListPrice() != null && b.getListPrice() != null ? -cmp : cmp;
+    }
+    for (int i = 0; i < priorities.size(); i++) {
+      var c = plan.sort.get(i);
+      boolean am = priorities.get(i).contains(a.getItemId()), bm = priorities.get(i).contains(b.getItemId());
+      int cmp = Boolean.compare(bm, am);
+      if (cmp != 0)
+        return cmp;
+      if ("COLOR".equals(c.field)) {
+        cmp = Integer.compare(ColorRankPolicy.score(b, c.values, bm), ColorRankPolicy.score(a, c.values, am));
+        if (cmp != 0)
+          return cmp;
+      }
+    }
+    if (related) {
+      int cmp = Boolean.compare("MISMATCH".equals(a.getSearchMatchStatus()),
+          "MISMATCH".equals(b.getSearchMatchStatus()));
+      if (cmp != 0)
+        return cmp;
+    }
+    int cmp = Integer.compare(scores.getOrDefault(b.getItemId(), 0), scores.getOrDefault(a.getItemId(), 0));
+    return cmp != 0 ? cmp : a.getItemId().compareTo(b.getItemId());
+  }
+
+  private static void annotateSort(List<Item> items, SearchPlan plan, List<Set<String>> priorities) {
+    for (Item item : items) {
+      List<String> notes = new ArrayList<>();
+      if (item.getSearchPreferenceSummary() != null)
+        notes.add(item.getSearchPreferenceSummary());
+      if (!"NONE".equals(plan.priceSort))
+        notes.add("Price sort: " + plan.priceSort);
+      for (int i = 0; i < priorities.size(); i++) {
+        var condition = plan.sort.get(i);
+        boolean exact = priorities.get(i).contains(item.getItemId());
+        notes.add("Sort " + condition.field + " " + condition.values + ": "
+            + (exact ? "recorded match" : "not an exact match") + ("COLOR".equals(condition.field)
+                ? " (catalog color score " + ColorRankPolicy.score(item, condition.values, exact) + "/100)" : ""));
+      }
+      if (!notes.isEmpty())
+        item.setSearchPreferenceSummary(String.join("; ", notes));
+    }
+  }
+
+  private static String filterSummary(SearchConditions group) {
+    List<String> parts = new ArrayList<>();
+    for (var c : group.include)
+      parts.add(c.field + " " + c.values);
+    for (var c : group.exclude)
+      parts.add("Exclude " + c.field + " " + c.values);
+    for (var c : group.price)
+      parts.add("Price " + c.operator + " " + c.value);
+    if (group.remainingConditions != null && !group.remainingConditions.isBlank())
+      parts.add("Additional requirement: " + group.remainingConditions);
+    return String.join("; ", parts);
+  }
+
+  // MyBatis can reuse the same Item across OR groups or repeated statements. Keep evaluation metadata request-local.
+  private static Item copyItem(Item i) {
+    Item c = new Item();
+    c.setItemId(i.getItemId());
+    c.setProduct(i.getProduct());
+    c.setListPrice(i.getListPrice());
+    c.setUnitCost(i.getUnitCost());
+    c.setSupplierId(i.getSupplierId());
+    c.setStatus(i.getStatus());
+    c.setAttribute1(i.getAttribute1());
+    c.setAttribute2(i.getAttribute2());
+    c.setAttribute3(i.getAttribute3());
+    c.setAttribute4(i.getAttribute4());
+    c.setAttribute5(i.getAttribute5());
+    c.setQuantity(i.getQuantity());
+    c.setImagePath(i.getImagePath());
+    c.setDetailDescription(i.getDetailDescription());
+    c.setEstimatedAgeStage(i.getEstimatedAgeStage());
+    return c;
   }
 
   private SearchPlan localPlan(String query, List<Product> products, SearchDiagnostics.Trace trace) {
@@ -298,6 +447,8 @@ public class UnifiedSearchService {
       throw new InvalidPlanException();
     for (var c : plan.sort)
       validateAttribute(c);
+    if (plan.priceSort == null || !Set.of("NONE", "ASC", "DESC").contains(plan.priceSort))
+      throw new InvalidPlanException();
     for (SearchConditions g : plan.groups) {
       if (g == null || g.include == null || g.exclude == null || g.price == null || g.preferences == null
           || g.preferredConditions == null || g.preferences.size() > 8 || g.preferredConditions.size() > 4

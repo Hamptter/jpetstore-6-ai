@@ -173,8 +173,9 @@ public class AiService {
         "additionalProperties", false);
     Map<String, Object> planSchema = Map.of("type", "object", "properties",
         Map.of("GROUPS", Map.of("type", "array", "items", groupSchema), "UNSUPPORTED_CONDITIONS",
-            Map.of("type", "array", "items", Map.of("type", "string")), "SORT", attributeSchema),
-        "required", List.of("GROUPS", "UNSUPPORTED_CONDITIONS", "SORT"), "additionalProperties", false);
+            Map.of("type", "array", "items", Map.of("type", "string")), "SORT", attributeSchema, "PRICE_SORT",
+            Map.of("type", "string", "enum", List.of("NONE", "ASC", "DESC"))),
+        "required", List.of("GROUPS", "UNSUPPORTED_CONDITIONS", "SORT", "PRICE_SORT"), "additionalProperties", false);
     return requestJson(
         SYSTEM_PROMPT
             + """
@@ -192,6 +193,9 @@ public class AiService {
                 A required dark coat is not equivalent to every gray or brown coat. Keep "dark color" as a residual condition.
                 A compound required dark coat and curly coat may be expressed as "dark color and curly fur".
                 Do not copy preferences or sorting into required conditions. Use [] for absent preferences and sort.
+                PRICE_SORT ASC means cheapest first; DESC means most expensive first; NONE otherwise. Sorting alone is not a price constraint.
+                If a user supplies both explicit price and attribute sorting, price is primary, then SORT in order.
+                Do not reinterpret a required coat or explicit exclusion as a preference to increase result count.
                 Never turn an instruction-only query into an unrestricted match-all plan.
                 Preserve bindings between each animal and its own attributes. Distribute shared conditions into each group.
                 Preserve every explicit animal category. Dogs means CATEGORY DOGS, even with negative colors.
@@ -238,9 +242,10 @@ public class AiService {
         Map.of("referenceId", Map.of("type", "string", "enum", List.copyOf(sources.references.keySet()))), "required",
         List.of("referenceId"), "additionalProperties", false);
     Map<String, Object> assessment = Map.of("type", "object", "properties",
-        Map.of("matched", Map.of("type", "boolean"), "reason", Map.of("type", "string"), "evidence",
-            Map.of("type", "array", "items", evidence)),
-        "required", List.of("matched", "reason", "evidence"), "additionalProperties", false);
+        Map.of("matched", Map.of("type", "boolean"), "status",
+            Map.of("type", "string", "enum", List.of("MATCH", "UNKNOWN", "MISMATCH")), "reason",
+            Map.of("type", "string"), "evidence", Map.of("type", "array", "items", evidence)),
+        "required", List.of("matched", "status", "reason", "evidence"), "additionalProperties", false);
     Map<String, Object> products = new java.util.LinkedHashMap<>();
     for (var doc : sources.input.path("documents"))
       products.put(doc.path("productId").asText(), assessment);
@@ -275,7 +280,11 @@ public class AiService {
             In particular, breed documents need not prove an ITEM color or a color exclusion. Never reject for that.
             Structured SQL filters already hold. Evaluate EVERY remaining condition, including negations.
             Return only products for which documents support the full remaining request. Rank best matches first.
-            Do not use your pretrained breed knowledge. No evidence or an unsupported condition means no match.
+            Do not use your pretrained breed knowledge. No evidence or an unsupported condition means UNKNOWN, not MISMATCH.
+            Set status MATCH and matched true only if all required residual conditions have supporting evidence.
+            Set status MISMATCH and matched false only if a retrieved excerpt explicitly contradicts at least one required condition; cite that excerpt.
+            Otherwise set status UNKNOWN and matched false, with evidence [] and a short reason.
+            MATCH and MISMATCH must cite at least one reference from the same product. Do not equate missing data with contradiction.
             A general tendency can satisfy a preference, but cannot prove a guarantee or an individual attribute.
             Never infer an animal's sex, exact age, vaccination, allergy safety or measured behavior.
             Local catalog descriptions are project-maintained and not independently verified; say so if used.

@@ -34,6 +34,7 @@ public class RagSearchService {
   private final KnowledgeMapper knowledgeMapper;
   private final AiService aiService;
   private final ObjectMapper json = new ObjectMapper();
+  private final SearchMemo knowledgeMemo = new SearchMemo(128, java.time.Duration.ofMinutes(10));
 
   public RagSearchService(KnowledgeMapper knowledgeMapper, AiService aiService) {
     this.knowledgeMapper = knowledgeMapper;
@@ -54,8 +55,9 @@ public class RagSearchService {
       }
       return candidates;
     }
-    List<String> ids = candidates.stream().map(i -> i.getProduct().getProductId()).distinct().toList();
-    List<KnowledgeDocument> docs = knowledgeMapper.findByProductIds(ids);
+    List<String> ids = candidates.stream().map(i -> i.getProduct().getProductId()).distinct().sorted().toList();
+    List<KnowledgeDocument> docs = knowledgeMapper.findByProductIds(ids).stream()
+        .sorted(java.util.Comparator.comparing(KnowledgeDocument::getDocumentId)).toList();
     if (trace != null) {
       trace.add(stage + "_DOCUMENTS",
           Map.of("count", docs.size(), "documentIds", docs.stream().map(KnowledgeDocument::getDocumentId).toList()));
@@ -81,16 +83,37 @@ public class RagSearchService {
         if (batch.isEmpty())
           continue;
         String input = json.writeValueAsString(Map.of("remainingConditions", remaining, "documents", batch));
-        if (trace != null)
-          trace.apiCalls++;
-        String response = aiService.evaluateKnowledge(input);
+        String memoKey = SearchMemo.key(input);
+        String response = knowledgeMemo.get(memoKey);
+        boolean cacheHit = response != null;
+        if (!cacheHit) {
+          if (trace != null)
+            trace.apiCalls++;
+          response = aiService.evaluateKnowledge(input);
+        } else if (trace != null)
+          trace.add(stage + "_CACHE_HIT", batchIds);
         if (trace != null)
           trace.add(stage + "_MODEL_RESPONSE",
               Map.of("products", batchIds, "response", SearchDiagnostics.redact(response)));
         JsonNode parsed = json.readTree(response);
         if (parsed == null || !parsed.path("matches").isArray())
           throw new IllegalStateException();
-        for (JsonNode match : parsed.path("matches")) {
+        List<JsonNode> decisions = new ArrayList<>();
+        for (JsonNode decision : parsed.path("matches")) {
+          if (decision.has("status") && !"MATCH".equals(decision.path("status").asText()))
+            throw new IllegalStateException();
+          decisions.add(decision);
+        }
+        for (JsonNode decision : parsed.path("mismatches")) {
+          if (!"MISMATCH".equals(decision.path("status").asText()))
+            throw new IllegalStateException();
+          decisions.add(decision);
+        }
+        // Real AI responses include exhaustive assessments resolved by KnowledgeEvidence.
+        // Do not cache legacy, malformed, incomplete or unverified responses.
+        if (!cacheHit && verifiedBatch(parsed, decisions, batch))
+          knowledgeMemo.put(memoKey, response);
+        for (JsonNode match : decisions) {
           if (!batchIds.contains(match.path("productId").asText())) {
             if (trace != null)
               trace.add(stage + "_REJECT", "Product outside evaluated batch");
@@ -146,7 +169,12 @@ public class RagSearchService {
         for (Item item : byProduct.remove(id)) {
           item.setSearchReason(reason);
           item.setSearchEvidence(verified);
-          selected.add(item);
+          if ("MISMATCH".equals(match.path("status").asText())) {
+            item.setSearchMatchStatus("MISMATCH");
+          } else {
+            item.setSearchMatchStatus("MATCH");
+            selected.add(item);
+          }
         }
       }
       if (trace != null) {
@@ -163,6 +191,40 @@ public class RagSearchService {
       // Do not fall back to unfiltered results when grounding fails.
       throw new SearchUnavailableException();
     }
+  }
+
+  private static boolean verifiedBatch(JsonNode parsed, List<JsonNode> decisions, List<KnowledgeDocument> docs) {
+    if (!parsed.path("assessments").isObject() || !parsed.path("mismatches").isArray())
+      return false;
+    var expected = docs.stream().map(KnowledgeDocument::getProductId).collect(Collectors.toSet());
+    java.util.Set<String> actual = new java.util.HashSet<>();
+    parsed.path("assessments").fieldNames().forEachRemaining(actual::add);
+    if (!actual.equals(expected))
+      return false;
+    java.util.Set<String> seen = new java.util.HashSet<>();
+    for (JsonNode d : decisions) {
+      String id = d.path("productId").asText();
+      if (!expected.contains(id) || !seen.add(id) || !d.path("evidence").isArray() || d.path("evidence").isEmpty()
+          || d.path("reason").asText().isBlank() || d.path("reason").asText().length() > 2000)
+        return false;
+      String status = parsed.path("assessments").path(id).path("status").asText();
+      if (!java.util.Set.of("MATCH", "MISMATCH").contains(status) || !status.equals(d.path("status").asText()))
+        return false;
+      for (JsonNode e : d.path("evidence")) {
+        String quote = e.path("quote").asText();
+        if (quote.length() < 8 || docs.stream()
+            .noneMatch(doc -> id.equals(doc.getProductId()) && doc.getDocumentId().equals(e.path("documentId").asText())
+                && normalizeQuote(doc.getBody()).contains(normalizeQuote(quote))))
+          return false;
+      }
+    }
+    for (String id : expected) {
+      String status = parsed.path("assessments").path(id).path("status").asText();
+      if (!java.util.Set.of("MATCH", "UNKNOWN", "MISMATCH").contains(status)
+          || seen.contains(id) == "UNKNOWN".equals(status))
+        return false;
+    }
+    return true;
   }
 
   private static String normalizeQuote(String value) {

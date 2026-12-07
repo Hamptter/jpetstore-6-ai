@@ -15,7 +15,7 @@
        limitations under the License.
 
 --%>
-<%@ page contentType="text/html;charset=UTF-8" language="java"%>
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" language="java"%>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/fmt" prefix="fmt"%>
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
@@ -40,6 +40,7 @@
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/unified-search.css?v=1" />
     <script defer src="${pageContext.request.contextPath}/js/unified-search.js?v=1"></script>
     <script defer src="${pageContext.request.contextPath}/js/weighted-rec-events.js?v=1"></script>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/search-results-polish.css?v=1" />
 </head>
 
 <body>

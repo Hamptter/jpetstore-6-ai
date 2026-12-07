@@ -29,4 +29,7 @@ public class SearchPlan {
   /** Ordered attribute priorities; never used as SQL exclusion filters. */
   @JsonProperty("SORT")
   public List<SearchConditions.AttributeCondition> sort = List.of();
+
+  @JsonProperty("PRICE_SORT")
+  public String priceSort = "NONE";
 }

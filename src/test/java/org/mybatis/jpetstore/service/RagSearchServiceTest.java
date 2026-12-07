@@ -112,6 +112,33 @@ class RagSearchServiceTest {
   }
 
   @Test
+  void v2GroundedAssessmentCacheReusesValidatedDecision() {
+    documents();
+    when(ai.evaluateKnowledge(anyString())).thenReturn(
+        """
+            {"assessments":{"DOG-03":{"matched":true,"status":"MATCH","reason":"Curly coat","evidence":[{"referenceId":"E1"}]}},
+             "matches":[{"productId":"DOG-03","status":"MATCH","reason":"Curly coat","evidence":[{"documentId":"DOG-03-CAT-1","quote":"Poodle has a curly coat"}]}],"mismatches":[]}
+            """);
+    assertThat(service.select("curly dog", "curly coat", List.of(item("B", "DOG-03")))).hasSize(1);
+    assertThat(service.select("curly dog", "curly coat", List.of(item("B", "DOG-03")))).hasSize(1);
+    org.mockito.Mockito.verify(ai, org.mockito.Mockito.times(1)).evaluateKnowledge(anyString());
+  }
+
+  @Test
+  void v2ExplicitContradictionRemainsRelatedMetadataNotExactMatch() {
+    documents();
+    when(ai.evaluateKnowledge(anyString())).thenReturn(
+        """
+            {"assessments":{"DOG-03":{"matched":false,"status":"MISMATCH","reason":"Curly rather than straight","evidence":[{"referenceId":"E1"}]}},
+             "matches":[],"mismatches":[{"productId":"DOG-03","status":"MISMATCH","reason":"Curly rather than straight","evidence":[{"documentId":"DOG-03-CAT-1","quote":"Poodle has a curly coat"}]}]}
+            """);
+    Item candidate = item("B", "DOG-03");
+    assertThat(service.select("straight dog", "straight coat", List.of(candidate))).isEmpty();
+    assertThat(candidate.getSearchMatchStatus()).isEqualTo("MISMATCH");
+    assertThat(candidate.getSearchEvidence()).hasSize(1);
+  }
+
+  @Test
   void noCandidatesAvoidsKnowledgeAndApiCalls() {
     assertThat(service.select("curly cat", "curly coat", List.of())).isEmpty();
     verifyNoInteractions(mapper, ai);

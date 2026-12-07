@@ -27,6 +27,34 @@ public class Item implements Serializable {
   private static final long serialVersionUID = -2159121673445254631L;
 
   private String searchReason;
+  private String searchMatchStatus;
+  private String searchPreferenceSummary;
+  private String searchFilterSummary;
+
+  public String getSearchMatchStatus() {
+    return searchMatchStatus;
+  }
+
+  public void setSearchMatchStatus(String value) {
+    searchMatchStatus = value;
+  }
+
+  public String getSearchPreferenceSummary() {
+    return searchPreferenceSummary;
+  }
+
+  public void setSearchPreferenceSummary(String value) {
+    searchPreferenceSummary = value;
+  }
+
+  public String getSearchFilterSummary() {
+    return searchFilterSummary;
+  }
+
+  public void setSearchFilterSummary(String value) {
+    searchFilterSummary = value;
+  }
+
   private java.util.List<SearchEvidence> searchEvidence = java.util.List.of();
 
   public String getSearchReason() {
